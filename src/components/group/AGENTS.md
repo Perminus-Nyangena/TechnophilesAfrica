@@ -1,0 +1,2 @@
+- Venture and Real Artisan home status uses the quiet StatusNote tag in presentation.tsx, never a loud banner or headline label, so stage disclosure stays visible but calm.
+- Venture and group arm sites render only from their approved content files inside scoped theme wrappers; reusable group presentation pieces and the shared arm enquiry form serve Advisory, Foundation and Youthrise, with open (no sign-in) submissions only through venture-enquiry and owner-only reads, so copy, parent styling and private data stay protected.
