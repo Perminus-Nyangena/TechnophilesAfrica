@@ -1,0 +1,139 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1792040495508,
+      "tag": "0000_create_investor_enquiries",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792040537733,
+      "tag": "0001_add_owner_role_and_enquiry_read",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792042399201,
+      "tag": "0002_lock_down_owner_functions",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1792513982823,
+      "tag": "0003_create_payments",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1792634435919,
+      "tag": "0004_real_artisan_enquiries",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1792666759928,
+      "tag": "0005_venture_enquiries",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1792668700475,
+      "tag": "0006_allow_group_arm_enquiries",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1792735239310,
+      "tag": "0007_payment_items_and_invoice_tracking",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1792813997262,
+      "tag": "0008_shared_enquiry_limits_and_retry_ids",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1792814252423,
+      "tag": "0009_correct_enquiry_limit_timestamp",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1792814381064,
+      "tag": "0010_reserve_invoice_checkout",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1793793169300,
+      "tag": "0011_seller_products",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1793793439149,
+      "tag": "0012_owner_delete_product_photos",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1793793653317,
+      "tag": "0013_drop_public_product_photo_policy",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1793795352123,
+      "tag": "0014_investor_sector_interests",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1794333462144,
+      "tag": "0015_add_pesapal_invoice_tracking",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1794334505781,
+      "tag": "0016_gmail_investor_alerts",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1794334525654,
+      "tag": "0017_alert_preview_approval",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1794391731471,
+      "tag": "0018_scope_owner_role_checks_to_caller",
+      "breakpoints": true
+    }
+  ]
+}
