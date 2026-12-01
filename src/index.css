@@ -1,0 +1,360 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm champagne-gold light theme (owner preference: goldish, not blackish) */
+    --background: 43 55% 93%;
+    --foreground: 214 62% 14%;
+    --card: 45 80% 98%;
+    --card-foreground: 214 62% 14%;
+    --popover: 45 80% 98%;
+    --popover-foreground: 214 62% 14%;
+    --primary: 38 80% 33%;
+    --primary-foreground: 43 70% 96%;
+    --secondary: 42 38% 89%;
+    --secondary-foreground: 214 62% 14%;
+    --muted: 42 33% 88%;
+    --muted-foreground: 214 28% 36%;
+    --accent: 42 38% 89%;
+    --accent-foreground: 214 62% 14%;
+    --destructive: 0 70% 42%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 41 28% 76%;
+    --input: 41 28% 72%;
+    --ring: 38 80% 33%;
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --gold: 38 94% 56%;
+    --gold-light: 38 88% 44%;
+    --gold-glow: 38 94% 56%;
+    --green: 156 55% 28%;
+    --dark: 42 45% 88%;
+    --darker: 41 48% 85%;
+    --paper: 214 62% 14%;
+    --muted-text: 214 28% 36%;
+    --border-subtle: 41 28% 76%;
+    --payment-band: 40 45% 84%;
+
+    /* Heading scale — single source of truth for hero & section titles */
+    --heading-hero: 2.25rem;
+    --heading-section: 2rem;
+    --heading-sub: 1.5rem;
+
+    /* Elevation */
+    --shadow-soft: 0 4px 16px hsl(var(--background) / 0.2);
+    --shadow-lift: 0 8px 24px hsl(var(--background) / 0.3);
+
+    --sidebar-background: var(--background);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--secondary);
+    --sidebar-accent-foreground: var(--foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+  }
+}
+
+@media (min-width: 640px) {
+  :root { --heading-hero: 3rem; --heading-section: 2.25rem; --heading-sub: 1.875rem; }
+}
+@media (min-width: 1024px) {
+  :root { --heading-hero: 3.75rem; }
+}
+
+.payment-band { background: hsl(var(--payment-band)); }
+
+/* The official logo artwork ships on a solid white field, so on the dark theme
+   it always sits on a deliberate light plate instead of a raw white rectangle.
+   The plate clips the artwork to its own radius so no hard image seams show. */
+.logo-plate {
+  display: inline-block;
+  background: #ffffff;
+  border-radius: 0.65rem;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 10px 28px hsl(var(--background) / 0.5);
+}
+.logo-plate img { display: block; }
+
+@layer components {
+  .h-hero {
+    font-family: 'Sora', sans-serif;
+    font-size: var(--heading-hero);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: 0;
+  }
+  .h-section {
+    font-family: 'Sora', sans-serif;
+    font-size: var(--heading-section);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0;
+  }
+  .h-sub {
+    font-family: 'Sora', sans-serif;
+    font-size: var(--heading-sub);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Sora', sans-serif;
+    font-optical-sizing: auto;
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection {
+    background: hsl(var(--gold));
+    color: hsl(var(--foreground));
+  }
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: hsl(var(--dark)); }
+  ::-webkit-scrollbar-thumb { background: hsl(var(--gold)); }
+}
+
+/* Ticker */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+.reveal-d4 { transition-delay: 0.4s; }
+
+/* Gold underline animation */
+.gold-line-hover {
+  position: relative;
+}
+.gold-line-hover::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, hsl(var(--gold)), hsl(var(--gold-light)));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s;
+}
+.gold-line-hover:hover::after {
+  transform: scaleX(1);
+}
+
+/* Pulse animation for hiring badge */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Venture sub sites: palettes scoped to their own wrappers so the parent theme is untouched. */
+.ra-theme {
+  --background: 36 52% 94%;
+  --foreground: 19 29% 11%;
+  --card: 36 60% 97%;
+  --card-foreground: 19 29% 11%;
+  --popover: 36 60% 97%;
+  --popover-foreground: 19 29% 11%;
+  --primary: 15 44% 29%;
+  --primary-foreground: 36 52% 96%;
+  --secondary: 38 71% 69%;
+  --secondary-foreground: 19 29% 11%;
+  --muted: 36 40% 89%;
+  --muted-foreground: 19 30% 30%;
+  --accent: 30 61% 50%;
+  --accent-foreground: 19 29% 11%;
+  --border: 30 30% 78%;
+  --input: 30 30% 70%;
+  --ring: 19 56% 40%;
+  --ra-sienna: 19 56% 40%;
+  --ra-copper: 30 61% 50%;
+  --ra-sand: 38 71% 69%;
+  font-family: 'Karla', sans-serif;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  background-image: radial-gradient(hsl(var(--ra-copper) / 0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.ra-theme .ra-heading { font-family: 'Cormorant Garamond', serif; font-weight: 700; letter-spacing: -0.01em; }
+
+.venture-theme {
+  --background: 40 33% 97%;
+  --foreground: 215 35% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 215 35% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 215 35% 12%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 40 25% 92%;
+  --secondary-foreground: 215 35% 12%;
+  --muted: 40 20% 92%;
+  --muted-foreground: 215 15% 35%;
+  --accent: 40 25% 92%;
+  --accent-foreground: 215 35% 12%;
+  --border: 40 15% 82%;
+  --input: 40 15% 75%;
+  --ring: var(--primary);
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+.venture-theme[data-venture="agroevolution"] { --primary: 140 45% 26%; }
+.venture-theme[data-venture="healthconnect"] { --primary: 195 70% 27%; }
+.venture-theme[data-venture="ecocircular"] { --primary: 165 55% 23%; }
+.venture-theme[data-venture="sherise"] { --primary: 330 50% 34%; }
+.venture-theme[data-venture="fin-clean-tech"] { --primary: 28 85% 32%; }
+.venture-theme[data-venture="prime-sustainable"] { --primary: 222 50% 30%; }
+
+/* Group arms use independent semantic themes and local typography. */
+.arm-theme {
+  --card: 0 0% 100%;
+  --primary-foreground: 0 0% 100%;
+  --muted-foreground: 210 15% 33%;
+  --border: 40 12% 78%;
+  --input: 40 12% 65%;
+  --ring: var(--primary);
+  --destructive: 0 70% 37%;
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --card-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground);
+  --accent-foreground: var(--foreground);
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+  font-family: var(--arm-body);
+}
+.advisory-theme {
+  --primary: 213.33 55.56% 15.88%;
+  --foreground: 213.33 55.56% 15.88%;
+  --background: 45 33.33% 95.29%;
+  --secondary: 45 25% 90%;
+  --muted: var(--secondary);
+  --accent: 39.47 66.67% 55.29%;
+  --arm-heading: 'Libre Baskerville', serif;
+  --arm-body: 'Public Sans', sans-serif;
+}
+.foundation-theme {
+  --primary: 157.74 46.97% 25.88%;
+  --foreground: 147.69 18.31% 13.92%;
+  --background: 45 40% 94.12%;
+  --secondary: 45 25% 89%;
+  --muted: var(--secondary);
+  --accent: 39.79 72.38% 58.82%;
+  --arm-heading: 'Source Serif 4', serif;
+  --arm-body: 'Source Sans 3', sans-serif;
+}
+.youthrise-theme {
+  --primary: 192 72% 17%;
+  --foreground: 192 55% 14%;
+  --background: 45 30% 95%;
+  --secondary: 45 22% 90%;
+  --muted: var(--secondary);
+  --accent: 39.47 66.67% 55.29%;
+  --arm-heading: 'Sora', sans-serif;
+  --arm-body: 'Karla', sans-serif;
+}
+.arm-theme .arm-heading, .arm-theme h1, .arm-theme h2, .arm-theme h3 { font-family: var(--arm-heading); letter-spacing: 0; }
+.arm-theme input[type='checkbox'] { accent-color: hsl(var(--primary)); }
+.arm-theme ::selection { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+.group-page .arm-heading { font-family: 'Sora', sans-serif; }
+.group-record > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ra-theme .investor-page .arm-heading { font-family: 'Cormorant Garamond', serif; }
+.ra-theme .arm-heading { font-family: 'Cormorant Garamond', serif; }
+.venture-theme .arm-heading { font-family: inherit; }
+.fund-share { appearance: none; border: none; background: hsl(var(--secondary)); }
+.fund-share::-webkit-progress-bar { background: hsl(var(--secondary)); }
+.fund-share::-webkit-progress-value { background: hsl(var(--primary)); }
+.fund-share::-moz-progress-bar { background: hsl(var(--primary)); }
+.arm-theme form, .arm-theme [role='status'] { scroll-margin-top: 9rem; }
+
+/* ===== Professional polish layer (palette unchanged) ===== */
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  background-color: hsl(var(--background));
+  background-image:
+    radial-gradient(60rem 40rem at 85% -10%, hsl(var(--gold) / 0.08), transparent 60%),
+    radial-gradient(50rem 36rem at -10% 30%, hsl(var(--green) / 0.06), transparent 60%),
+    linear-gradient(180deg, hsl(var(--darker)) 0%, hsl(var(--background)) 40%, hsl(var(--dark)) 100%);
+  background-attachment: fixed;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    linear-gradient(hsl(var(--foreground) / 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--foreground) / 0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+}
+#root { position: relative; z-index: 1; }
+
+/* Cards: gentle depth and lift */
+.rounded-xl.border, .rounded-2xl.border, .rounded-lg.border {
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+@media (hover: hover) {
+  a.rounded-xl.border:hover, a.rounded-2xl.border:hover, a.rounded-lg.border:hover {
+    transform: translateY(-3px);
+    border-color: hsl(var(--gold) / 0.45);
+    box-shadow: 0 14px 34px -14px hsl(var(--gold) / 0.25);
+  }
+}
+
+/* Buttons & links: tactile feedback */
+button, a { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled):active, a[role="button"]:active { transform: scale(0.98); }
+
+/* Accessible, consistent focus ring */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+/* Inputs: calmer, clearer */
+input, textarea, select { transition: border-color .2s ease, box-shadow .2s ease; }
+input:focus, textarea:focus, select:focus { box-shadow: 0 0 0 3px hsl(var(--ring) / 0.18); }
+
+/* Section rhythm divider */
+section + section { border-top: 1px solid hsl(var(--border) / 0.35); }
+
+/* Phone card comfort: no overflow, readable wrapping */
+@media (max-width: 480px) {
+  .grid > * { min-width: 0; }
+  .grid > .p-8, .grid > .p-10 { padding: 1.25rem; }
+  .grid p, .grid h3 { overflow-wrap: break-word; hyphens: manual; }
+}
