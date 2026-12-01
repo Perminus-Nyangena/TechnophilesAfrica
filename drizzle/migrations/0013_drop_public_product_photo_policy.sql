@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Anyone views approved product photos" ON storage.objects;

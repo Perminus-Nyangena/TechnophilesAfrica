@@ -1,0 +1,10 @@
+CREATE TABLE public.investor_opportunities (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), title text NOT NULL CHECK (length(title) BETWEEN 3 AND 160), summary text NOT NULL CHECK (length(summary) BETWEEN 10 AND 2000), sectors text[] NOT NULL CHECK (cardinality(sectors)>0 AND sectors <@ ARRAY['agriculture','artisan-commerce','circular-economy','womens-enterprise','health','clean-energy','inclusive-finance']), page_path text NOT NULL CHECK (page_path ~ '^/[a-z0-9/-]*$'), created_at timestamptz NOT NULL DEFAULT now(), approved_at timestamptz, created_by uuid NOT NULL);
+GRANT SELECT ON public.investor_opportunities TO authenticated;
+GRANT ALL ON public.investor_opportunities TO service_role;
+ALTER TABLE public.investor_opportunities ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Owner reads opportunity drafts" ON public.investor_opportunities FOR SELECT TO authenticated USING(public.is_owner());
+CREATE TABLE public.investor_alert_deliveries (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), opportunity_id uuid NOT NULL REFERENCES public.investor_opportunities(id), investor_id uuid NOT NULL REFERENCES public.investor_interests(id), status text NOT NULL DEFAULT 'sending' CHECK(status IN ('sending','sent','failed','skipped','uncertain')), gmail_message_id text, error text, created_at timestamptz NOT NULL DEFAULT now(), UNIQUE(opportunity_id,investor_id));
+GRANT SELECT ON public.investor_alert_deliveries TO authenticated;
+GRANT ALL ON public.investor_alert_deliveries TO service_role;
+ALTER TABLE public.investor_alert_deliveries ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Owner reads alert deliveries" ON public.investor_alert_deliveries FOR SELECT TO authenticated USING(public.is_owner());

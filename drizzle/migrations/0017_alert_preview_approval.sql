@@ -1,0 +1,1 @@
+ALTER TABLE public.investor_opportunities ADD COLUMN preview_token uuid, ADD COLUMN preview_expires_at timestamptz;

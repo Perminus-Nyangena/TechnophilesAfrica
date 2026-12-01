@@ -1,0 +1,3 @@
+ALTER TABLE public.payments ADD COLUMN provider text NOT NULL DEFAULT 'paystack' CHECK (provider IN ('paystack','pesapal')), ADD COLUMN provider_tracking_id text, ADD COLUMN checkout_user_id uuid;
+CREATE UNIQUE INDEX payments_provider_tracking_unique ON public.payments (provider, provider_tracking_id) WHERE provider_tracking_id IS NOT NULL;
+COMMENT ON COLUMN public.payments.provider_tracking_id IS 'Server saved provider order tracking identifier; never accepted as proof of payment.';

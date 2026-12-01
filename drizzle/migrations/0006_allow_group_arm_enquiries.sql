@@ -1,0 +1,2 @@
+ALTER TABLE public.venture_enquiries DROP CONSTRAINT venture_enquiries_venture_check;
+ALTER TABLE public.venture_enquiries ADD CONSTRAINT venture_enquiries_venture_check CHECK (venture IN ('agroevolution', 'healthconnect', 'ecocircular', 'sherise', 'fin-clean-tech', 'prime-sustainable', 'advisory', 'fundi-africa-foundation'));
