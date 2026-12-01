@@ -1,0 +1,38 @@
+project_id = "ygaasebtokmhbwjhfixc"
+
+[functions]
+  [functions.auth-email-hook]
+    verify_jwt = false
+
+[functions.preview-transactional-email]
+verify_jwt = false
+
+[functions.investor-advisor]
+verify_jwt = false
+
+[functions.paystack-status]
+verify_jwt = false
+
+[functions.paystack-initialize]
+verify_jwt = false
+
+[functions.paystack-verify]
+verify_jwt = false
+
+[functions.paystack-webhook]
+verify_jwt = false
+
+[functions.venture-enquiry]
+verify_jwt = false
+
+[functions.investor-materials]
+verify_jwt = false
+
+[functions.site-message]
+verify_jwt = false
+
+[functions.product-quality-check]
+verify_jwt = false
+
+[functions.approved-product-photos]
+verify_jwt = false
