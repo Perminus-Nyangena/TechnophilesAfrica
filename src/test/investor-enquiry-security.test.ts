@@ -17,7 +17,9 @@ describe("investor enquiry write isolation", () => {
     const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => [] });
     expect(await createSave(fetch)({ submission_id: "existing-id", name: "attacker" })).toBe(false);
     expect(source.indexOf("if (!saved) return json")).toBeLessThan(source.indexOf("const result = streamText"));
-    expect(source.indexOf("if (!saved) return json")).toBeLessThan(source.indexOf("await updateEnquiry(submissionId"));
+    const handler = source.slice(source.indexOf('Deno.serve'));
+    expect(handler.indexOf("if (!saved) return json")).toBeLessThan(handler.indexOf("await notifyEnquiry(submissionId"));
+    expect(handler.indexOf("if (!saved) return json")).toBeLessThan(handler.indexOf("await updateEnquiry(submissionId"));
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 

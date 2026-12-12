@@ -3,7 +3,7 @@ import ts from 'typescript';
 import { describe, expect, it, vi } from 'vitest';
 
 const file = readFileSync('supabase/functions/_shared/paystack.ts', 'utf8');
-const source = ts.transpile(file.slice(file.indexOf('const LABELS:')), { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None });
+const source = ts.transpile(file.slice(file.indexOf('const LABELS:')).replace(/^export /gm, ''), { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None });
 async function run(user: unknown, buyerId?: string) {
   const send = vi.fn().mockResolvedValue({ sent: true });
   const getUserById = vi.fn().mockResolvedValue({ data: { user }, error: null });
@@ -23,10 +23,10 @@ describe('receipt recipient account binding', () => {
   it('skips receipts for legacy payments without a buyer account', async () => {
     const { send, getUserById } = await run(null);
     expect(getUserById).not.toHaveBeenCalled();
-    expect(send.mock.calls.map(([template]) => template)).toEqual(['payment-notification']);
+    expect(send.mock.calls.map(([template]) => template)).toEqual(['payment-notification', 'payment-notification']);
   });
   it('skips receipts if the buyer account no longer exists', async () => {
     const { send } = await run(null, 'deleted-buyer');
-    expect(send.mock.calls.map(([template]) => template)).toEqual(['payment-notification']);
+    expect(send.mock.calls.map(([template]) => template)).toEqual(['payment-notification', 'payment-notification']);
   });
 });

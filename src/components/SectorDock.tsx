@@ -44,7 +44,7 @@ export default function SectorDock() {
           </div>
         </div>
         <div>
-          <div className="mb-2 text-xs font-semibold text-muted-foreground">All seven practices</div>
+          <div className="mb-2 text-xs font-semibold text-muted-foreground">All eight practices</div>
           <ul className="grid gap-2">
             {advisory.practices.map((p) => (
               <li key={p.slug}>

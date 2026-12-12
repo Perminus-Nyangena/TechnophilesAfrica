@@ -1,6 +1,8 @@
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { ventureRaises, venturePreSeedTotalUsd, formatFundingShort, formatFundingUsd, processingRaise, processingFundingNote } from "@/lib/fundraising";
 import MessageDialog from "@/components/MessageDialog";
 import { whatsappLink } from "@/lib/contacts";
-import { goToDemo } from "./EcosystemSection";
 import { ventureCount } from '@/lib/ecosystem-facts';
 
 const revenues = [
@@ -10,19 +12,8 @@ const revenues = [
   { icon: "💳", title: "Transaction & Payment Fees", rate: "Per-transaction processing fees", desc: "Planned cross-border payment processing, multi-currency settlement and digital wallet transaction fees." },
 ];
 
-const raises = [
-  { name: "AgroEvolution", ask: "USD 200K", href: "demo-agro" },
-  { name: "Real Artisan", ask: "USD 200K", href: "demo-artisan" },
-  { name: "EcoCircular", ask: "USD 500K", href: "demo-circular" },
-  { name: "SheRise", ask: "USD 300K", href: "demo-sherise" },
-  { name: "HealthConnect", ask: "USD 250K", href: "demo-health" },
-  { name: "Fin Clean Tech", ask: "USD 150K", href: "demo-clean" },
-  { name: "Prime Sustainable", ask: "USD 250K", href: "demo-prime" },
-];
 
 export default function InvestorSection() {
-  const go = goToDemo;
-
   return (
     <section id="investor" className="py-28 px-[5vw] bg-dark relative reveal">
       <div className="container">
@@ -35,7 +26,7 @@ export default function InvestorSection() {
               An Integrated Platform. Scalable Monetisation.
             </h2>
             <p className="text-foreground/55 max-w-[580px] leading-relaxed text-[0.95rem] mb-0">
-              Technophiles is building transaction value, data intelligence and embedded financing across seven ventures, and is raising a combined USD 1.85M pre-seed to bring them to market. Technophiles Advisory already works with clients, giving the group a working foundation to build on.
+              Technophiles is building transaction value, data intelligence and embedded financing across seven ventures, and is seeking {formatFundingShort(venturePreSeedTotalUsd)} across the seven venture pre seed rounds, excluding Processing. Technophiles Advisory already works with clients, giving the group a working foundation to build on.
             </p>
             <div className="flex gap-4 flex-wrap mt-8 mb-8">
               <MessageDialog topic="Executive summary request"><button type="button"
@@ -73,20 +64,23 @@ export default function InvestorSection() {
                 Current Pre-Seed Raises
               </div>
               <div className="space-y-0 mb-5">
-                {raises.map((r, i) => (
-                  <button
+                {ventureRaises.map((r, i) => (
+                  <Button asChild variant="ghost"
                     key={i}
-                    onClick={() => go(r.href)}
                     className="w-full flex items-center justify-between py-2.5 border-b border-border last:border-0 text-left group"
                   >
-                    <span className="text-[0.84rem] text-foreground/70 group-hover:text-primary transition-colors">{r.name}</span>
-                    <span className="font-mono text-[0.68rem] text-primary">{r.ask} →</span>
-                  </button>
+                    <Link to={`/${r.slug}/investors`}><span className="text-[0.84rem] text-foreground/70 group-hover:text-primary transition-colors">{r.name}</span>
+                    <span className="font-mono text-[0.68rem] text-primary">{formatFundingShort(r.amountUsd)} →</span></Link>
+                  </Button>
                 ))}
               </div>
-              <div className="flex items-end justify-between border-t border-primary/30 pt-4">
-                <span className="font-mono text-[0.6rem] tracking-[0.12em] uppercase text-muted-foreground">Combined pre-seed</span>
-                <span className="font-heading text-[1.8rem] font-extrabold text-primary leading-none">USD 1.85M</span>
+              <div className="flex flex-wrap gap-3 items-end justify-between border-t border-primary/30 pt-4">
+                <span className="font-mono text-[0.6rem] tracking-[0.12em] uppercase text-muted-foreground">Seven venture rounds</span>
+                <span className="font-heading text-[1.8rem] font-extrabold text-primary leading-none whitespace-nowrap">{formatFundingShort(venturePreSeedTotalUsd)}</span>
+              </div>
+              <div className="border-t border-border mt-5 pt-5">
+                <Button asChild variant="link" className="h-auto p-0 whitespace-normal text-left justify-start"><Link to={processingRaise.to}>{processingRaise.name}: {formatFundingUsd(processingRaise.amountUsd)} →</Link></Button>
+                <p className="text-sm text-muted-foreground mt-3 leading-relaxed">{processingFundingNote}</p>
               </div>
             </div>
           </div>

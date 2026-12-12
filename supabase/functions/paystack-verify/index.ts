@@ -1,9 +1,10 @@
 import { cors, json, paystackKey, settlePayment } from "../_shared/paystack.ts";
+import { connectedPaystackReady } from "../_shared/paystack-routing.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
-  if (!paystackKey()) return json({ error: "Online checkout is not open yet." }, 503);
+  if (!paystackKey() && !connectedPaystackReady()) return json({ error: "Online checkout is not open yet." }, 503);
 
   const body = await req.json().catch(() => null);
   const reference = String(body?.reference ?? "");

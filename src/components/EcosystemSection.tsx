@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { getVentureRaiseShort } from "@/lib/fundraising";
 
 const SITES: Record<string, string> = {
   "demo-advisory": "/advisory", "demo-foundation": "/fundi-africa-foundation", "demo-youthrise": "/youthrise",
@@ -57,7 +58,7 @@ const verticals: Vertical[] = ([
     id: "demo-agro", num: "03", icon: "🌾", category: "Agriculture",
     title: "AgroEvolution",
     desc: "Circular farm inputs, farm data and a direct farm-to-buyer market for smallholders across all types of farming.",
-    ask: "USD 200K", market: "$300B",
+    ask: getVentureRaiseShort("agroevolution"), market: "$300B",
     sliderA: "Farm size (acres)", sliderB: "Soil health",
     scoreLabel: "Yield index", resultLabel: "Season plan ready",
     stages: ["Soil", "Inputs", "Forecast", "Market"],
@@ -66,7 +67,7 @@ const verticals: Vertical[] = ([
     id: "demo-artisan", num: "04", icon: "🎨", category: "Export craft",
     title: "Real Artisan",
     desc: "Export-ready African craft through compliant materials, shared production hubs and AI quality control.",
-    ask: "USD 200K", market: "$38B",
+    ask: getVentureRaiseShort("real-artisan"), market: "$38B",
     sliderA: "Order units", sliderB: "Export readiness",
     scoreLabel: "Quality score", resultLabel: "Buyer pack ready",
     stages: ["Compliance", "Quality", "Pricing", "Export"],
@@ -75,7 +76,7 @@ const verticals: Vertical[] = ([
     id: "demo-circular", num: "05", icon: "♻️", category: "Circular economy",
     title: "EcoCircular",
     desc: "Waste data, a recycling marketplace and verified diversion credits for cities and manufacturers.",
-    ask: "USD 500K",
+    ask: getVentureRaiseShort("ecocircular"),
     sliderA: "Waste volume (t)", sliderB: "Recovery rate",
     scoreLabel: "Tonnes diverted", resultLabel: "Diversion record ready",
     stages: ["Collection", "Sort", "Trace", "Credit"],
@@ -84,7 +85,7 @@ const verticals: Vertical[] = ([
     id: "demo-sherise", num: "06", icon: "👩🏾‍💼", category: "Women's enterprise",
     title: "SheRise",
     desc: "SheRise is building support for income, credit, learning and cover for women, including funding access and enterprise opportunities in Fin Clean Tech's LPG distribution, improved cookstoves (ICS) and solar lighting through licensed partners.",
-    ask: "USD 300K",
+    ask: getVentureRaiseShort("sherise"),
     sliderA: "Monthly sales", sliderB: "Business readiness",
     scoreLabel: "Growth score", resultLabel: "90-day plan ready",
     stages: ["Learn", "Earn", "Credit", "Cover"],
@@ -93,7 +94,7 @@ const verticals: Vertical[] = ([
     id: "demo-health", num: "07", icon: "🏥", category: "Digital health",
     title: "HealthConnect",
     desc: "AI-supported triage, telemedicine and lifestyle medicine connected to local care.",
-    ask: "USD 250K", market: "$21B",
+    ask: getVentureRaiseShort("healthconnect"), market: "$21B",
     sliderA: "Symptoms logged", sliderB: "Care access",
     scoreLabel: "Triage score", resultLabel: "Care pathway ready",
     stages: ["Triage", "Consult", "Record", "Follow-up"],
@@ -102,7 +103,7 @@ const verticals: Vertical[] = ([
     id: "demo-clean", num: "08", icon: "☀️", category: "Clean infrastructure",
     title: "Fin Clean Tech",
     desc: "Fin Clean Tech is building LPG distribution, improved cookstoves (ICS), solar lighting and safe water services, with planned Prime Sustainable funding support and SheRise funding access and women's enterprise opportunities through licensed partners.",
-    ask: "USD 150K", market: "$26B",
+    ask: getVentureRaiseShort("fin-clean-tech"), market: "$26B",
     sliderA: "Monthly spend", sliderB: "Energy coverage",
     scoreLabel: "Savings index", resultLabel: "PAYGO plan ready",
     stages: ["LPG", "ICS", "Solar lighting", "Water", "PAYGO"],
@@ -111,7 +112,7 @@ const verticals: Vertical[] = ([
     id: "demo-prime", num: "09", icon: "💳", category: "Inclusive finance",
     title: "Prime Sustainable",
     desc: "Prime Sustainable is building fair credit and micro insurance through licensed partners, including planned funding for Fin Clean Tech's LPG distribution, improved cookstoves (ICS) and solar lighting alongside SheRise enterprise opportunities.",
-    ask: "USD 250K", market: "$42B",
+    ask: getVentureRaiseShort("prime-sustainable"), market: "$42B",
     sliderA: "Weekly income", sliderB: "Payment consistency",
     scoreLabel: "Affordability score", resultLabel: "Fair offer ready",
     stages: ["Score", "Credit", "Repay", "Insure"],
@@ -320,7 +321,7 @@ export default function EcosystemSection() {
             <span className="font-mono text-[0.6rem] tracking-[0.15em] text-muted-foreground">{v.num} · {v.category}</span>
             {v.ask && (
               <span className="font-mono text-[0.6rem] tracking-[0.1em] uppercase text-primary border border-primary/40 px-2.5 py-0.5">
-                Pre-seed ask: {v.ask}
+                Pre-seed ask: {v.ask}{v.id === "demo-agro" ? " (platform only)" : ""}
               </span>
             )}
             {v.market && (

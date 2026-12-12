@@ -1,0 +1,2 @@
+# Fundraising
+- Derive parent and Group fundraising displays from approved venture investor records through fundraising.ts, keeping Processing separate until overlap is owner-confirmed, so figures cannot drift or double count.

@@ -427,6 +427,7 @@ function RAForm({ kind, initialCraft }: { kind: "buyer" | "artisan"; initialCraf
   const [f, setF] = useState({ name: "", email: "", phone: "", organisation: "", country: "", region: "", buyer_type: "", quantities: "", target_price: "", delivery_date: "", artisan_count: "", monthly_capacity: "", message: "", consent: false, website: "" });
   const [crafts, setCrafts] = useState<string[]>(valid);
   const [submissionId] = useState(() => crypto.randomUUID());
+  const [failReason, setFailReason] = useState<string | null>(null);
   const [state, setState] = useState<"idle" | "sending" | "ok" | "fail">("idle");
   const [craftErr, setCraftErr] = useState(false);
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
@@ -434,7 +435,8 @@ function RAForm({ kind, initialCraft }: { kind: "buyer" | "artisan"; initialCraf
     e.preventDefault();
     if (kind === "artisan" && crafts.length === 0) { setCraftErr(true); return; }
     setState("sending");
-    const ok = await submitEnquiry({ submissionId, target: "real-artisan", kind, ...f, artisan_count: f.artisan_count ? Number(f.artisan_count) : null, crafts, page_path: window.location.pathname + window.location.search });
+    const { ok, reason } = await submitEnquiry({ submissionId, target: "real-artisan", kind, ...f, artisan_count: f.artisan_count ? Number(f.artisan_count) : null, crafts, page_path: window.location.pathname + window.location.search });
+    setFailReason(reason ?? null);
     setState(ok ? "ok" : "fail");
   };
   if (state === "ok") return <p role="status" className="rounded-2xl border border-primary/40 bg-card p-6 font-semibold">{p.success}</p>;
@@ -481,7 +483,7 @@ function RAForm({ kind, initialCraft }: { kind: "buyer" | "artisan"; initialCraf
         <input type="checkbox" required checked={f.consent} onChange={(e) => setF({ ...f, consent: e.target.checked })} className="mt-1 w-4 h-4 accent-[hsl(var(--primary))]" />
         <span>{p.consent}</span>
       </label>
-      {state === "fail" && <p role="alert" className="text-destructive text-[0.9rem]">{p.failure}</p>}
+      {state === "fail" && <p role="alert" className="text-destructive text-[0.9rem]">{failReason ?? p.failure}</p>}
       <Button type="submit" size="lg" disabled={state === "sending"} className={`${btn} w-full`}>
         {buyer ? buyersPage.cta : artisansPage.cta}
       </Button>

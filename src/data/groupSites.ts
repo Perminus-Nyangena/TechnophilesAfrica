@@ -1,6 +1,11 @@
 // Group, Technophiles Advisory and Fundi Africa Foundation site content.
 // Copy is final and should be rendered verbatim. House style: UK English, no dashes in visible text.
 
+import { ventureShared } from './ventures';
+import { getVentureRaiseShort, formatFundingShort, venturePreSeedTotalUsd, processingFundingNote } from '@/lib/fundraising';
+
+const businessRegistrationStatement = `All Technophiles Conglomerate Africa businesses are legally registered in ${ventureShared.businessRegistration.country}.`;
+
 export type Card = { title: string; text: string };
 export type Stat = { value: string; text: string };
 export type Theme = { primary: string; accent: string; background: string; ink: string; headingFont: string; bodyFont: string };
@@ -33,7 +38,7 @@ export const groupPage = {
     eyebrow: "Group overview | Nairobi, Kenya | Founded 2024",
     title: "One group building the businesses, skills and advice that help African producers and households earn more and weather shocks.",
     lead: "Technophiles Conglomerate Africa brings together an advisory practice, seven venture companies, a foundation in formation and a youth arm. Each arm has its own job, its own accounts and its own rules.",
-    status: "Advisory is operating. The seven ventures are in development, with no revenue yet. The Foundation is designed but not yet registered. YouthRise is new, with its Youth Leadership Council in place, and is building its first partnerships.",
+    status: `${businessRegistrationStatement} Advisory is operating. The seven ventures are in development, with no revenue yet. The Foundation is designed but not yet registered. YouthRise is new, with its Youth Leadership Council in place, and is building its first partnerships.`,
     ctas: [
       { label: "Meet the ventures and arms", to: "#arms" },
       { label: "Work with us", to: "#work-with-us" },
@@ -64,7 +69,7 @@ export const groupPage = {
         name: "Technophiles Ventures",
         status: "In development, with plans and decks ready",
         text: "Seven companies, each built to stand alone.",
-        role: "USD 1.85M combined pre seed need.",
+        role: `${formatFundingShort(venturePreSeedTotalUsd)} across seven venture pre seed rounds, excluding Processing.`,
         to: "#ventures",
         cta: "See the seven ventures",
       },
@@ -89,16 +94,16 @@ export const groupPage = {
   },
   ventures: {
     title: "Seven companies, one standard",
-    text: "Each is in development, with separate registration and funding as its own company still to come.",
+    text: `Each company is legally registered in ${ventureShared.businessRegistration.country} and remains in development, with funding still to come. AgroEvolution’s pre seed figure covers its platform round only. ${processingFundingNote}`,
     columns: { company: "Company", does: "What it does", preSeed: "Pre seed" },
     items: [
-      { name: "AgroEvolution", does: "Circular farm inputs, farm data and a direct farm to buyer market across all types of farming", preSeed: "USD 200K", to: "/agroevolution" },
-      { name: "Real Artisan", does: "Export ready craft through compliant materials and AI quality control", preSeed: "USD 200K", to: "/real-artisan" },
-      { name: "EcoCircular", does: "Waste data, a recycling marketplace and verified diversion credits", preSeed: "USD 500K", to: "/ecocircular" },
-      { name: "SheRise", does: "Income, credit, learning and cover for women run micro businesses", preSeed: "USD 300K", to: "/sherise" },
-      { name: "HealthConnect", does: "AI triage, telemedicine and lifestyle medicine", preSeed: "USD 250K", to: "/healthconnect" },
-      { name: "Fin Clean Tech", does: "The model combines LPG distribution, improved cookstoves (ICS), solar lighting and clean water, with Prime Sustainable funding support and SheRise funding access and women's enterprise opportunities through licensed partners", preSeed: "USD 150K", to: "/fin-clean-tech" },
-      { name: "Prime Sustainable", does: "Fair credit and micro insurance for people with no credit file", preSeed: "USD 250K", to: "/prime-sustainable" },
+      { name: "AgroEvolution", does: "Circular farm inputs, farm data and a direct farm to buyer market across all types of farming", preSeed: getVentureRaiseShort("agroevolution"), to: "/agroevolution" },
+      { name: "Real Artisan", does: "Export ready craft through compliant materials and AI quality control", preSeed: getVentureRaiseShort("real-artisan"), to: "/real-artisan" },
+      { name: "EcoCircular", does: "Waste data, a recycling marketplace and verified diversion credits", preSeed: getVentureRaiseShort("ecocircular"), to: "/ecocircular" },
+      { name: "SheRise", does: "Income, credit, learning and cover for women run micro businesses", preSeed: getVentureRaiseShort("sherise"), to: "/sherise" },
+      { name: "HealthConnect", does: "AI triage, telemedicine and lifestyle medicine", preSeed: getVentureRaiseShort("healthconnect"), to: "/healthconnect" },
+      { name: "Fin Clean Tech", does: "The model combines LPG distribution, improved cookstoves (ICS), solar lighting and clean water, with Prime Sustainable funding support and SheRise funding access and women's enterprise opportunities through licensed partners", preSeed: getVentureRaiseShort("fin-clean-tech"), to: "/fin-clean-tech" },
+      { name: "Prime Sustainable", does: "Fair credit and micro insurance for people with no credit file", preSeed: getVentureRaiseShort("prime-sustainable"), to: "/prime-sustainable" },
     ],
   },
   fit: {
@@ -144,11 +149,11 @@ export const groupPage = {
   },
   status: {
     title: "Where the group is today",
-    summary: "Advisory is operating. The seven ventures are in development, with no revenue yet. The Foundation is designed but not yet registered. YouthRise is new, with its Youth Leadership Council in place, and is building its first partnerships.",
+    summary: `${businessRegistrationStatement} Advisory is operating. The seven ventures are in development, with no revenue yet. The Foundation is designed but not yet registered. YouthRise is new, with its Youth Leadership Council in place, and is building its first partnerships.`,
     note: "Everything after today is a plan, not a result.",
     roadmap: [
-      { period: "Today", items: ["Advisory serving clients since July 2024", "Seven venture plans and decks ready", "Foundation blueprint complete", "YouthRise Youth Leadership Council in place"] },
-      { period: "Q4 2026", items: ["Register the first standalone companies", "Open pre seed conversations", "Complete launch preparedness for every venture", "Begin Foundation registration"] },
+      { period: "Today", items: [businessRegistrationStatement, "Advisory serving clients since July 2024", "Seven venture plans and decks ready", "Foundation blueprint complete", "YouthRise Youth Leadership Council in place"] },
+      { period: "Q4 2026", items: ["Open pre seed conversations", "Complete launch preparedness for every venture", "Begin Foundation registration"] },
       { period: "Q1 2027", items: ["First venture pilots live, once funding is secured", "First Foundation cohort, once funded"] },
       { period: "H2 2027", items: ["Seed readiness for the leading ventures", "Next ventures launched on evidence"] },
     ],
@@ -166,8 +171,8 @@ export const groupPage = {
   },
   work: {
     title: "Ways to work with us",
-    amount: "USD 1.85M",
-    amountText: "Combined pre seed need across seven companies, raised one company at a time.",
+    amount: formatFundingShort(venturePreSeedTotalUsd),
+    amountText: `Seven venture pre seed rounds, raised one company at a time. ${processingFundingNote}`,
     ways: [
       { title: "Invest in one company", text: "Pre seed tickets from USD 150K to USD 500K." },
       { title: "Fund the Foundation", text: "Back the first pilot cohort and its outcome data." },
@@ -176,7 +181,7 @@ export const groupPage = {
     ] as Card[],
     possibleTitle: "What this makes possible",
     possible: [
-      "Seven companies registered and ready to pilot",
+      "Seven registered companies ready to pilot once funding is secured",
       "Pilots in farming, crafts, waste, women's enterprise, health, energy and finance",
       "A Foundation that proves skills with real data",
       "Local field and distribution jobs as pilots grow",
@@ -244,7 +249,7 @@ export const advisory = {
     ] as Card[],
   },
   practicesIntro: {
-    title: "Seven practices, deliberately few",
+    title: "Eight practices, deliberately few",
     text: "Each anchored in work the Principal has personally delivered.",
     closing: "A firm that claims expertise in everything is claiming expertise in nothing.",
   },
@@ -429,6 +434,25 @@ export const advisory = {
         "Built pay as you go across twelve countries, serving over one million customers.",
         "Defect rate cut to under 1% from 8% under ISO 9001:2015, with on time delivery above 99%.",
       ],
+    },
+    {
+      slug: "value-addition",
+      number: "08",
+      name: "Value addition across sectors",
+      summary: "Value chain diagnostics, processing, product development, quality systems and market readiness.",
+      headline: "Local resources, turned into products buyers value.",
+      intro: [
+        "We show producers and businesses where processing, product design and quality can add value, then build the case and support delivery. Each mandate starts with buyer demand, costs and the standards to meet.",
+        "Our advice stays independent: clients are never steered towards group ventures, and financiers decide their own investments. Critical minerals processing sits in our dedicated critical minerals practice.",
+      ],
+      services: [
+        "Value chain diagnostics: demand, material flows, costs and margins",
+        "Agriculture and food processing: grading, drying, milling, packaging and use of by products",
+        "Crafts, design and women's enterprise: product development, finishing, costing and routes to market",
+        "Circular materials, clean energy and health supply: recycled inputs, assembly readiness and compliant storage",
+        "Quality and market readiness: plant set up, food safety and certification, buyer requirements, offtake and working capital",
+      ],
+      grounding: [],
     },
   ],
   practiceLabels: { services: "What we do", grounding: "Grounded in", cta: "Discuss a mandate", all: "All practices", previous: "Previous", next: "Next" },

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { venturePreSeedTotalUsd, formatFundingShort } from "@/lib/fundraising";
 import { ventureCount } from '@/lib/ecosystem-facts';
 
 export default function HeroSection() {
@@ -105,7 +106,7 @@ export default function HeroSection() {
               { num: "350", label: "Artisans & Groups Interested" },
               { num: "210", label: "Farmers Interested" },
               { num: "23", label: "Health Professionals Interested" },
-              { num: "USD 1.85M", label: "Pre-Seed Raising" },
+              { num: formatFundingShort(venturePreSeedTotalUsd), label: "Seven venture rounds, excluding Processing" },
             ].map((s, i) => (
             <div key={i} className="text-center flex-1">
               <div className="font-heading text-[1.6rem] font-bold text-primary leading-none">

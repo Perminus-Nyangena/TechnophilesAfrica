@@ -59,12 +59,21 @@ export function AdvisoryHeaderLink() {
   );
 }
 
-export async function submitEnquiry(payload: Record<string, unknown>): Promise<boolean> {
+/** Reads the server's own reason from a failed function call, if it gave one. */
+export async function serverReason(error: unknown): Promise<string | undefined> {
+  const context = (error as { context?: Response } | null)?.context;
+  if (!context || typeof context.json !== "function") return undefined;
+  const body = await context.clone().json().catch(() => null);
+  return typeof body?.error === "string" && body.error ? body.error : undefined;
+}
+
+export async function submitEnquiry(payload: Record<string, unknown>): Promise<{ ok: boolean; reason?: string }> {
   try {
     const { data, error } = await supabase.functions.invoke("venture-enquiry", { body: payload });
-    return !error && Boolean((data as { ok?: boolean } | null)?.ok);
+    if (!error && Boolean((data as { ok?: boolean } | null)?.ok)) return { ok: true };
+    return { ok: false, reason: (await serverReason(error)) ?? ((data as { error?: unknown } | null)?.error as string | undefined) };
   } catch {
-    return false;
+    return { ok: false };
   }
 }
 

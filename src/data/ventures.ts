@@ -85,6 +85,7 @@ export type Venture = {
 };
 
 export const ventureShared = {
+  businessRegistration: { status: 'registered', country: 'Kenya' } as const,
   parentStrip: "Part of Technophiles Conglomerate Africa",
   backToParent: "Back to Technophiles",
   parentAbout:
@@ -116,13 +117,13 @@ export const ventureShared = {
   },
 };
 
-const PRE_LAUNCH = "To be registered as its own company, with no revenue yet.";
+const PRE_LAUNCH = `Legally registered in ${ventureShared.businessRegistration.country}. In development, with no revenue yet.`;
 
 // Approved November 2026 pitch facts; offline trade is not platform traction.
 export const agroEvolutionPitch = {
-  counties: ['Narok', 'Kisii', 'Nyamira'],
+  regions: ['Western', 'Rift Valley', 'Nyanza'],
   // Owner confirmed 1 December 2026: AgroEvolution covers all types of farming.
-  // The six crops below are what the founder's offline trade currently supplies, not a limit on scope.
+  // Historical pitch crops are not a limit on the venture's scope.
   farmingScope: 'All types of farming',
   crops: ['Irish potatoes', 'Onions', 'Tomatoes', 'Maize', 'Beans', 'Peas'],
   inputs: ['Fertilisers', 'Animal feeds', 'Crop inputs'],
@@ -142,6 +143,31 @@ export const agroEvolutionPitch = {
   ],
 };
 
+// Farming scope and examples, not an in-stock or currently supplied catalogue.
+export const agroEvolutionFarmingCategories = [
+  { title: "Field crops", items: ["Maize", "Wheat", "Rice", "Sorghum", "Millet", "Beans", "Peas", "Groundnuts", "Irish potatoes", "Cassava", "Sweet potatoes"] },
+  { title: "Vegetables and herbs", items: ["Onions", "Tomatoes", "Cabbages", "Kale", "Carrots", "Capsicum", "Coriander", "Basil"] },
+  { title: "Fruit farming", items: ["Avocados", "Mangoes", "Bananas", "Citrus", "Passion fruit", "Pineapples", "Papayas"] },
+  { title: "Cash and industrial crops", items: ["Tea", "Coffee", "Sugarcane", "Cotton", "Sunflower", "Sesame", "Pyrethrum"] },
+  { title: "Floriculture and nurseries", items: ["Cut flowers", "Ornamental plants", "Vegetable seedlings", "Fruit tree seedlings", "Tree nurseries"] },
+  { title: "Livestock farming", items: ["Dairy cattle", "Beef cattle", "Goats", "Sheep", "Pigs", "Rabbits", "Camels"] },
+  { title: "Poultry farming", items: ["Layers", "Broilers", "Indigenous chickens", "Ducks", "Turkeys", "Quail"] },
+  { title: "Aquaculture", items: ["Tilapia", "Catfish", "Fish ponds", "Cage farming", "Hatcheries"] },
+  { title: "Beekeeping", items: ["Apiaries", "Bee colonies", "Honey production", "Beeswax", "Pollination"] },
+  { title: "Agroforestry and pasture", items: ["Farm trees", "Fruit and timber intercropping", "Fodder trees", "Pasture grasses", "Hay", "Silage"] },
+  { title: "Specialist farming", items: ["Mushrooms", "Hydroponics", "Aquaponics", "Greenhouse growing", "Insect farming for feed"] },
+  { title: "Farming systems and activities", items: ["Rainfed farming", "Irrigated farming", "Mixed farming", "Organic farming", "Regenerative farming", "Land preparation", "Planting", "Feeding", "Crop and animal care", "Harvesting"] },
+  { title: "Seeds, planting materials and soil inputs", items: ["Seeds", "Seedlings", "Cuttings", "Fertilisers", "Compost", "Manure", "Lime", "Soil testing kits"] },
+  { title: "Crop protection", items: ["Pest traps", "Biological controls", "Approved crop protection products", "Sprayers", "Protective clothing", "Crop netting"] },
+  { title: "Animal, poultry and fish inputs", items: ["Animal feeds", "Poultry feeds", "Fish feeds", "Mineral supplements", "Feeders", "Drinkers", "Animal health supplies through licensed providers"] },
+  { title: "Farm machinery", items: ["Tractors", "Power tillers", "Ploughs", "Harrows", "Planters", "Seed drills", "Cultivators", "Combine harvesters", "Threshers", "Chaff cutters", "Balers", "Farm trailers"] },
+  { title: "Hand tools and workshop equipment", items: ["Hoes", "Spades", "Shovels", "Rakes", "Forks", "Pangas", "Pruning shears", "Wheelbarrows", "Tool sharpening equipment", "Farm repair tools"] },
+  { title: "Irrigation, water and farm energy", items: ["Drip irrigation", "Sprinklers", "Water pumps", "Pipes and hoses", "Water tanks", "Rainwater harvesting", "Solar pumps", "Biogas equipment"] },
+  { title: "Farm structures and production equipment", items: ["Greenhouses", "Shade nets", "Livestock sheds", "Poultry houses", "Fencing", "Milking machines", "Incubators", "Beehives", "Bee suits", "Honey extractors", "Fish aerators"] },
+  { title: "Harvest, storage and processing", items: ["Harvest crates", "Grain dryers", "Hermetic bags", "Silos", "Cold storage", "Milk coolers", "Milling equipment", "Grading equipment", "Weighing scales", "Packaging materials"] },
+  { title: "Farm services and market access", items: ["Agronomy advice", "Veterinary services through licensed providers", "Machinery hire", "Equipment maintenance", "Produce aggregation", "Transport", "Buyer matching", "Finance and insurance referrals through licensed partners"] },
+];
+
 export const ventures: Venture[] = [
   // ---------------------------------------------------------------- AgroEvolution
   {
@@ -152,25 +178,24 @@ export const ventures: Venture[] = [
     theme: { primary: "#2F6B3A", accent: "#C9A227", background: "#F6F4EC", ink: "#1F2A1F", headingFont: "DM Serif Display", bodyFont: "DM Sans" },
     seo: {
       title: "AgroEvolution: Inputs on time and a buyer at harvest in Kenya",
-      description: "AgroEvolution covers all types of farming. We are building a phone first platform for smallholder farmers in Narok, Kisii and Nyamira: seasonal group input orders, buyers before harvest and records for finance through licensed partners.",
+      description: "AgroEvolution covers all types of farming. We are building a phone first platform for smallholder farmers across the Western, Rift Valley and Nyanza regions: seasonal group input orders, buyers before harvest and records for finance through licensed partners.",
     },
     home: {
       eyebrow: "A Technophiles Conglomerate Africa venture",
       title: "Inputs on time and a buyer at harvest.",
-      lead: `We are building one platform from soil to sale for smallholder farmers facing erratic rains in Narok, Kisii and Nyamira. Seasonal group orders, buyers lined up before harvest and simple phone access bring the essentials together around a steadier farm income. AgroEvolution covers all types of farming. ${agroEvolutionDemandSummary}`,
+      lead: `We are building one platform from soil to sale for smallholder farmers facing erratic rains across the Western, Rift Valley and Nyanza regions. Seasonal group orders, buyers lined up before harvest and simple phone access bring the essentials together around a steadier farm income. AgroEvolution covers all types of farming. ${agroEvolutionDemandSummary}`,
       status: "The platform has no users or revenue yet. Farmers, buyers and partners can register interest now.",
       ctas: [
         { label: "See what we are building", to: "/agroevolution/solutions" },
         { label: "Register interest", to: "/agroevolution/get-involved" },
       ],
       focus: {
-        title: "Where we work, what farmers grow",
+        title: "Farming activities, inputs and equipment",
         groups: [
-          { title: "Counties", items: [...agroEvolutionPitch.counties] },
-          { title: "Crops in the founder’s current trade", items: [...agroEvolutionPitch.crops] },
-          { title: "Inputs", items: [...agroEvolutionPitch.inputs] },
+          { title: "Regions", items: [...agroEvolutionPitch.regions] },
+          ...agroEvolutionFarmingCategories,
         ],
-        note: "AgroEvolution covers all types of farming; the crops listed are what the founder’s offline trade currently supplies. Irish potato is Kenya’s second most important food crop after maize, grown by about 800,000 smallholder farmers. Narok is a major potato producing county; Kisii and Nyamira are newer potato areas using improved, heat tolerant varieties. Sources: PotatoPro, citing KEPHIS (2022), and the Kenya potato market profile.",
+        note: "AgroEvolution covers all types of farming. These examples span the activities, inputs, machinery, tools and services we are preparing to connect through the platform; they are not a current stock or delivery list. Execution of the broader supply offering depends on financing and suitable partners.",
       },
       problemTitle: "Erratic rain, uncertain buyers",
       problemText: "Farmers need inputs before the rains and a buyer before the glut. When harvests arrive together, produce can spoil or sell for less than it cost to grow.",
@@ -194,10 +219,10 @@ export const ventures: Venture[] = [
       audiences: [
         { title: "Farmers and farmer groups", text: "AgroEvolution covers all types of farming. Tell us what you grow or keep, and help shape seasonal input orders and buyer matching." },
         { title: "Cooperatives", text: "Bring organised farmer groups into the first season and help gather reliable results." },
-        { title: "Input distributors", text: "Work with us on fertilisers, animal feeds and crop inputs timed to local planting seasons." },
+        { title: "Input and equipment partners", text: "Work with us on seeds, fertilisers, feeds, farming machinery, tools, irrigation and production equipment aligned with farmers’ needs." },
         { title: "Anchor buyers", text: "Processors, schools and retailers can discuss volumes and buying agreements ahead of harvest." },
         { title: "Licensed lenders and insurers", text: "Explore finance and insurance referrals built on farmer purchase and sales records, with consent." },
-        { title: "County partners and investors", text: "Support field access, evidence gathering and the funded platform build in Narok, Kisii and Nyamira." },
+        { title: "County partners and investors", text: "Support field access, evidence gathering and the funded platform build across the Western, Rift Valley and Nyanza regions." },
       ],
       principlesTitle: "A steadier income, season after season",
       principles: [
@@ -216,7 +241,7 @@ export const ventures: Venture[] = [
         "The founder’s order book, receipts and customer list provide a starting point for the funded platform.",
       ],
       record: [
-        { value: `${agroEvolutionPitch.repeatCustomersMinimum}+`, text: `repeat farmer customers in the founder’s offline trade since ${agroEvolutionPitch.offlineSince}, across Narok, Kisii and Nyamira` },
+        { value: `${agroEvolutionPitch.repeatCustomersMinimum}+`, text: `repeat farmer customers in the founder’s offline trade since ${agroEvolutionPitch.offlineSince}, across the Western, Rift Valley and Nyanza regions` },
         { value: `${agroEvolutionPitch.marginPercent.min} to ${agroEvolutionPitch.marginPercent.max}%`, text: "margin on inputs supplied in the founder’s offline trade, with no outside capital, platform or marketing budget" },
         { value: "Founder led", text: "trade runs in Perminus Nyangena’s own name, with casual field workers; market linkage and logistics are coordinated for farmers" },
         { value: "210", text: "farmers have separately expressed interest in AgroEvolution; this is not the offline customer count or a count of platform users" },
@@ -260,18 +285,16 @@ export const ventures: Venture[] = [
       {
         slug: "circular-inputs",
         name: "Seasonal Group Input Orders",
-        tagline: "Fertilisers, animal feeds and crop inputs before the rains",
+        tagline: "Farming inputs, machinery, tools and equipment aligned with seasonal needs",
         headline: "The inputs farmers need, when they need them.",
         intro: [
-          "The founder’s offline trade supplies fertilisers, animal feeds and crop inputs for Irish potatoes, onions, tomatoes, maize, beans and peas in Narok, Kisii and Nyamira.",
-          "AgroEvolution covers all types of farming. The crops named above are what the offline trade currently supplies, not a limit on what we serve.",
-          "We are building seasonal group orders around that experience, aggregating demand so farmers can pay less and have inputs before the rains. Digital ordering is planned, not open yet.",
+          "AgroEvolution covers all types of farming, from crops, livestock and poultry to aquaculture, beekeeping, agroforestry and specialist production.",
+          "We are preparing to connect farmers with inputs, machinery, tools, equipment and services across these activities. The examples below describe the scope being developed, not products currently available for purchase.",
+          "We are building seasonal group orders to aggregate demand so farmers can pay less and have essentials when they need them. Digital ordering is planned, not open yet.",
           agroEvolutionDemandSummary,
         ],
         features: [
-          { title: "Fertilisers", text: "Group demand timed to planting seasons." },
-          { title: "Animal feeds", text: "Feed orders included alongside crop requirements." },
-          { title: "Crop inputs", text: "Seasonal orders across all types of farming, starting with the crops the offline trade currently supplies." },
+          ...agroEvolutionFarmingCategories.map(category => ({ title: category.title, text: category.items.join(", ") + "." })),
           { title: "Distributor networks", text: "Input distributors and farmer groups form the route into local communities." },
         ],
         standards: ["The platform’s group ordering feature is planned for this round.", "Offline trade and platform activity are recorded separately.", "Digital deployment follows once funding is secured."],
@@ -323,7 +346,7 @@ export const ventures: Venture[] = [
         "A first platform version for existing customers, using SMS and WhatsApp",
         "A technology lead and a field operations lead",
         "One full season of verified results and the first anchor buyer agreements",
-        "Farmer groups across Narok, Kisii and Nyamira",
+        "Farmer groups across the Western, Rift Valley and Nyanza regions",
         "An independent impact study, a first finance partner pilot and seed round readiness",
       ],
       revenue: [
@@ -336,15 +359,15 @@ export const ventures: Venture[] = [
         title: "Go to market",
         lead: "Land, prove, scale: farmer groups and cooperatives, input distributors, anchor buyers, SMS, WhatsApp and field agents are the planned channels.",
         items: [
-          { title: "Market penetration", text: "Land with current customers first: move the 200+ repeat offline customers onto the platform, then organised farmer groups in Narok, Kisii and Nyamira. Established input distributor networks support market penetration." },
+          { title: "Market penetration", text: "Land with current customers first: move the 200+ repeat offline customers onto the platform, then organised farmer groups across the Western, Rift Valley and Nyanza regions. Established input distributor networks support market penetration." },
           { title: "Prove: one season of evidence", text: "Publish verified yield, price and income results with the season’s weather context." },
-          { title: "Scale: data, finance and new counties", text: "Build towards neighbouring counties, anchor buyer contracts and farm finance through licensed partners." },
+          { title: "Scale: data, finance and new regions", text: "Build towards neighbouring regions, anchor buyer contracts and farm finance through licensed partners." },
         ],
       },
       milestones: [
         { period: "Months 1 to 3", items: ["Trade and customer records moved into AgroEvolution Ltd", "Monthly management accounts in place", "Technology lead hired"] },
         { period: "Months 4 to 6", items: ["First platform version live with existing customers by SMS and WhatsApp, once funding is secured", "Field operations lead hired"] },
-        { period: "Months 7 to 12", items: ["One full season of verified results", "First anchor buyer agreements", "Farmer groups onboarded across all three counties"] },
+        { period: "Months 7 to 12", items: ["One full season of verified results", "First anchor buyer agreements", "Farmer groups onboarded across all three regions"] },
         { period: "Months 13 to 18", items: ["Independent impact study published", "First finance partner pilot", "Ready to raise a seed round"] },
       ],
       founder: [
@@ -358,7 +381,7 @@ export const ventures: Venture[] = [
       ],
       hiring: [
         { role: "Technology lead (CTO)", when: "Months 1 to 3 after funding", text: "Technology, data, AI and the first platform version." },
-        { role: "Field operations lead", when: "Months 4 to 6 after funding", text: "Farmer onboarding, field agents and seasonal operations across all three counties." },
+        { role: "Field operations lead", when: "Months 4 to 6 after funding", text: "Farmer onboarding, field agents and seasonal operations across all three regions." },
       ],
       needsText: "This round combines the platform build with the people, records and partnerships needed to test it over a full season.",
       needs: [
@@ -369,7 +392,7 @@ export const ventures: Venture[] = [
     },
     involve: {
       title: "Get involved with AgroEvolution",
-      lead: "Tell us what you farm, and about your crops, input needs or buying requirements in Narok, Kisii and Nyamira. AgroEvolution covers all types of farming. Farmers, farmer groups, cooperatives, input distributors, buyers, county partners, licensed lenders and insurers, and investors can reach us here without signing in.",
+      lead: "Tell us what you farm, and about your crops, input needs or buying requirements across the Western, Rift Valley and Nyanza regions. AgroEvolution covers all types of farming. Farmers, farmer groups, cooperatives, input distributors, buyers, county partners, licensed lenders and insurers, and investors can reach us here without signing in.",
       types: ["Farmer or farmer group", "Buyer or processor", "Cooperative or agribusiness", "Input distributor", "County or partner organisation", "Lender or insurer", "Investor"],
       interestLabel: "Farming, crops or inputs of interest",
       consent: "I agree that AgroEvolution may store these details to respond to my enquiry.",

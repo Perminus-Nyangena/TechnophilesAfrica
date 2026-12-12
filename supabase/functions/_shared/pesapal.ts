@@ -1,4 +1,4 @@
-import { db } from './paystack.ts';
+import { db, sendPaymentEmails } from './paystack.ts';
 import { matchesPesapalPayment } from './pesapal-rules.ts';
 const BASE = 'https://pay.pesapal.com/v3/api';
 export async function pesapalToken(): Promise<string> {
@@ -30,6 +30,7 @@ export async function settlePesapal(reference: string, tracking: string) {
     if (invoiceError || !invoice) throw new Error('Invoice settlement not confirmed');
     const { error: paymentError } = await client.from('payments').update({ status: 'paid', paid_at: paidAt, channel: String(tx.payment_method ?? '') }).eq('reference', reference);
     if (paymentError) throw new Error('Payment settlement not confirmed');
+    if (!row.emails_sent) await sendPaymentEmails({ ...row, status: 'paid', paid_at: paidAt, channel: String(tx.payment_method ?? '') });
     return { found: true, status: 'paid' };
   }
   if ([1, 2, 3].includes(Number(tx.status_code))) {

@@ -16,6 +16,7 @@ export default function ArmEnquiryForm({ foundationSite, youthriseSite }: Props)
   const name = youthriseSite ? selected : foundationSite ? foundation.programmes.find(p => p.slug === selected)?.name : advisory.practices.find(p => p.slug === practiceSlug)?.name;
   const [f, setF] = useState({ role: '', name: '', phone: '', email: '', organisation: '', country: '', interest: name ?? selected, message: '', consent: false, website: '' });
   const [submissionId] = useState(() => crypto.randomUUID());
+  const [failReason, setFailReason] = useState<string | null>(null);
   const [state, setState] = useState<'idle' | 'sending' | 'ok' | 'fail'>('idle');
   useEffect(() => { setF(old => ({ ...old, interest: name ?? selected })); }, [name, selected]);
   useEffect(() => {
@@ -29,7 +30,8 @@ export default function ArmEnquiryForm({ foundationSite, youthriseSite }: Props)
     e.preventDefault();
     if (state === 'sending') return;
     setState('sending');
-    const ok = await submitEnquiry({ submissionId, target: 'venture', venture: site.slug, ...f, page_path: window.location.pathname + window.location.search });
+    const { ok, reason } = await submitEnquiry({ submissionId, target: 'venture', venture: site.slug, ...f, page_path: window.location.pathname + window.location.search });
+    setFailReason(reason ?? null);
     setState(ok ? 'ok' : 'fail');
   };
   return <section id={youthriseSite ? 'youthrise-enquiry' : foundationSite ? 'foundation-enquiry' : 'advisory-enquiry'} className="py-4 sm:py-12 border-t border-border max-w-3xl scroll-mt-40"><h2 className="arm-heading font-bold text-2xl mb-4 sm:mb-6">{form.title}</h2>{foundationSite && <Notice>{foundation.partner.form.note}</Notice>}{youthriseSite && <Notice>{youthrise.work.form.note}</Notice>}{state === 'ok' ? <p role="status" className="bg-secondary border-l-4 border-primary p-6">{form.success}</p> : <>{!foundationSite && !youthriseSite && <div className="mb-5 flex flex-wrap items-center gap-3 rounded-lg border border-border bg-card p-4"><p className="text-sm text-muted-foreground flex-1 min-w-[12rem]">Prefer to talk first? Message the Advisory team on WhatsApp.</p><WhatsAppButton message="Hello, I would like to discuss Technophiles Advisory services." label="WhatsApp Advisory" /></div>}<form onSubmit={submit} className="relative space-y-3 sm:space-y-5">
@@ -45,7 +47,7 @@ export default function ArmEnquiryForm({ foundationSite, youthriseSite }: Props)
     <Field label={form.interestLabel}><input className={inputCls} maxLength={500} value={f.interest} onChange={set('interest')}/></Field>
     <Field label="Message"><textarea className={inputCls} maxLength={4000} rows={5} value={f.message} onChange={set('message')}/></Field>
     <label className="flex gap-3 items-start text-sm leading-relaxed"><input className="mt-1 size-4 shrink-0" type="checkbox" required checked={f.consent} onChange={e => setF(old => ({ ...old, consent: e.target.checked }))}/><span>{form.consent}</span></label>
-    {state === 'fail' && <p role="alert" className="text-destructive">{form.failure}</p>}
+    {state === 'fail' && <p role="alert" className="text-destructive">{failReason ?? form.failure}</p>}
     <Button size="lg" type="submit" className="rounded-lg w-full sm:w-auto" disabled={state === 'sending'} aria-busy={state === 'sending'}>{youthriseSite ? youthrise.nav.work : foundationSite ? foundation.nav.partner : advisory.practiceLabels.cta}</Button>
   </form></>}</section>;
 }

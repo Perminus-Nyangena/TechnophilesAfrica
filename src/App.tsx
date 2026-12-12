@@ -9,11 +9,12 @@ import GroupPage from "./pages/GroupPage";
 import VentureInvestors from "./pages/VentureInvestors";
 import { YouthRiseLayout, YouthRiseHome, YouthRiseFocus, YouthRiseLeadership, YouthRiseWork } from "./pages/YouthRiseSite";
 import { ArmLayout, ArmHome, AdvisoryPractices, AdvisoryPractice, AdvisoryRecord, AdvisoryEngage, FoundationMethodPage, FoundationProgrammes, FoundationProgramme, FoundationGovernance, FoundationPartner } from "./pages/ArmSite";
+import AgroEvolutionProcessing from "./pages/AgroEvolutionProcessing";
 import NotFound from "./pages/NotFound";
 import {
   RealArtisanLayout, RAHome, RACrafts, RADepartment, RABuyers, RAArtisans, RAImpact, RAEnquire,
 } from "./pages/RealArtisanSite";
-import { VentureLayout, VentureHome, VentureSolutions, VentureService, VentureImpact, VentureInvolve } from "./pages/VentureSite";
+import { VentureLayout, VentureHome, VentureSolutions, VentureService, VentureImpact, VentureInvolve, VentureMarket } from "./pages/VentureSite";
 import { ShopHome, ShopProduct } from "./pages/ShopSite";
 import PrivacyPage from "./pages/PrivacyPage";
 import PaymentConfirmation from "./pages/PaymentConfirmation";
@@ -85,6 +86,7 @@ const App = () => (
           <Route path="/product/:handle" element={<ShopProduct />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/sell" element={<SellPage />} />
+          <Route path="/agroevolution/processing/:page?" element={<AgroEvolutionProcessing />} />
           <Route path="/:venture" element={<VentureLayout />}>
             <Route index element={<VentureHome />} />
             <Route path="solutions" element={<VentureSolutions />} />
@@ -92,6 +94,7 @@ const App = () => (
             <Route path="impact" element={<VentureImpact />} />
             <Route path="investors" element={<VentureInvestors />} />
             <Route path="get-involved" element={<VentureInvolve />} />
+            <Route path="market" element={<VentureMarket />} />
           </Route>
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

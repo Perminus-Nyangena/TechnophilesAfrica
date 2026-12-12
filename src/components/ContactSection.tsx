@@ -2,6 +2,7 @@ import MessageDialog from "@/components/MessageDialog";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { publicContacts, founderGitHub } from "@/lib/contacts";
 import { supabase } from "@/integrations/supabase/client";
+import { serverReason } from "@/components/subsite/shared";
 
 const INVESTOR_TYPES = [
   "Institutional Investor",
@@ -32,10 +33,10 @@ export default function ContactSection() {
       const { data, error: fnError } = await supabase.functions.invoke("investor-materials", { body: { ...form, submissionId } });
       if (fnError || !data?.saved) throw fnError ?? new Error("not saved");
       setStatus("done");
-    } catch {
+    } catch (failure) {
       // A failed attempt may have been partly processed; use a fresh ID for the retry.
       setSubmissionId(crypto.randomUUID());
-      setError("Your request could not be sent. Please check your details and try again.");
+      setError((await serverReason(failure)) ?? "Your request could not be sent. Please check your details and try again.");
       setStatus("idle");
     }
   };

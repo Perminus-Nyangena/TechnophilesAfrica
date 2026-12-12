@@ -13,6 +13,8 @@ import { ventureLogo } from '@/lib/venture-logos';
 import { leaderPhoto } from '@/lib/leader-photos';
 import { ExportManufacturing, WhyUs } from '@/components/subsite/VentureSections';
 import { Columns, Notice, StatusNote } from '@/components/group/presentation';
+import { FarmingCategoryBrowser } from '@/components/subsite/FarmingCategoryBrowser';
+import { AgroEvolutionMarket } from '@/components/subsite/AgroEvolutionMarket';
 type Item = string | Card;
 
 type Ctx = { v: Venture; base: string };
@@ -69,6 +71,7 @@ export function VentureLayout() {
     { label: VS.navLabels.solutions, to: `${base}/solutions` },
     { label: VS.navLabels.impact, to: `${base}/impact` },
     { label: VS.navLabels.investors, to: `${base}/investors` },
+    ...(v.slug === 'agroevolution' ? [{ label: 'Market', to: `${base}/market` }] : []),
     { label: VS.navLabels.involve, to: `${base}/get-involved` },
   ];
   const link = ({ isActive }: { isActive: boolean }) =>
@@ -150,7 +153,8 @@ export function VentureHome() {
       {h.safetyNotice && <p role="note" className="rounded-lg border border-destructive/40 bg-destructive/5 px-4 py-3 text-sm max-w-3xl mb-3">{h.safetyNotice}</p>}
       <div className="flex flex-col sm:flex-row gap-3 mt-6">{h.ctas.map((c,i)=><Button key={c.to} asChild size="lg" variant={i?'outline':'default'} className="rounded-full h-auto min-h-12 py-3 whitespace-normal"><Link to={c.to}>{c.label}</Link></Button>)}</div>
     </section>
-    {h.focus && <Section title={h.focus.title}><Columns groups={h.focus.groups}/><p className="text-sm text-muted-foreground mt-6">{h.focus.note}</p></Section>}
+    {h.focus && <Section title={h.focus.title}>{v.slug === 'agroevolution' ? <><Columns groups={h.focus.groups.slice(0, 1)} /><div className="mt-8"><FarmingCategoryBrowser /></div></> : <Columns groups={h.focus.groups}/>}<p className="text-sm text-muted-foreground mt-6">{h.focus.note}</p></Section>}
+    {v.slug === 'agroevolution' && <><AgroEvolutionMarket base={base} /><div className="pb-10"><Button asChild size="lg"><Link to={`${base}/market`}>Open AgroEvolution Market</Link></Button> <Button asChild size="lg" variant="outline" className="mt-3 sm:mt-0 sm:ml-3"><Link to="/agroevolution/processing">Visit AgroEvolution Processing</Link></Button></div></>}
     <Section title={h.problemTitle} text={h.problemText}><Cards items={h.problems}/></Section>
     <Section title={h.offeringsTitle} text={h.offeringsText}><OfferingCards v={v} base={base}/><p className="text-sm text-muted-foreground mt-6">{h.offeringsNote}</p></Section>
     <Section title={h.stepsTitle}><Cards items={h.steps} numbered/></Section>
@@ -190,7 +194,7 @@ export function VentureService() {
       <h1 className="font-heading font-extrabold text-[2rem] sm:text-[2.6rem] leading-tight mb-5">{s.headline}</h1>
       {s.intro.map((p, i) => <p key={i} className="text-[1.02rem] leading-relaxed text-muted-foreground mb-4">{p}</p>)}
       <h2 className="font-heading font-bold text-xl mt-8 mb-4">{VS.offeringLabels.features}</h2>
-      <Cards items={s.features} />
+      {v.slug === 'agroevolution' && s.slug === 'circular-inputs' ? <><FarmingCategoryBrowser /><div className="mt-6"><Cards items={s.features.filter(feature => feature.title === 'Distributor networks')} /></div></> : <Cards items={s.features} />}
       <h2 className="font-heading font-bold text-xl mt-8 mb-4">{VS.offeringLabels.standards}</h2>
       <Checklist items={s.standards} />
       <Button asChild size="lg" className="rounded-full mt-8 w-full sm:w-auto"><Link to={`${base}/get-involved`}>{VS.offeringLabels.cta}</Link></Button>
@@ -228,12 +232,14 @@ export function VentureInvolve() {
   usePageMeta(`${i.title}`, i.lead);
   const [f, setF] = useState({ role: selectedInvolveType(i.types, params.get("role")), name: "", phone: "", email: "", organisation: "", country: "", region: "", interest: "", message: "", consent: false, website: "" });
   const [submissionId] = useState(() => crypto.randomUUID());
+  const [failReason, setFailReason] = useState<string | null>(null);
   const [state, setState] = useState<"idle" | "sending" | "ok" | "fail">("idle");
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setState("sending");
-    const ok = await submitEnquiry({ submissionId, target: "venture", venture: v.slug, ...f, page_path: window.location.pathname });
+    const { ok, reason } = await submitEnquiry({ submissionId, target: "venture", venture: v.slug, ...f, page_path: window.location.pathname });
+    setFailReason(reason ?? null);
     setState(ok ? "ok" : "fail");
     if (ok && v.slug === "healthconnect") void reportHealthConnectEnquiry();
   };
@@ -265,10 +271,17 @@ export function VentureInvolve() {
             <input type="checkbox" required checked={f.consent} onChange={(e) => setF({ ...f, consent: e.target.checked })} className="mt-1 w-4 h-4 accent-[hsl(var(--primary))]" />
             <span>{i.consent}</span>
           </label>
-          {state === "fail" && <p role="alert" className="text-destructive text-[0.9rem]">{i.failure}</p>}
+          {state === "fail" && <p role="alert" className="text-destructive text-[0.9rem]">{failReason ?? i.failure}</p>}
           <Button type="submit" size="lg" disabled={state === "sending"} className="rounded-full w-full">{VS.offeringLabels.cta}</Button>
         </form>
       )}
     </section>
   );
+}
+
+export function VentureMarket() {
+  const { v, base } = useV();
+  usePageMeta(`Market | ${v.name}`, 'Browse the AgroEvolution market of farm inputs, machinery, tools, equipment and services.');
+  if (v.slug !== 'agroevolution') return <Navigate replace to={base} />;
+  return <AgroEvolutionMarket base={base} />;
 }

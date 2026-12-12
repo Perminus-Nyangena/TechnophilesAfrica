@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
+import { FunctionsHttpError } from "@supabase/supabase-js";
 import SubmissionSignIn from "@/components/SubmissionSignIn";
 import { validateCheckout } from "@/lib/payment-rules";
 
@@ -74,6 +75,7 @@ export default function PaymentsSection() {
   const [form, setForm] = useState({ name: "", email: "", phone: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [starting, setStarting] = useState(false);
+  const [checkoutUrl, setCheckoutUrl] = useState<string | null>(null);
   const [provider, setProvider] = useState<'paystack' | 'pesapal'>('paystack');
   // "Request to buy" on an approved seller product links here with its server-issued price code.
   useEffect(() => {
@@ -98,7 +100,12 @@ export default function PaymentsSection() {
       body: { ...checked.value, origin: window.location.origin },
     });
     setStarting(false);
-    const message = (data as Record<string, unknown> | null)?.error;
+    // On a refusal the server's own reason arrives in the error body, not in data.
+    let body = data as Record<string, unknown> | null;
+    if (error instanceof FunctionsHttpError) {
+      body = await error.context.json().catch(() => null);
+    }
+    const message = body?.error;
     const authorizationUrl = (data as Record<string, unknown> | null)?.authorizationUrl;
     if (error || typeof authorizationUrl !== "string") {
       setErrors({
@@ -106,6 +113,12 @@ export default function PaymentsSection() {
           ? message
           : "The payment page could not be opened. Please try again or send a payment enquiry.",
       });
+      return;
+    }
+    // Paystack refuses to load inside a frame (such as the editor preview), so open it in its own tab there.
+    if (window.self !== window.top) {
+      window.open(authorizationUrl, "_blank", "noopener");
+      setCheckoutUrl(authorizationUrl);
       return;
     }
     window.location.assign(authorizationUrl);
@@ -275,6 +288,12 @@ export default function PaymentsSection() {
               <CreditCard /> {starting ? "Opening secure payment page…" : "Pay now"}
             </Button>
             {errors.form && <p role="alert" className="text-sm text-destructive mt-3">{errors.form}</p>}
+            {checkoutUrl && (
+              <p role="status" className="text-sm mt-3">
+                Your Paystack payment page is ready.{" "}
+                <a href={checkoutUrl} target="_blank" rel="noopener noreferrer" className="underline font-semibold text-primary">Open Paystack checkout</a>
+              </p>
+            )}
             <p className="text-xs text-muted-foreground mt-3">
               You will be taken to {provider === 'pesapal' ? 'Pesapal' : 'Paystack'} to complete payment. If this invoice already has a payment in progress, its original payment page will reopen. Do not pay again if you have already been charged.
             </p>

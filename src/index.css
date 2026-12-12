@@ -358,3 +358,29 @@ section + section { border-top: 1px solid hsl(var(--border) / 0.35); }
   .grid > .p-8, .grid > .p-10 { padding: 1.25rem; }
   .grid p, .grid h3 { overflow-wrap: break-word; hyphens: manual; }
 }
+
+/* AgroEvolution Processing: deep green and mango gold on white (owner brand brief) */
+.agp-theme {
+  --background: 0 0% 100%;
+  --foreground: 141 40% 12%;
+  --card: 45 60% 97%;
+  --card-foreground: 141 40% 12%;
+  --primary: 141 44% 22%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 40 82% 92%;
+  --secondary-foreground: 141 40% 12%;
+  --muted: 45 40% 95%;
+  --muted-foreground: 141 15% 32%;
+  --accent: 40 82% 50%;
+  --accent-foreground: 141 40% 12%;
+  --border: 141 20% 86%;
+  --ring: 141 44% 22%;
+}
+/* Insect Protein keeps its own colour, never shown beside Healthy Living Foods */
+.agp-insect {
+  --card: 30 30% 95%;
+  --primary: 25 45% 28%;
+  --secondary: 30 35% 90%;
+  --accent: 75 45% 38%;
+  --border: 30 20% 84%;
+}

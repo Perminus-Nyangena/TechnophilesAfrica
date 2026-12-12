@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
+import { serverReason } from "@/components/subsite/shared";
 
 export type MessageTopic =
   | "General enquiry"
@@ -29,9 +30,9 @@ export default function MessageDialog({ topic, detail = "", title, children }: {
       const { data, error: err } = await supabase.functions.invoke("site-message", { body: { ...f, topic, detail, submissionId: id } });
       if (err || !data?.saved) throw err ?? new Error("not saved");
       setStatus("done");
-    } catch {
+    } catch (failure) {
       setId(crypto.randomUUID());
-      setError("Your message could not be sent. Please check your details and try again.");
+      setError((await serverReason(failure)) ?? "Your message could not be sent. Please check your details and try again.");
       setStatus("idle");
     }
   };

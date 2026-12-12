@@ -72,7 +72,27 @@ async function updateEnquiry(submissionId: string, patch: Record<string, unknown
   }
 }
 
-// Only a verified, non-anonymous signed-in account may trigger AI or update its saved enquiry.
+async function notifyEnquiry(submissionId: string, details: Record<string, unknown>) {
+  let sent = false;
+  let reason: string | null = null;
+  try {
+    const delivery = await sendTemplateEmail("investor-enquiry", "contact@technophilesafrica.com", {
+      idempotencyKey: `investor-enquiry-${submissionId}`,
+      replyTo: String(details.email ?? ""),
+      templateData: { ...details, summary: "Enquiry saved. AI recommendations are processed separately." },
+    });
+    sent = delivery.sent;
+    if (!sent) reason = "Email delivery blocked for the owner's inbox.";
+  } catch (e) {
+    reason = (e as { code?: string }).code === "domain_not_verified"
+      ? "The sender domain is not verified yet, so the email could not be sent."
+      : "The enquiry email could not be sent.";
+  }
+  await updateEnquiry(submissionId, { enquiry_sent: sent, delivery_error: reason, updated_at: new Date().toISOString() });
+  return { sent, reason };
+}
+
+// Only a verified, non-anonymous signed-in account may trigger AI processing.
 async function hasSignedInUser(req: Request) {
   const auth = req.headers.get("Authorization") ?? "";
   if (!auth.startsWith("Bearer ") || !SUPABASE_URL) return false;
@@ -117,9 +137,25 @@ Deno.serve(async (req) => {
     });
     if (!saved) return json({ error: "We could not record your enquiry. Please try again." }, 500);
 
-    // Signed-out visitors: the enquiry is saved insert-only for the owner inbox; no AI, email or updates.
+    // Notify after every protected insert, before optional AI processing.
+    // Replayed submission IDs return above and cannot trigger another email.
+    const notification = await notifyEnquiry(submissionId, {
+      name, email, interests: interests.slice(0, 2000),
+      organisation: String(investor.organisation ?? "").slice(0, 200),
+      phone: String(investor.phone ?? "").slice(0, 60),
+    });
+
+    // Signed-out visitors still email the owner; only AI recommendations require sign-in.
     if (!(await hasSignedInUser(req))) {
-      return json({ summary: null, recommendations: [], nextSteps: [], enquirySaved: true, enquirySent: false, aiSkipped: true });
+      return json({
+        summary: null,
+        recommendations: [],
+        nextSteps: [],
+        enquirySaved: true,
+        enquirySent: notification.sent,
+        deliveryError: notification.reason,
+        aiSkipped: true,
+      });
     }
 
     const apiKey = Deno.env.get("LOVABLE_API_KEY");
@@ -181,21 +217,7 @@ Recommend 1-3 of the seven pre-launch ventures using exact names above. Technoph
       next_steps: recommendation.nextSteps ?? null,
       updated_at: new Date().toISOString(),
     });
-    try {
-      const delivery = await sendTemplateEmail("investor-enquiry", "contact@technophilesafrica.com", {
-        idempotencyKey: `investor-enquiry-${submissionId}`, replyTo: email,
-        templateData: { ...recommendation, name, email, interests: interests.slice(0, 2000), organisation: String(investor.organisation ?? "").slice(0, 200), phone: String(investor.phone ?? "").slice(0, 60) },
-      });
-      await updateEnquiry(submissionId, { enquiry_sent: delivery.sent, delivery_error: delivery.sent ? null : "Email delivery blocked for the owner's inbox.", updated_at: new Date().toISOString() });
-      return json({ ...recommendation, enquirySaved: true, enquirySent: delivery.sent, deliveryError: delivery.sent ? null : "Email delivery is blocked for the owner's inbox. Your enquiry is saved and can be reviewed directly." });
-    } catch (e) {
-      const code = (e as { code?: string }).code;
-      const reason = code === "domain_not_verified"
-        ? "The sender domain is not verified yet, so the email could not be sent."
-        : "The enquiry email could not be sent.";
-      await updateEnquiry(submissionId, { enquiry_sent: false, delivery_error: reason, updated_at: new Date().toISOString() });
-      return json({ ...recommendation, enquirySaved: true, enquirySent: false, deliveryError: "Your recommendations are ready and your enquiry is saved, but the email to the owner could not be sent." });
-    }
+    return json({ ...recommendation, enquirySaved: true, enquirySent: notification.sent, deliveryError: notification.reason });
   } catch (e) {
     console.error(e);
     return json({ error: "Unexpected error." }, 500);

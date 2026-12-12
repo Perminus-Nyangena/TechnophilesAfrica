@@ -77,7 +77,7 @@ export function AdvisoryPractice() {
     {p.intro.map(t => <p key={t} className="text-lg text-muted-foreground mb-5 leading-relaxed">{t}</p>)}
     {supplyChain && <div className="pt-2 pb-8"><CTA to={enquiry}>{supplySearch.enquiryLabel}</CTA></div>}
     <Section title={a.practiceLabels.services}><List items={p.services}/></Section>
-    <Section title={a.practiceLabels.grounding}><List items={p.grounding}/></Section>
+    {p.grounding.length > 0 && <Section title={a.practiceLabels.grounding}><List items={p.grounding}/></Section>}
     {supplyChain ? <Section title={supplySearch.diagnosticTitle} text={supplySearch.diagnosticText}><CTA to={enquiry}>{supplySearch.enquiryLabel}</CTA></Section> : <CTA to={enquiry}>{a.practiceLabels.cta}</CTA>}
     <nav className="border-t border-border mt-12 pt-6 flex flex-wrap gap-5 justify-between text-sm">{previous && <Link className="inline-flex items-center gap-2 underline" to={`/advisory/practices/${previous.slug}`}><ArrowLeft size={16}/>{a.practiceLabels.previous}</Link>}<Link className="underline" to="/advisory/practices">{a.practiceLabels.all}</Link>{next && <Link className="inline-flex items-center gap-2 underline" to={`/advisory/practices/${next.slug}`}>{a.practiceLabels.next}<ArrowRight size={16}/></Link>}</nav>
   </article>;

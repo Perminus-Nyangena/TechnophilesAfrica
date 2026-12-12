@@ -82,12 +82,14 @@ export default function InvestorAdvisor() {
           {loading && <p className="text-muted-foreground text-sm animate-pulse">Matching your interests to our ecosystem…</p>}
           {result && (
             <div className="space-y-6">
-              <p role="status" className={result.enquirySent || result.aiSkipped ? "text-primary text-sm" : "text-destructive text-sm"}>
+              <p role="status" className={result.enquirySent ? "text-primary text-sm" : "text-destructive text-sm"}>
                 {result.aiSkipped
-                  ? "Thank you. Your enquiry is saved and Perminus Nyangena will reply to your email address. Sign in to also get instant AI venture recommendations."
+                  ? result.enquirySent
+                    ? "Thank you. Your enquiry has been emailed to Perminus Nyangena. He can reply to your email address. Sign in to also get instant AI venture recommendations."
+                    : `Your enquiry is saved for Perminus Nyangena to review in the app. ${result.deliveryError ?? ""} Sign in to also get instant AI venture recommendations.`
                   : result.enquirySent
                   ? "Enquiry saved and emailed to Perminus Nyangena. He can reply to your email address."
-                  : result.enquirySaved
+                    : result.enquirySaved
                     ? `Your enquiry is saved for Perminus Nyangena to review in the app. ${result.deliveryError ?? ""}`
                     : result.deliveryError}
               </p>

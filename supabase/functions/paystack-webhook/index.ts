@@ -1,4 +1,5 @@
-import { paystackKey, settlePayment } from "../_shared/paystack.ts";
+import { cors, paystackKey, settlePayment } from "../_shared/paystack.ts";
+import { connectedPaystackReady, isConnectedPaystackReference } from "../_shared/paystack-routing.ts";
 
 async function hmacSha512Hex(key: string, message: string) {
   const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(key), { name: "HMAC", hash: "SHA-512" }, false, ["sign"]);
@@ -14,21 +15,33 @@ function safeEqual(a: string, b: string) {
 }
 
 Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
-  const key = paystackKey();
-  if (!key) return new Response("Not configured", { status: 503 });
-
   const raw = await req.text();
-  const signature = (req.headers.get("x-paystack-signature") ?? "").toLowerCase();
-  const expected = await hmacSha512Hex(key, raw);
-  if (!signature || !safeEqual(signature, expected)) return new Response("Invalid signature", { status: 401 });
+  if (raw.length > 65536) return new Response("Payload too large", { status: 413 });
 
   let event: { event?: string; data?: { reference?: string } };
   try { event = JSON.parse(raw); } catch { return new Response("Bad payload", { status: 400 }); }
+  if (!event || typeof event !== "object") return new Response("Bad payload", { status: 400 });
+  const reference = event.data?.reference;
+  if (event.event !== "charge.success" || typeof reference !== "string" || !/^TCA-[A-Z0-9-]{6,40}$/.test(reference)) {
+    return new Response("ok", { status: 200 });
+  }
+  if (isConnectedPaystackReference(reference)) {
+    if (!connectedPaystackReady()) return new Response("Not configured", { status: 503 });
+    // Connector keys are not provider signing keys. The payload is only a hint:
+    // settlePayment finds the saved reference and reads the transaction back from its account.
+  } else {
+    const key = paystackKey();
+    if (!key) return new Response("Not configured", { status: 503 });
+    const signature = (req.headers.get("x-paystack-signature") ?? "").toLowerCase();
+    const expected = await hmacSha512Hex(key, raw);
+    if (!signature || !safeEqual(signature, expected)) return new Response("Invalid signature", { status: 401 });
+  }
 
-  if (event.event === "charge.success" && typeof event.data?.reference === "string") {
+  if (event.event === "charge.success") {
     try {
-      await settlePayment(event.data.reference); // idempotent: repeated events change nothing once paid
+      await settlePayment(reference); // idempotent: repeated events change nothing once paid
     } catch (e) {
       console.error("webhook settle error:", e instanceof Error ? e.message : String(e));
       return new Response("Retry later", { status: 500 });

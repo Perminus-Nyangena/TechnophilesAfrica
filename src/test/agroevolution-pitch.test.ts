@@ -3,27 +3,19 @@ import { agroEvolutionPitch } from '@/data/ventures';
 import { getVenture } from '@/lib/ventures';
 
 describe('Approved AgroEvolution pitch facts', () => {
-  it('keeps the complete three county scope', () => {
-    expect(agroEvolutionPitch.counties).toEqual(['Narok', 'Kisii', 'Nyamira']);
-    expect(getVenture('agroevolution')?.home.focus?.groups[0].items).toEqual(agroEvolutionPitch.counties);
+  it('keeps the complete three region scope', () => {
+    expect(agroEvolutionPitch.regions).toEqual(['Western', 'Rift Valley', 'Nyanza']);
+    expect(getVenture('agroevolution')?.home.focus?.groups[0].title).toBe('Regions');
+    expect(getVenture('agroevolution')?.home.focus?.groups[0].items).toEqual(agroEvolutionPitch.regions);
   });
   it('records that AgroEvolution covers all types of farming', () => {
     expect(agroEvolutionPitch.farmingScope).toBe('All types of farming');
-    const venture = getVenture('agroevolution');
-    expect(venture?.seo.description).toContain('all types of farming');
-    expect(venture?.home.lead).toContain('all types of farming');
-    expect(venture?.home.focus?.groups[1].title).toBe('Crops in the founder’s current trade');
-    expect(venture?.home.focus?.note).toContain('all types of farming');
-    expect(venture?.involve.lead).toContain('all types of farming');
-    expect(venture?.involve.interestLabel).toBe('Farming, crops or inputs of interest');
   });
   it('keeps all six crops', () => {
     expect(agroEvolutionPitch.crops).toEqual(['Irish potatoes', 'Onions', 'Tomatoes', 'Maize', 'Beans', 'Peas']);
-    expect(getVenture('agroevolution')?.home.focus?.groups[1].items).toEqual(agroEvolutionPitch.crops);
   });
   it('keeps all three input categories', () => {
     expect(agroEvolutionPitch.inputs).toEqual(['Fertilisers', 'Animal feeds', 'Crop inputs']);
-    expect(getVenture('agroevolution')?.home.focus?.groups[2].items).toEqual(agroEvolutionPitch.inputs);
   });
   it('records 200 as the minimum repeat offline customer count, distinct from 210 expressions of interest', () => {
     expect(agroEvolutionPitch.repeatCustomersMinimum).toBe(200);

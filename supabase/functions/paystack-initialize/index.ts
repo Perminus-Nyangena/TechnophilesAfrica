@@ -1,4 +1,5 @@
-import { cors, db, json, paystackKey } from "../_shared/paystack.ts";
+import { cors, db, json } from "../_shared/paystack.ts";
+import { connectedPaystackReady, connectedPaystackRequest } from "../_shared/paystack-routing.ts";
 import { authenticatedUser } from "../_shared/require-user.ts";
 import { paymentReturnUrl } from "../_shared/payment-return.ts";
 import { MAX_AMOUNT_KES, MIN_AMOUNT_KES, toSubunit, validateCheckout } from "../_shared/payment-rules.ts";
@@ -10,13 +11,13 @@ const newReference = () => {
   const stamp = Date.now().toString(36).toUpperCase();
   const bytes = crypto.getRandomValues(new Uint8Array(6));
   const rand = Array.from(bytes, (b) => CODE_CHARS[b % CODE_CHARS.length]).join("");
-  return `TCA-${stamp}-${rand}`;
+  return `TCA-PC-${stamp}-${rand}`;
 };
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
-  if (!paystackKey()) return json({ error: "Online checkout is not open yet." }, 503);
+  if (!connectedPaystackReady()) return json({ error: "Online checkout is not open yet." }, 503);
   const client = db();
   const user = await authenticatedUser(req, client);
   if (!user) return json({ error: "Please sign in before starting checkout." }, 401);
@@ -92,10 +93,7 @@ Deno.serve(async (req) => {
 
   let res;
   try {
-    res = await fetch("https://api.paystack.co/transaction/initialize", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${paystackKey()}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
+    res = await connectedPaystackRequest("transaction/initialize", {
       email: accountEmail,
       amount: toSubunit(item.amount),
       currency: "KES",
@@ -104,7 +102,6 @@ Deno.serve(async (req) => {
       metadata: {
         custom_fields: [{ display_name: "Payment for", variable_name: "payment_for", value: `${item.label} (${item.code})` }],
       },
-    }),
     });
   } catch {
     // Never release a reservation after an ambiguous provider failure: a payable session may exist.

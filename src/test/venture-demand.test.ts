@@ -18,6 +18,9 @@ describe('Owner confirmed demand awaiting financing', () => {
     expect(realArtisanDemand.categories).toEqual(['Artisan materials', 'Tools', 'Equipment']);
     expect(realArtisanDemand.listingAvailableFromOwner).toBe(true);
   });
+  it('records the 586 artisans as active customers', () => {
+    expect(realArtisanDemand.activeCustomers).toBe(true);
+  });
   it('records 172 home water purification customers', () => {
     expect(finCleanTechDemand.categories.find(c => c.key === 'home-water')?.count).toBe(172);
   });
@@ -30,6 +33,10 @@ describe('Owner confirmed demand awaiting financing', () => {
   it('records 261 improved cooking needs', () => {
     expect(finCleanTechDemand.categories.find(c => c.key === 'improved-cooking')?.count).toBe(261);
     expect(finCleanTechDemand.categories).toHaveLength(4);
+  });
+  it('records that some Fin Clean Tech customers have already paid, without inventing a count', () => {
+    expect(finCleanTechDemand.payingCustomers).toBe(true);
+    expect(finCleanTechDemand.payingCustomerCount).toBeNull();
   });
   it('keeps financing unsecured for both ventures', () => {
     expect(realArtisanDemand.financingSecured).toBe(false);

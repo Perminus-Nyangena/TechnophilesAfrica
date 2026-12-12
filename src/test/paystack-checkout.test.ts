@@ -1,10 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
+import ts from 'typescript';
 import { MAX_AMOUNT_KES, MIN_AMOUNT_KES, toSubunit, validateCheckout } from '@/lib/payment-rules';
 import { paymentReturnUrl } from '../../supabase/functions/_shared/payment-return';
 
 const source = (name: string) => readFileSync(`supabase/functions/${name}/index.ts`, 'utf8');
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
+const routingSource = ts.transpile(readFileSync('supabase/functions/_shared/paystack-routing.ts', 'utf8').replace(/^export /gm, ''), { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None });
 
 const openInvoice = {
   code: 'INV-TEST1234',
@@ -53,7 +55,7 @@ function harness(signedIn = true, item: Record<string, any> | null = null, fetch
     return chain;
   });
   const evaluate = new Function(
-    'Deno', 'cors', 'db', 'json', 'authenticatedUser', 'paystackKey', 'MIN_AMOUNT_KES', 'MAX_AMOUNT_KES', 'toSubunit', 'validateCheckout', 'fetch', 'paymentReturnUrl',
+    'Deno', 'cors', 'db', 'json', 'authenticatedUser', 'connectedPaystackReady', 'MIN_AMOUNT_KES', 'MAX_AMOUNT_KES', 'toSubunit', 'validateCheckout', 'connectedPaystackRequest', 'paymentReturnUrl',
     source('paystack-initialize').replace(/^import .*;\n/gm, ''),
   );
   evaluate(
@@ -65,12 +67,15 @@ function harness(signedIn = true, item: Record<string, any> | null = null, fetch
     () => ({ from }),
     json,
     async () => signedIn ? { id: 'user-id', email: accountEmail } : null,
-    () => 'sk_test',
+    () => true,
     MIN_AMOUNT_KES,
     MAX_AMOUNT_KES,
     toSubunit,
     validateCheckout,
-    fetchMock ?? (async () => new Response(JSON.stringify({ status: true, data: { authorization_url: 'https://paystack.test/pay' } }), { status: 200 })),
+    new Function('Deno', 'fetch', `${routingSource}; return connectedPaystackRequest;`)(
+      { env: { get: (key: string) => key === 'LOVABLE_API_KEY' ? 'lovable-test' : key === 'PAYSTACK_CONNECTION_KEY' ? 'connection-test' : undefined } },
+      fetchMock ?? (async () => new Response(JSON.stringify({ status: true, data: { authorization_url: 'https://paystack.test/pay' } }), { status: 200 })),
+    ),
     paymentReturnUrl,
   );
   return {
@@ -114,15 +119,15 @@ describe('Paystack checkout with server derived prices', () => {
     const call = fetchMock.mock.calls[0];
     if (!call) throw new Error('Paystack initialization was not called');
     const [url, init] = call;
-    expect(url).toBe('https://api.paystack.co/transaction/initialize');
+    expect(url).toBe('https://connector-gateway.lovable.dev/paystack/transaction/initialize');
     const sent = JSON.parse(init.body);
     expect(sent.amount).toBe(toSubunit(5000));
     expect(sent.currency).toBe('KES');
     expect(sent.callback_url).toBe('https://technophilesafrica.com/payment/confirmation');
-    expect(init.headers.Authorization).toBe('Bearer sk_test');
+    expect(init.headers.Authorization).toBe('Bearer lovable-test');
     expect(inserted).toHaveLength(1);
     expect(inserted[0]).toMatchObject({ amount: 5000, currency: 'KES', item_code: 'INV-TEST1234', status: 'pending' });
-    expect(inserted[0].reference).toMatch(/^TCA-[A-Z0-9-]{6,40}$/);
+    expect(inserted[0].reference).toMatch(/^TCA-PC-[A-Z0-9-]{6,37}$/);
   });
 
   it('refuses closed payment codes', async () => {
@@ -275,11 +280,19 @@ describe('Paystack checkout with server derived prices', () => {
 });
 
 describe('checkout status and settlement', () => {
+  it('resumes earlier account invoices without initializing on the connected account', async () => {
+    const fetchMock = vi.fn();
+    const { invoke, inserted } = harness(true, { ...openInvoice, checkout_reference: 'TCA-LEGACY-1234', checkout_user_id: 'user-id', checkout_url: 'https://paystack.test/legacy' }, fetchMock);
+    const result = await invoke(new Request('https://example.invalid', { method: 'POST', body: JSON.stringify({ code: openInvoice.code, name: 'Jane', email: 'jane@example.com' }) }));
+    expect(await result.json()).toEqual({ authorizationUrl: 'https://paystack.test/legacy', reference: 'TCA-LEGACY-1234' });
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(inserted).toHaveLength(0);
+  });
   it('reports checkout as enabled with a provider key and disabled without one', async () => {
     let serve: (req: Request) => Promise<Response> | Response;
-    const evaluate = new Function('Deno', 'cors', 'json', 'paystackKey', source('paystack-status').replace(/^import .*;\n/gm, ''));
+    const evaluate = new Function('Deno', 'cors', 'json', 'connectedPaystackReady', source('paystack-status').replace(/^import .*;\n/gm, ''));
     const make = (key: string) => {
-      evaluate({ serve: (fn: (req: Request) => Promise<Response> | Response) => { serve = fn; } }, {}, json, () => key);
+      evaluate({ serve: (fn: (req: Request) => Promise<Response> | Response) => { serve = fn; } }, {}, json, () => Boolean(key));
       return serve;
     };
     expect(await (await make('sk_test')(new Request('https://example.invalid'))).json()).toEqual({ enabled: true });
