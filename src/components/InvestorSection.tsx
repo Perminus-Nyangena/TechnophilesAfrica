@@ -48,7 +48,7 @@ export default function InvestorSection() {
             <div className="grid grid-cols-3 gap-px bg-border mb-8">
               {[
                 { num: String(ventureCount), label: "Ventures" },
-                { num: "350", label: "Artisans & Groups Interested" },
+                { num: "586", label: "Artisan Customers With Confirmed Orders" },
                 { num: "210", label: "Farmers Interested" },
               ].map((s, i) => (
                 <div key={i} className="bg-primary/[0.06] p-5 text-center">

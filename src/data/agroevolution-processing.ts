@@ -124,7 +124,7 @@ export const agpInvest = {
   also: 'We also welcome development partners, challenge funds, equipment suppliers and county governments who share our goals.',
 };
 
-export const agpContact = { email: 'perminus@technophilesafrica.com', phone: '+254 721 606 375', whatsapp: '254721606375', location: 'Nairobi, Kenya' };
+export const agpContact = { email: 'perminus@technophilesafrica.com', phone: '+254 722 714 516', whatsapp: '254722714516', location: 'Nairobi, Kenya' };
 
 export const agpFaq: [string, string][] = [
   ['Do you add sugar to your dried mango?', 'No. Our core range has no added sugar, sulphites or preservatives. If you need a sweetened or infused product for your brand, talk to us.'],

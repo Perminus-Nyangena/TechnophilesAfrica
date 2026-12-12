@@ -990,7 +990,7 @@ export const ventures: Venture[] = [
         "Women led micro enterprises are a large, underserved customer base.",
       ],
       record: [
-        { value: "3 countries", text: "Mentor Director of a mentors circle for women founders in Nigeria, Ghana and Tanzania" },
+        { value: "Across Africa", text: "Mentor Director of a mentors circle for women founders across Africa" },
         { value: "USD 35M", text: "approximately, in United Nations backed empowerment programmes, 2021 to 2026" },
         { value: "40 to 60%", text: "women across roles at every level, a staffing commitment kept since 2013" },
         { value: "3,000", text: "artisan hubs supporting over 15,000 artisan families, in a certified ethical supply chain" },
@@ -1152,7 +1152,7 @@ export const ventures: Venture[] = [
         { period: "Q3 2027", items: ["Three country rollout plan", "Pathway to 50,000 women", "Seed round readiness"] },
       ],
       founder: [
-        "Mentor Director of a mentors circle for women founders in Nigeria, Ghana and Tanzania.",
+        "Mentor Director of a mentors circle for women founders across Africa.",
         "Structured approximately USD 35M in United Nations backed empowerment programmes.",
         "Kept women at 40 to 60% of roles at every level since 2013.",
         "Built an artisan product line supporting women in violent households.",

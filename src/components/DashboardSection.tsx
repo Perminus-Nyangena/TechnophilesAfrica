@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ventureCount } from '@/lib/ecosystem-facts';
 
 const quickStats = [
-  { num: "350", label: "Artisans & Groups Interested" },
+  { num: "586", label: "Artisan Customers With Confirmed Orders" },
   { num: "210", label: "Farmers Interested" },
   { num: "23", label: "Doctors & Pharmacists Interested" },
   { num: String(ventureCount), label: "Ventures" },

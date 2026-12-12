@@ -13,7 +13,7 @@ const steps = [
   {
     tag: "Step 2 of 3",
     title: "Explore the Ecosystem",
-    text: "Seven ventures bring Africa's producers and buyers closer together: AgroEvolution, Real Artisan, EcoCircular, SheRise, HealthConnect, Fin Clean Tech and Prime Sustainable. Three group arms work alongside them: Technophiles Advisory, Fundi Africa Foundation and YouthRise. 350 artisans and groups, 210 farmers and 23 health professionals have already expressed interest.",
+    text: "Seven ventures bring Africa's producers and buyers closer together: AgroEvolution, Real Artisan, EcoCircular, SheRise, HealthConnect, Fin Clean Tech and Prime Sustainable. Three group arms work alongside them: Technophiles Advisory, Fundi Africa Foundation and YouthRise. 586 active artisan customers with confirmed orders awaiting financing. 210 farmers and 23 health professionals have already expressed interest.",
   },
   {
     tag: "Step 3 of 3",

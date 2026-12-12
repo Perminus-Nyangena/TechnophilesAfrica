@@ -24,7 +24,7 @@ Seven pre-launch ventures:
 6. EcoCircular will offer waste data, recycling markets and diversion tracking.
 7. SheRise will support women's enterprise through learning, market access and financial inclusion.
 Separate group arms, not venture companies: Technophiles Advisory is operating; Fundi Africa Foundation is planned.
-All seven ventures are pre-launch. Q4 2026 is preparation only; launch is planned from Q1 2027 once funding is secured. Use future tense for venture offerings. Never invent market valuations or describe an aggregate total addressable market as verified. 350 artisans and groups, 210 farmers and 23 health professionals have expressed interest, not become live users.
+All seven ventures are pre-launch. Q4 2026 is preparation only; launch is planned from Q1 2027 once funding is secured. Use future tense for venture offerings. Never invent market valuations or describe an aggregate total addressable market as verified. 586 active artisan customers with confirmed orders awaiting financing. 210 farmers and 23 health professionals have expressed interest, not become live users.
 Planned revenue: marketplace commission, SaaS analytics, embedded financing and payment fees. Founder: Perminus Nyangena, HQ Nairobi.`;
 
 const json = (body: unknown, status = 200) =>

@@ -6,7 +6,7 @@ const impacts = [
 ];
 
 const interest = [
-  { value: "350", desc: "Artisanal individuals and groups who have expressed interest in Real Artisan" },
+  { value: "586", desc: "Active artisan customers with confirmed orders for materials, tools and equipment, awaiting financing" },
   { value: "210", desc: "Farmers who have expressed interest in AgroEvolution" },
   { value: "23", desc: "Health professionals who have expressed interest in HealthConnect: 16 doctors and 7 pharmacists" },
 ];

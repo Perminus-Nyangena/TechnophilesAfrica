@@ -103,7 +103,7 @@ export default function HeroSection() {
         </div>
         <div className="border border-border bg-primary/[0.06] px-6 py-5 flex items-center justify-between gap-4 flex-wrap">
             {[
-              { num: "350", label: "Artisans & Groups Interested" },
+              { num: "586", label: "Artisan Customers With Confirmed Orders" },
               { num: "210", label: "Farmers Interested" },
               { num: "23", label: "Health Professionals Interested" },
               { num: formatFundingShort(venturePreSeedTotalUsd), label: "Seven venture rounds, excluding Processing" },

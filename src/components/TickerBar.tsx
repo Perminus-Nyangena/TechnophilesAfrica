@@ -1,6 +1,6 @@
 export default function TickerBar() {
   const items = [
-    "350 Artisans & Groups Interested",
+    "586 Artisan Customers With Confirmed Orders",
     "210 Farmers Interested",
     "23 Health Professionals Interested: 16 Doctors, 7 Pharmacists",
     "33M+ Farmers in Target Market",

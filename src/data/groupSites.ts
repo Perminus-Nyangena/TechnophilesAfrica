@@ -23,7 +23,7 @@ export const founderBio = [
   "Twenty years running operations across Africa, Asia and North America, with full profit and loss ownership.",
   "Former Global Director of Operations and Business Development in global artisan commerce, and Group Global Head of Manufacturing and Supply Chain in multinational clean energy manufacturing.",
   "Structured approximately USD 137M in programmes and transactions with the World Bank Group, UN agencies and development partners since 2018.",
-  "Mentor Director of a mentors circle for women founders in Nigeria, Ghana and Tanzania.",
+  "Mentor Director of a mentors circle for women founders across Africa.",
   "MSc Operations and Technology Management and BSc Applied Mathematics and Chemistry, University of Nairobi.",
 ];
 
@@ -699,7 +699,7 @@ export const foundation = {
     record: [
       { value: "3,000", text: "artisan hubs supporting over 15,000 artisan families, in a certified ethical supply chain" },
       { value: "USD 35M", text: "approximately, in United Nations backed empowerment programmes, 2021 to 2026" },
-      { value: "3 countries", text: "Mentor Director of a mentors circle for women founders in Nigeria, Ghana and Tanzania" },
+      { value: "Across Africa", text: "Mentor Director of a mentors circle for women founders across Africa" },
       { value: "Under 1%", text: "defect rate, down from 8%, under ISO 9001:2015, with on time delivery above 99%" },
     ] as Stat[],
   },
@@ -730,7 +730,7 @@ export const foundation = {
       "Integrated 3,000 artisan hubs supporting over 15,000 artisan families into a certified ethical supply chain.",
       "About 90% of his artisan commerce work was rooted in Kibera's artisan trade.",
       "Structured approximately USD 35M in United Nations backed empowerment programmes.",
-      "Mentor Director of a mentors circle for women founders in Nigeria, Ghana and Tanzania.",
+      "Mentor Director of a mentors circle for women founders across Africa.",
       "Built training academies, SOPs and quality systems where none existed.",
     ],
     rolesTitle: "Roles we are filling",

@@ -1,0 +1,2 @@
+# Approved product photos
+- Signed approved-product photo links recheck approval on every image request and send no-store responses, so withdrawal stops subsequent access without exposing private storage links.

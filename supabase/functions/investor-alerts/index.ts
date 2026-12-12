@@ -1,6 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
-import { z } from 'npm:zod@3';
+import { z } from 'npm:zod@4.6.6';
 import { authenticatedUser } from '../_shared/require-user.ts';
 import { alertMessage, rawAlert, matchesInterest, approvedPreview } from '../_shared/investor-alert-rules.ts';
 
