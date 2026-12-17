@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { isConsentRequiredRegion, updateConsent, STORAGE_KEY } from "@/lib/ad-consent";
+import { updateConsent, STORAGE_KEY } from "@/lib/ad-consent";
 
 /**
- * Advertising-consent banner, shown only to visitors in regions that require
- * consent (Europe, UK, Switzerland, Quebec) who have not chosen yet. Accept
+ * Advertising consent banner, shown to every visitor who has not chosen yet.
+ * Consent stays denied until the visitor accepts. Accept
  * and Reject are equally easy; the choice persists and can be changed later
  * via the "Cookie settings" link in the footer.
  */
@@ -13,11 +13,7 @@ export default function ConsentBanner() {
 
   useEffect(() => {
     let cancelled = false;
-    if (localStorage.getItem(STORAGE_KEY) === null) {
-      void isConsentRequiredRegion().then((required) => {
-        if (!cancelled && required && localStorage.getItem(STORAGE_KEY) === null) setOpen(true);
-      });
-    }
+    if (localStorage.getItem(STORAGE_KEY) === null && !cancelled) setOpen(true);
     const reopen = () => setOpen(true);
     window.addEventListener("open-cookie-settings", reopen);
     return () => {

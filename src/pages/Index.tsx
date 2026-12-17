@@ -62,7 +62,7 @@ const Index = () => {
       <InvestorAdvisor />
       <InvestorAlertPreferences />
       <div className="h-px bg-border mx-[5vw]" />
-      <EnquiryInbox />
+      <EnquiryInbox ownerOnly />
       <div className="h-px bg-border mx-[5vw]" />
       <AboutSection />
       <div className="h-px bg-border mx-[5vw]" />

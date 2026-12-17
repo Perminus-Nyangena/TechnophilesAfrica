@@ -17,6 +17,7 @@ import {
 import { VentureLayout, VentureHome, VentureSolutions, VentureService, VentureImpact, VentureInvolve, VentureMarket } from "./pages/VentureSite";
 import { ShopHome, ShopProduct } from "./pages/ShopSite";
 import PrivacyPage from "./pages/PrivacyPage";
+import OwnerPage from "./pages/OwnerPage";
 import PaymentConfirmation from "./pages/PaymentConfirmation";
 import ConsentBanner from "./components/ConsentBanner";
 import { useCartSync } from "./hooks/useCartSync";
@@ -85,6 +86,7 @@ const App = () => (
           <Route path="/shop" element={<ShopHome />} />
           <Route path="/product/:handle" element={<ShopProduct />} />
           <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/owner" element={<OwnerPage />} />
           <Route path="/sell" element={<SellPage />} />
           <Route path="/agroevolution/processing/:page?" element={<AgroEvolutionProcessing />} />
           <Route path="/:venture" element={<VentureLayout />}>

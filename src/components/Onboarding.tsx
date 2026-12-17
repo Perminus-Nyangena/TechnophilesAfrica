@@ -8,17 +8,17 @@ const steps = [
   {
     tag: "Step 1 of 3",
     title: "Welcome to Technophiles",
-    text: "Africa's integrated digital ecosystem, now being built: seven ventures across agriculture, artisan commerce, circular economy, women's enterprise, health, clean infrastructure and inclusive finance.",
+    text: "A Kenyan holding company and venture studio building operator led companies for farmers, artisans and households across Africa. Technophiles Advisory has served clients since July 2024.",
   },
   {
     tag: "Step 2 of 3",
-    title: "Explore the Ecosystem",
-    text: "Seven ventures bring Africa's producers and buyers closer together: AgroEvolution, Real Artisan, EcoCircular, SheRise, HealthConnect, Fin Clean Tech and Prime Sustainable. Three group arms work alongside them: Technophiles Advisory, Fundi Africa Foundation and YouthRise. 586 active artisan customers with confirmed orders awaiting financing. 210 farmers and 23 health professionals have already expressed interest.",
+    title: "Two ventures raising now",
+    text: "Real Artisan and AgroEvolution are open to investment. AgroEvolution Processing and Fin Clean Tech use project and asset finance. Four more ventures stay in the pipeline until each has a full time leader and first evidence. 586 artisan customers have confirmed orders awaiting financing; that is demand, not sales.",
   },
   {
     tag: "Step 3 of 3",
     title: "Partner or Invest",
-    text: "Use the menu to jump to any section, view the investment deck, or reach founder Perminus Nyangena directly.",
+    text: "Use the menu to see how the group is structured, request the data room, or reach founder Perminus Nyangena directly.",
   },
 ];
 

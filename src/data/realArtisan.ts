@@ -50,7 +50,7 @@ export const homePage = {
   title: "Handmade in Africa, for homes and businesses everywhere.",
   lead:
     `We are building Real Artisan to connect artisan hubs across Africa with buyers around the world, from a single piece for your home to wholesale, custom and project orders. Our model puts traceability, quality checks and preparation for each destination market at the heart of every piece. ${realArtisanDemandSummary}`,
-  status: "We are preparing our first artisan hubs. Trade buyers and artisans can register interest today. Marketplace sales and online ordering are not open; 586 active artisan customers have confirmed input orders awaiting financing.",
+  status: "We are preparing our first artisan hubs. Trade buyers and artisans can register interest today. Marketplace sales and online ordering are not open; 586 artisan customers have confirmed input orders awaiting financing.",
   ctas: [
     { label: "Explore the crafts", to: "/real-artisan/crafts" },
     { label: "Trade enquiries", to: "/real-artisan/buyers" },

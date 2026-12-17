@@ -20,7 +20,7 @@ export const agpNav = [
 export const agpMeta: Record<string, [string, string]> = {
   '': ['Natural Dried Mango and Vegetable Ingredients from Kenya | AgroEvolution', 'Natural dried mango, dried banana and onion and tomato powders made in Kenya from fairly sourced harvests. Request samples today.'],
   'export-products': ['Dried Mango, Dried Banana and Vegetable Powders | AgroEvolution', 'No added sugar dried mango, dried banana, and onion and tomato flakes and powders. Traceable, natural, made in Kenya.'],
-  buyers: ['Wholesale Dried Fruit Supplier in Kenya | AgroEvolution', 'Bulk and private label dried fruit and vegetable ingredients from Kenya, with duty free access to the EU and China.'],
+  buyers: ['Wholesale Dried Fruit Supplier in Kenya | AgroEvolution', 'Bulk and private label dried fruit and vegetable ingredients from Kenya, with duty free access to the EU, and zero tariff access to China subject to rules of origin.'],
   farmers: ['Sell Your Mango, Banana, Onion and Tomato | AgroEvolution', 'Fair prices agreed before harvest, collection near your farm and mobile money payment within 7 days.'],
   'healthy-living-foods': ['Plant Based, Caffeine Free Foods Made in Kenya | AgroEvolution', 'Whole grain porridge, plant proteins, nut butters and caffeine free drinks for families, schools and hospitals.'],
   'insect-protein': ['Black Soldier Fly Feed and Frass Fertiliser in Kenya | AgroEvolution', 'Local insect protein for poultry, pig and fish feed, organic frass fertiliser and cricket protein.'],
@@ -41,7 +41,7 @@ export const agpHome = {
     { slug: 'insect-protein', title: 'Insect Protein', text: 'Black soldier fly larvae feed and frass fertiliser grown on fruit and vegetable waste, and cricket protein for food makers.' },
   ],
   promise: 'We buy directly from smallholder farmers and groups at fair, forward agreed prices and pay by mobile money. We make whole, wholesome food. We never make or sell alcohol, tobacco or caffeinated drinks, and we rest on the Sabbath.',
-  numbers: ['650,000 tonnes of mango grown in Kenya every year', 'Duty free access to the European Union, China and the United States', 'No added sugar. Nothing artificial.'],
+  numbers: ['650,000 tonnes of mango grown in Kenya every year', 'Duty free access to the European Union and the United States, and zero tariff access to China to April 2028, subject to rules of origin', 'No added sugar. Nothing artificial.'],
   closing: 'Now taking sample requests and forward orders for the 2027 season.',
   steps: ['Contract', 'Collect', 'Dry', 'Pack', 'Ship'],
 };
@@ -94,7 +94,7 @@ export const agpValues = [
 export const agpBuyers = {
   headline: 'A reliable Kenyan source for natural dried fruit and vegetable ingredients.',
   lead: 'We work with dried fruit packers, private label brands, importers, retailers and food manufacturers. Tell us what you need and we will match the cut, moisture, packing and schedule to your specification.',
-  why: [['Traceable to the farm', 'every carton carries a batch code linked to farmer, location and harvest date.'], ['Natural', 'no added sugar, sulphites or preservatives in our core range.'], ['Trade ready', 'duty free access to the European Union and China, and to the United States under AGOA.'], ['Run by operators', 'our leadership has run manufacturing plants and export supply chains across Africa for more than twenty years.']],
+  why: [['Traceable to the farm', 'every carton carries a batch code linked to farmer, location and harvest date.'], ['Natural', 'no added sugar, sulphites or preservatives in our core range.'], ['Trade ready', 'duty free access to the European Union and to the United States under AGOA, and zero tariff access to China subject to rules of origin.'], ['Run by operators', 'our leadership has run manufacturing plants and export supply chains across Africa for more than twenty years.']],
   steps: ['Request samples and specification sheets.', 'Agree specification, price, Incoterms and schedule.', 'Place a trial order from 500 kg, then move to container loads.', 'Receive pre shipment quality documents with every consignment.'],
 };
 
@@ -130,7 +130,7 @@ export const agpFaq: [string, string][] = [
   ['Do you add sugar to your dried mango?', 'No. Our core range has no added sugar, sulphites or preservatives. If you need a sweetened or infused product for your brand, talk to us.'],
   ['Can I get samples?', 'Yes. Request samples through the buyers page and we will send them with specification sheets.'],
   ['What is your minimum order?', 'Trial orders start from 500 kg. Regular orders are shipped in container loads.'],
-  ['Which markets can you ship to?', 'We serve buyers in Kenya and across Africa, and we export to Europe, the Gulf and China. Kenya has duty free access to the European Union and China, and to the United States under AGOA.'],
+  ['Which markets can you ship to?', 'We serve buyers in Kenya and across Africa, and we export to Europe, the Gulf and China. Kenya has duty free access to the European Union and to the United States under AGOA, and zero tariff access to China until 30 April 2028, subject to rules of origin.'],
   ['Can you make private label products?', 'Yes. We can pack in your branding for retail, subject to agreed minimum volumes.'],
   ['How do farmers join?', 'Farmers and groups can register through the farmers page, by phone or WhatsApp, or through any AgroEvolution agent.'],
   ['Are your Healthy Living Foods vegetarian?', 'Yes. Every Healthy Living product is plant based, caffeine free and made without insect ingredients, in a room used only for that range.'],

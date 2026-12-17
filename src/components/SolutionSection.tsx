@@ -1,17 +1,11 @@
 const capabilities = [
-  { icon: "🛍️", title: "Multi-Vendor Marketplace with International Checkout", desc: "Cross-border commerce built so African producers can sell directly to global buyers." },
-  { icon: "🧠", title: "AI-Powered Analytics & Predictive Insights", desc: "Machine learning built to optimise agriculture, supply chains, credit scoring and healthcare." },
-  { icon: "💳", title: "Integrated Digital Wallet & Embedded Financing", desc: "Unified payments, micro-loans, and AI credit scoring planned for Africa's 400M+ unbanked." },
-  { icon: "📊", title: "Unified Cross-Sector Data Intelligence", desc: "Actionable market intelligence, shared across all seven ventures." },
+  { icon: "🔎", title: "Qualified supply", desc: "Producers verified, goods checked against the buyer's standard before an order is taken." },
+  { icon: "📄", title: "Verified orders", desc: "A real buyer commitment comes first, so production and financing follow demand." },
+  { icon: "🏦", title: "Financing through licensed partners", desc: "Each order is routed to an approved lender or funder; we do not lend from the platform." },
+  { icon: "🔁", title: "Fulfil, repay, repeat", desc: "Delivery, margin and repayment are recorded, and each cycle improves the next." },
 ];
 
-const verticalTags = [
-  "🌾 AgroEvolution",
-  "🎨 Real Artisan",
-  "☀️ Fin Clean Tech",
-  "🏥 HealthConnect",
-  "💳 Prime Sustainable",
-];
+const sharedServices = ["Finance", "Legal", "Quality systems", "Technology", "Data", "Carbon desk"];
 
 export default function SolutionSection() {
   return (
@@ -23,11 +17,11 @@ export default function SolutionSection() {
               <span className="w-5 h-px bg-primary" /> The Solution
             </div>
             <h2 className="font-heading h-section max-w-[700px]">
-              One Unified AI-Driven Infrastructure Layer
+              One working loop, proven before it scales
             </h2>
           </div>
           <p className="text-foreground/55 max-w-[580px] leading-relaxed text-[0.95rem]">
-            We are connecting seven ventures through a shared intelligent technology layer, integrating AI analytics, marketplace infrastructure, digital payments and supply chain intelligence.
+            Every venture starts with one buyer and seller workflow, in one market, with one financing partner. Software and AI support that loop where they make it faster or more reliable. Each company owns its product, customers and data; common services come from the group at disclosed prices.
           </p>
         </div>
 
@@ -43,16 +37,16 @@ export default function SolutionSection() {
 
         <div className="bg-card border border-border px-7 py-5 flex items-center gap-6 flex-wrap mt-px">
           <span className="font-mono text-[0.6rem] tracking-[0.15em] uppercase text-primary">
-            ⚡ Integration Layer
+            Shared services, priced
           </span>
           <div className="w-px h-[18px] bg-border" />
-          {verticalTags.map((tag, i) => (
+          {sharedServices.map((tag, i) => (
             <span key={i} className="font-mono text-[0.6rem] tracking-[0.1em] uppercase text-primary border border-primary/30 px-3 py-1">
               {tag}
             </span>
           ))}
           <div className="w-px h-[18px] bg-border" />
-          <span className="font-mono text-[0.6rem] text-muted-foreground ml-auto">🔗 Shared Backbone</span>
+          <span className="font-mono text-[0.6rem] text-muted-foreground ml-auto">Under written agreements</span>
         </div>
       </div>
     </section>

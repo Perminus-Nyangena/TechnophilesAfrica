@@ -20,7 +20,12 @@ type Enquiry = {
   delivery_error: string | null;
 };
 
-export default function EnquiryInbox() {
+/**
+ * Owner inbox. On public pages (ownerOnly) it renders nothing unless the signed in
+ * account is confirmed as owner by the server, so visitors never see an admin
+ * sign in panel. The full sign in flow lives on the unlinked /owner page.
+ */
+export default function EnquiryInbox({ ownerOnly = false }: { ownerOnly?: boolean }) {
   const [email, setEmail] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [owner, setOwner] = useState(false);
@@ -79,6 +84,8 @@ export default function EnquiryInbox() {
     setNotice(null);
     await refresh();
   };
+
+  if (ownerOnly && !(ready && owner)) return null;
 
   return (
     <>

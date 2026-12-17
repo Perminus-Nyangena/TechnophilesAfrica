@@ -376,7 +376,7 @@ export const ventures: Venture[] = [
         "Oversaw 3,000 artisan hubs supporting over 15,000 artisan families.",
         "Led treasury and finance committees and line managed senior country leads.",
         "Structured about USD 137M in programmes with multilateral development institutions.",
-        "MSc Operations and Technology Management, University of Nairobi; builds daily with AI tools.",
+        "MSc studies in Operations and Technology Management, University of Nairobi; builds daily with AI tools.",
         "On the ground today: casual field workers work directly with the founder in his offline trade.",
       ],
       hiring: [
@@ -558,7 +558,7 @@ export const ventures: Venture[] = [
       {
         slug: "women-health-femtech",
         name: "SheRise Health: Women's Health and Femtech",
-        tagline: "A joint HealthConnect and SheRise venture for the health, wellbeing and reproductive health of women and girls",
+        tagline: "Built and run by HealthConnect, which owns the product and its clinical responsibility, and brought to women through SheRise groups",
         headline: "Women's health, reached through the groups women already trust.",
         intro: [
           "SheRise Health is being developed as a joint venture of HealthConnect and SheRise. The model brings together HealthConnect’s clinical pathways, community health worker tools and licensed clinicians with SheRise’s connections to women through their groups, chamas and SACCOs.",
@@ -1081,10 +1081,10 @@ export const ventures: Venture[] = [
       {
         slug: "women-health-femtech",
         name: "SheRise Health: Women's Health and Femtech",
-        tagline: "A joint SheRise and HealthConnect venture for the health, wellbeing and reproductive health of women and girls",
+        tagline: "A HealthConnect service that SheRise brings to women's groups, chamas and SACCOs; HealthConnect owns the product and its clinical responsibility",
         headline: "Care for women, designed with women, from the first visit to the first 1,000 days.",
         intro: [
-          "SheRise and HealthConnect are developing SheRise Health as a joint venture. SheRise brings the trust of women's groups, chamas and SACCOs. HealthConnect brings clinical pathways, community health worker tools and licensed clinicians to the model.",
+          "HealthConnect builds and runs this service and holds its clinical responsibility; SheRise distributes it. SheRise brings the trust of women's groups, chamas and SACCOs. HealthConnect brings clinical pathways, community health worker tools and licensed clinicians to the model.",
           "The model brings together private, low bandwidth reproductive health guidance in Swahili and English, maternal care support from pregnancy through a child's first 1,000 days, point of care screening through community health workers, and maternal mental wellbeing support.",
           "Health support helps women stay well enough to keep trading. SheRise cover through licensed insurers helps protect a business from a health shock.",
         ],

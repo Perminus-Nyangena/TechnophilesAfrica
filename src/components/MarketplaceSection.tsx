@@ -43,7 +43,7 @@ export default function MarketplaceSection() {
           ))}
         </div>
         <p className="text-[0.72rem] text-muted-foreground mt-6">
-          Sample listings from the Technophiles marketplace preview. Checkout is not live on this site.
+          Sample listings from the planned marketplace, shown as a buyer preview. Products for sale today are in the Shop.
         </p>
       </div>
     </section>

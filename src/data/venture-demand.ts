@@ -32,7 +32,7 @@ export const finCleanTechDemand = {
   uniqueCustomerTotal: null,
 };
 
-export const realArtisanDemandSummary = `We have ${realArtisanDemand.artisansWithConfirmedOrders} active artisan customers with confirmed orders for different materials, tools and equipment, with a detailed needs listing available. Financing is the challenge: these orders are awaiting financing, not fulfilled sales.`;
+export const realArtisanDemandSummary = `We have ${realArtisanDemand.artisansWithConfirmedOrders} artisan customers with confirmed orders for different materials, tools and equipment, with a detailed needs listing available. Financing is the challenge: these orders are awaiting financing, not fulfilled sales.`;
 
 export const finCleanTechDemandItems = finCleanTechDemand.categories.map(
   ({ count, need }) => `${count} customers: ${need.toLowerCase()}`,
