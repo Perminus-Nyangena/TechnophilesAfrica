@@ -3,11 +3,9 @@ import { ventureCount } from '@/lib/ecosystem-facts';
 import founderPortrait from "@/assets/perminus-founder.jpg";
 
 const roles = [
-  { abbr: "CTO", name: "Chief Technology Officer", dept: "Technology & Product", skills: "Full-stack architecture · AI/ML · Cloud infrastructure · Platform scaling · 10+ years" },
-  { abbr: "COO", name: "Chief Operating Officer", dept: "Operations & Scale", skills: "Multi-country ops · Supply chain · Partner ecosystems · 10+ years at scale" },
-  { abbr: "CFO", name: "Chief Financial Officer", dept: "Finance & Investor Relations", skills: "VC/impact investing · Financial modelling · Africa market expertise" },
-  { abbr: "CSO", name: "Head of Strategy & Legal", dept: "Strategy, Legal & Compliance", skills: "African regulatory frameworks · Corporate law · Cross-border compliance" },
-  { abbr: "CMO", name: "Head of Marketing", dept: "Brand, Growth & Acquisition", skills: "Pan-African brand strategy · Digital growth · B2B & B2C" },
+  { abbr: "ENG", name: "Founding Full Stack Engineer", dept: "Real Artisan and AgroEvolution", skills: "Builds the first order, financing and fulfilment workflows end to end. Meaningful equity in the company built." },
+  { abbr: "LEAD", name: "Venture Lead, Real Artisan", dept: "Export craft and artisan materials", skills: "Runs the first financed order cycles, buyers and quality control. Full time, with 15% to 25% equity on a four year vest." },
+  { abbr: "FIELD", name: "Field Lead, AgroEvolution", dept: "Farmer groups and input supply", skills: "Moves the offline input trade onto the platform and grows farmer groups. Full time, with equity." },
 ];
 
 export default function AboutSection() {
@@ -38,14 +36,14 @@ export default function AboutSection() {
               </div>
               <div className="text-[0.8rem] text-muted-foreground mb-5">Technophiles Conglomerate · Nairobi, Kenya</div>
               <p className="text-[0.86rem] text-foreground/60 leading-relaxed mb-6">
-                Entrepreneur with over 20 years of executive leadership across Africa, Asia and North America, building and scaling multi-sector platforms across fintech, clean energy, agriculture and artisan commerce. He has created 200+ jobs, served 10,000+ households with clean energy and water, and secured $7M+ in ESG-aligned investment.
+                Two decades building and running manufacturing, supply chain and distribution operations, including 14 years in startup and growth stage businesses in clean energy, water, artisan export and agribusiness. He has led group manufacturing and supply chain for a clean energy manufacturer, directed global operations for an artisan export enterprise working with 3,000 artisan hubs supporting over 15,000 artisan families, chaired treasury and finance committees, and structured approximately USD 137 million in programmes with multilateral development institutions. MSc studies in Operations and Technology Management and a BSc in Applied Mathematics and Chemistry, University of Nairobi.
               </p>
               <div className="grid grid-cols-2 gap-px bg-border mb-6">
                 {[
-                  { n: "20+", l: "Years of leadership" },
-                  { n: "$100M+", l: "Enterprise value" },
-                  { n: "15+", l: "Countries operated in" },
-                  { n: "1M+", l: "Customers served" },
+                  { n: "20 years", l: "Operations leadership" },
+                  { n: "14 years", l: "Startup and growth stage" },
+                  { n: "1M+", l: "Pay as you go customers, prior clean cooking role" },
+                  { n: "1,300", l: "Largest team led, prior role" },
                 ].map((s, i) => (
                   <div key={i} className="bg-primary/[0.07] p-4 text-center">
                     <div className="font-heading text-[1.4rem] font-bold text-primary">{s.n}</div>
@@ -54,7 +52,7 @@ export default function AboutSection() {
                 ))}
               </div>
               <div className="border border-border bg-primary/[0.05] px-4 py-3 mb-6 text-[0.78rem] text-foreground/60 leading-relaxed">
-                Team today: a founder-led founding team of two, now hiring the CTO and founding engineers listed here.
+                Figures above come from earlier executive roles, not from Technophiles. Perminus is Founder and chair; each venture that raises is led by its own full time leader.
               </div>
               <div className="space-y-2">
                 <div className="flex items-center gap-2.5 text-[0.8rem] text-foreground/55">
@@ -70,7 +68,7 @@ export default function AboutSection() {
           {/* Careers */}
           <div id="careers">
             <div className="font-mono text-[0.62rem] tracking-[0.2em] uppercase text-primary mb-6 flex items-center gap-2.5">
-              Now Hiring: C-Suite
+              Now Hiring: Builders First
             </div>
             <div className="space-y-0">
               {roles.map((r, i) => (
@@ -110,10 +108,10 @@ export default function AboutSection() {
               <span className="w-5 h-px bg-primary" /> About Technophiles
             </div>
             <h2 className="font-heading h-section mb-6">
-              Building an Integrated Digital Ecosystem
+              A holding company and venture studio, built by an operator
             </h2>
             <p className="text-foreground/55 max-w-[580px] leading-relaxed text-[0.95rem] mb-8">
-              We are building an integrated digital ecosystem designed to connect producers, service providers, and consumers through shared technology infrastructure.
+              Technophiles Conglomerate Africa is a Kenyan holding company and venture studio. We build focused companies around problems we have solved before in manufacturing, supply chains and producer finance across Africa. Each company has its own leader, board, customers and accounts. The group supplies shared services, governance and early capital, and every venture earns its next round of funding through evidence.
             </p>
             <div className="font-heading text-[3.5rem] font-extrabold text-primary tracking-tight leading-none">{ventureCount}</div>
             <div className="font-mono text-[0.6rem] tracking-[0.12em] uppercase text-muted-foreground mt-1">Ventures</div>
@@ -121,8 +119,8 @@ export default function AboutSection() {
           <div className="grid grid-cols-2 gap-px bg-border">
             {[
               { icon: "🌎", name: "Direct Global Trade Access", desc: "Opening direct routes from African producers to international buyers, without exploitative middlemen." },
-              { icon: "🧠", name: "AI-Powered Optimisation", desc: "Machine learning at the heart of every vertical, from credit scoring to crop analytics." },
-              { icon: "💳", name: "Financial Inclusion", desc: "Digital wallets and micro-financing planned for Africa's 400M+ unbanked." },
+              { icon: "🏭", name: "Operations First", desc: "Quality systems, export compliance and supply chains that have been run before, at scale." },
+              { icon: "💳", name: "Finance Through Licensed Partners", desc: "Producers reach working capital through licensed lenders; we do not lend in house." },
               { icon: "☀️", name: "Sustainable Infrastructure", desc: "Clean energy, safe water, and circular economy solutions planned at scale." },
             ].map((p, i) => (
               <div key={i} className="bg-card p-6 hover:bg-primary/[0.04] transition-colors">

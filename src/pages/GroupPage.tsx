@@ -13,6 +13,12 @@ export default function GroupPage() {
   const contact = g.contactText.split(groupContact.email);
   return <div className="group-page"><ScrollToTop/><Navbar/><main className="max-w-6xl mx-auto px-5 pt-32">
     <Hero hero={g.hero}/>
+    <Section id="structure" title={g.structure.title} text={g.structure.text}>
+      <div className="overflow-x-auto"><table className="w-full text-left min-w-[720px]"><thead><tr>{Object.values(g.structure.columns).map(x => <th key={x} className="p-4 border-b border-border text-sm text-primary">{x}</th>)}</tr></thead><tbody>{g.structure.layers.map(x => <tr key={x.layer} className="align-top"><th className="p-4 border-b border-border font-semibold whitespace-nowrap">{x.layer}</th><td className="p-4 border-b border-border font-medium">{x.entity}</td><td className="p-4 border-b border-border text-muted-foreground">{x.role}</td><td className="p-4 border-b border-border text-sm">{x.capital}</td></tr>)}</tbody></table></div>
+      <div className="mt-10"><Cards items={g.structure.ownership} columns={4}/></div>
+    </Section>
+    <Section id="governance" title={g.governance.title} text={g.governance.text}><Cards items={g.governance.items} numbered columns={4}/><h3 className="font-heading text-xl font-bold mt-10 mb-5">The decision rule for every venture</h3><Cards items={g.governance.gates} columns={3}/></Section>
+    <Section id="evidence" title={g.evidence.title} text={g.evidence.text}><Cards items={g.evidence.items} numbered columns={4}/></Section>
     <Section title={g.gaps.title} text={g.gaps.text}><Cards items={g.gaps.items} columns={3}/></Section>
     <Section id="arms" title={g.arms.title} text={g.arms.text}><div className="grid gap-4 lg:grid-cols-3">{g.arms.items.map(x => <article key={x.name} className="flex flex-col border border-border bg-card rounded-lg p-6"><h3 className="font-heading text-xl font-bold mb-3">{x.name}</h3><p className="text-primary text-sm mb-4">{x.status}</p><p className="text-muted-foreground mb-4">{x.text}</p><p className="font-semibold mb-6">{x.role}</p><div className="mt-auto"><CTA to={x.to}>{x.cta}</CTA></div></article>)}</div><Notice>{g.arms.rule}</Notice></Section>
     <Section id="ventures" title={g.ventures.title} text={g.ventures.text}>

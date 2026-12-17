@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { getVentureRaiseShort } from "@/lib/fundraising";
+import { getVentureRaiseLabel } from "@/lib/fundraising";
 
 const SITES: Record<string, string> = {
   "demo-advisory": "/advisory", "demo-foundation": "/fundi-africa-foundation", "demo-youthrise": "/youthrise",
@@ -58,7 +58,7 @@ const verticals: Vertical[] = ([
     id: "demo-agro", num: "03", icon: "🌾", category: "Agriculture",
     title: "AgroEvolution",
     desc: "Circular farm inputs, farm data and a direct farm-to-buyer market for smallholders across all types of farming.",
-    ask: getVentureRaiseShort("agroevolution"), market: "$300B",
+    ask: getVentureRaiseLabel("agroevolution"), market: "$300B",
     sliderA: "Farm size (acres)", sliderB: "Soil health",
     scoreLabel: "Yield index", resultLabel: "Season plan ready",
     stages: ["Soil", "Inputs", "Forecast", "Market"],
@@ -67,7 +67,7 @@ const verticals: Vertical[] = ([
     id: "demo-artisan", num: "04", icon: "🎨", category: "Export craft",
     title: "Real Artisan",
     desc: "Export-ready African craft through compliant materials, shared production hubs and AI quality control.",
-    ask: getVentureRaiseShort("real-artisan"), market: "$38B",
+    ask: getVentureRaiseLabel("real-artisan"), market: "$38B",
     sliderA: "Order units", sliderB: "Export readiness",
     scoreLabel: "Quality score", resultLabel: "Buyer pack ready",
     stages: ["Compliance", "Quality", "Pricing", "Export"],
@@ -76,7 +76,7 @@ const verticals: Vertical[] = ([
     id: "demo-circular", num: "05", icon: "♻️", category: "Circular economy",
     title: "EcoCircular",
     desc: "Waste data, a recycling marketplace and verified diversion credits for cities and manufacturers.",
-    ask: getVentureRaiseShort("ecocircular"),
+    ask: getVentureRaiseLabel("ecocircular"),
     sliderA: "Waste volume (t)", sliderB: "Recovery rate",
     scoreLabel: "Tonnes diverted", resultLabel: "Diversion record ready",
     stages: ["Collection", "Sort", "Trace", "Credit"],
@@ -85,7 +85,7 @@ const verticals: Vertical[] = ([
     id: "demo-sherise", num: "06", icon: "👩🏾‍💼", category: "Women's enterprise",
     title: "SheRise",
     desc: "SheRise is building support for income, credit, learning and cover for women, including funding access and enterprise opportunities in Fin Clean Tech's LPG distribution, improved cookstoves (ICS) and solar lighting through licensed partners.",
-    ask: getVentureRaiseShort("sherise"),
+    ask: getVentureRaiseLabel("sherise"),
     sliderA: "Monthly sales", sliderB: "Business readiness",
     scoreLabel: "Growth score", resultLabel: "90-day plan ready",
     stages: ["Learn", "Earn", "Credit", "Cover"],
@@ -94,7 +94,7 @@ const verticals: Vertical[] = ([
     id: "demo-health", num: "07", icon: "🏥", category: "Digital health",
     title: "HealthConnect",
     desc: "AI-supported triage, telemedicine and lifestyle medicine connected to local care.",
-    ask: getVentureRaiseShort("healthconnect"), market: "$21B",
+    ask: getVentureRaiseLabel("healthconnect"), market: "$21B",
     sliderA: "Symptoms logged", sliderB: "Care access",
     scoreLabel: "Triage score", resultLabel: "Care pathway ready",
     stages: ["Triage", "Consult", "Record", "Follow-up"],
@@ -103,7 +103,7 @@ const verticals: Vertical[] = ([
     id: "demo-clean", num: "08", icon: "☀️", category: "Clean infrastructure",
     title: "Fin Clean Tech",
     desc: "Fin Clean Tech is building LPG distribution, improved cookstoves (ICS), solar lighting and safe water services, with planned Prime Sustainable funding support and SheRise funding access and women's enterprise opportunities through licensed partners.",
-    ask: getVentureRaiseShort("fin-clean-tech"), market: "$26B",
+    ask: getVentureRaiseLabel("fin-clean-tech"), market: "$26B",
     sliderA: "Monthly spend", sliderB: "Energy coverage",
     scoreLabel: "Savings index", resultLabel: "PAYGO plan ready",
     stages: ["LPG", "ICS", "Solar lighting", "Water", "PAYGO"],
@@ -112,7 +112,7 @@ const verticals: Vertical[] = ([
     id: "demo-prime", num: "09", icon: "💳", category: "Inclusive finance",
     title: "Prime Sustainable",
     desc: "Prime Sustainable is building fair credit and micro insurance through licensed partners, including planned funding for Fin Clean Tech's LPG distribution, improved cookstoves (ICS) and solar lighting alongside SheRise enterprise opportunities.",
-    ask: getVentureRaiseShort("prime-sustainable"), market: "$42B",
+    ask: getVentureRaiseLabel("prime-sustainable"), market: "$42B",
     sliderA: "Weekly income", sliderB: "Payment consistency",
     scoreLabel: "Affordability score", resultLabel: "Fair offer ready",
     stages: ["Score", "Credit", "Repay", "Insure"],
@@ -270,28 +270,28 @@ export default function EcosystemSection() {
             <span className="w-5 h-px bg-primary" /> The Ecosystem
           </div>
           <h2 className="font-heading h-section mb-6">
-            Seven ventures. Three group arms.
+            Two ventures raising now. Five more behind clear gates.
           </h2>
           <p className="text-foreground/55 max-w-[580px] leading-relaxed text-[0.95rem]">
-            Each venture has its own team and plan, and together they share one purpose: helping Africa's producers grow and trade with confidence. Technophiles Advisory works with clients today, while Fundi Africa Foundation and YouthRise are preparing their first community and youth programmes. Tap any tab below to see how each product is designed to work.
+            Real Artisan and AgroEvolution raise now; AgroEvolution Processing and Fin Clean Tech use project and asset finance; EcoCircular, SheRise, HealthConnect and Prime Sustainable stay in the pipeline until each has a full time leader and first evidence. Each venture is its own company, and together they share one purpose: helping Africa's producers grow and trade with confidence. Technophiles Advisory works with clients today, while Fundi Africa Foundation and YouthRise are preparing their first community and youth programmes. Tap any tab below to see how each product is designed to work.
           </p>
           <div className="mt-8 border border-primary/30 bg-primary/[0.05] p-6 md:p-8 max-w-[760px]">
-            <div className="font-mono text-[0.58rem] tracking-[0.18em] uppercase text-primary mb-3">The strategic vision</div>
+            <div className="font-mono text-[0.58rem] tracking-[0.18em] uppercase text-primary mb-3">The long term vision, earned step by step</div>
             <p className="text-foreground/70 leading-relaxed text-[0.95rem] mb-4">
-              One common point of access. Every venture is being built so that a customer who enters through one service can reach all the others from the same ecosystem, with each vertical linking to the rest.
+              Over time, a producer who starts with one venture should be able to reach the others without starting over. We will claim that only once the first loop is running and the data shows it.
             </p>
             <div className="grid sm:grid-cols-3 gap-px bg-border border border-border">
               <div className="bg-card p-5">
-                <div className="font-heading font-extrabold text-[1.3rem] text-primary mb-1">One entry point</div>
-                <p className="text-[0.78rem] text-muted-foreground leading-relaxed">Every service connects to every other, so customers never start over.</p>
+                <div className="font-heading font-extrabold text-[1.3rem] text-primary mb-1">Own data, shared only with consent</div>
+                <p className="text-[0.78rem] text-muted-foreground leading-relaxed">Each venture owns its customers and data. Referrals between ventures need the customer's permission.</p>
               </div>
               <div className="bg-card p-5">
-                <div className="font-heading font-extrabold text-[1.3rem] text-primary mb-1">Near-zero acquisition cost</div>
-                <p className="text-[0.78rem] text-muted-foreground leading-relaxed">Each venture wins customers for the others instead of paying to find them again.</p>
+                <div className="font-heading font-extrabold text-[1.3rem] text-primary mb-1">Lower acquisition cost, to be proven</div>
+                <p className="text-[0.78rem] text-muted-foreground leading-relaxed">Cross referrals may cut the cost of winning customers. We will report it only when measured.</p>
               </div>
               <div className="bg-card p-5">
-                <div className="font-heading font-extrabold text-[1.3rem] text-primary mb-1">7 to 9x growth goal</div>
-                <p className="text-[0.78rem] text-muted-foreground leading-relaxed">One customer using several services is the growth target, not a current result.</p>
+                <div className="font-heading font-extrabold text-[1.3rem] text-primary mb-1">Gated expansion</div>
+                <p className="text-[0.78rem] text-muted-foreground leading-relaxed">A new venture opens only with a named leader, a paying customer and a compliant route to market.</p>
               </div>
             </div>
           </div>
@@ -321,7 +321,7 @@ export default function EcosystemSection() {
             <span className="font-mono text-[0.6rem] tracking-[0.15em] text-muted-foreground">{v.num} · {v.category}</span>
             {v.ask && (
               <span className="font-mono text-[0.6rem] tracking-[0.1em] uppercase text-primary border border-primary/40 px-2.5 py-0.5">
-                Pre-seed ask: {v.ask}{v.id === "demo-agro" ? " (platform only)" : ""}
+                Capital: {v.ask}{v.id === "demo-agro" ? " (platform only)" : ""}
               </span>
             )}
             {v.market && (

@@ -1,7 +1,8 @@
 /**
  * Google Ads consent + tag loading for the HealthConnect enquiry campaign.
- * Banner route: visitors in consent-required regions choose before advertising
- * storage is granted; everyone else is measured normally. The Google tag loads
+ * Banner route: every visitor, in Kenya and everywhere else, chooses before
+ * advertising storage is granted. Until then consent stays denied, which is the
+ * safer reading of Kenya's Data Protection Act. The Google tag loads
  * with Consent Mode (advanced) so denied visitors send only limited cookieless
  * pings. Consent choices are stored in localStorage under STORAGE_KEY.
  */
@@ -48,9 +49,7 @@ export async function hasAdConsent(): Promise<boolean> {
 export async function canTrackAds(): Promise<boolean> {
   const choice = localStorage.getItem(STORAGE_KEY);
   if (choice !== null) return choice === "granted";
-  const required = await isConsentRequiredRegion();
-  const latest = localStorage.getItem(STORAGE_KEY);
-  return latest !== null ? latest === "granted" : !required;
+  return false;
 }
 
 export function updateConsent(decision: "granted" | "denied") {

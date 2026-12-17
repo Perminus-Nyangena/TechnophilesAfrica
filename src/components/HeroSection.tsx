@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { venturePreSeedTotalUsd, formatFundingShort } from "@/lib/fundraising";
+import { nowRaisingTotalUsd, formatFundingShort } from "@/lib/fundraising";
 import { ventureCount } from '@/lib/ecosystem-facts';
 
 export default function HeroSection() {
@@ -31,44 +31,37 @@ export default function HeroSection() {
       <div className="relative z-10">
         <div className="flex items-center gap-3 font-mono text-[0.65rem] tracking-[0.15em] uppercase text-primary mb-4 opacity-0 animate-[fadeUp_0.7s_0.1s_forwards] lg:mb-6">
           <span className="w-6 h-px bg-primary" />
-          Africa's Digital Infrastructure
+          Operator built | Nairobi, Kenya
         </div>
         <h1
           className="font-heading h-hero mb-4 opacity-0 animate-[fadeUp_0.7s_0.2s_forwards]"
         >
-          Making Africa's Market <span className="text-primary">Accessible</span><br />
-          <span className="text-foreground">
-            Directly From Seller to Consumer
-          </span>
+          Operator built companies for <span className="text-primary">Africa's producers</span>
         </h1>
         <p className="text-base text-foreground/50 max-w-[460px] mb-7 leading-relaxed opacity-0 animate-[fadeUp_0.7s_0.35s_forwards] lg:mb-10">
-          We are building direct routes from Africa's producers to the households
-          and buyers who need them, through seven ventures: AgroEvolution, Real
-          Artisan, EcoCircular, SheRise, HealthConnect, Fin Clean Tech and Prime
-          Sustainable. Three group arms stand beside them: Technophiles Advisory,
-          Fundi Africa Foundation and YouthRise.
+          Technophiles Conglomerate Africa builds and backs companies that connect
+          farmers, artisans and households across Africa to markets, finance and
+          clean infrastructure. We start with supply chains, quality and export
+          compliance, and use technology where it makes those work better. Two
+          ventures are raising now; the rest earn their turn through evidence.
         </p>
         <div className="flex gap-4 flex-wrap opacity-0 animate-[fadeUp_0.7s_0.5s_forwards]">
-          <a
-            href="#ecosystem"
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById("ecosystem")?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="bg-primary text-primary-foreground px-7 py-3.5 font-body text-[0.75rem] font-semibold tracking-[0.06em] uppercase rounded-full hover:bg-gold-light hover:-translate-y-0.5 hover:shadow-[0_8px_30px_hsl(var(--gold)/0.3)] transition-all inline-flex items-center gap-2"
-          >
-            Explore Platform →
-          </a>
           <a
             href="#investor"
             onClick={(e) => {
               e.preventDefault();
               document.getElementById("investor")?.scrollIntoView({ behavior: "smooth" });
             }}
+            className="bg-primary text-primary-foreground px-7 py-3.5 font-body text-[0.75rem] font-semibold tracking-[0.06em] uppercase rounded-full hover:bg-gold-light hover:-translate-y-0.5 hover:shadow-[0_8px_30px_hsl(var(--gold)/0.3)] transition-all inline-flex items-center gap-2"
+          >
+            For investors →
+          </a>
+          <Link
+            to="/group#structure"
             className="text-foreground px-7 py-3.5 font-body text-[0.75rem] font-medium tracking-[0.06em] uppercase border border-border rounded-full hover:border-primary hover:text-primary transition-all inline-flex items-center gap-2"
           >
-            Investment Deck
-          </a>
+            See the group structure
+          </Link>
         </div>
         <Link
           to="/advisory"
@@ -86,7 +79,7 @@ export default function HeroSection() {
             { num: "33M+", label: "Farmers in Target Market" },
             { num: "400K+", label: "Artisans in Target Market" },
             { num: "400M+", label: "Unbanked Adults in Target Market" },
-            { num: String(ventureCount), label: "Ventures" },
+            { num: String(ventureCount), label: "Ventures, two raising now" },
           ].map((s, i) => (
             <div
               key={i}
@@ -103,10 +96,10 @@ export default function HeroSection() {
         </div>
         <div className="border border-border bg-primary/[0.06] px-6 py-5 flex items-center justify-between gap-4 flex-wrap">
             {[
-              { num: "586", label: "Artisan Customers With Confirmed Orders" },
-              { num: "210", label: "Farmers Interested" },
-              { num: "23", label: "Health Professionals Interested" },
-              { num: formatFundingShort(venturePreSeedTotalUsd), label: "Seven venture rounds, excluding Processing" },
+              { num: "586", label: "Artisan orders awaiting financing" },
+              { num: "200+", label: "Repeat farmer customers, offline trade" },
+              { num: "Since 2024", label: "Advisory fee income" },
+              { num: formatFundingShort(nowRaisingTotalUsd), label: "Now raising, two ventures" },
             ].map((s, i) => (
             <div key={i} className="text-center flex-1">
               <div className="font-heading text-[1.6rem] font-bold text-primary leading-none">

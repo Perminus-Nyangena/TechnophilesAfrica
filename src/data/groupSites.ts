@@ -2,7 +2,7 @@
 // Copy is final and should be rendered verbatim. House style: UK English, no dashes in visible text.
 
 import { ventureShared } from './ventures';
-import { getVentureRaiseShort, formatFundingShort, venturePreSeedTotalUsd, processingFundingNote } from '@/lib/fundraising';
+import { getVentureRaiseLabel, formatFundingShort, nowRaisingTotalUsd, pipelineGate } from '@/lib/fundraising';
 
 const businessRegistrationStatement = `All Technophiles Conglomerate Africa businesses are legally registered in ${ventureShared.businessRegistration.country}.`;
 
@@ -22,9 +22,9 @@ export const groupContact = {
 export const founderBio = [
   "Twenty years running operations across Africa, Asia and North America, with full profit and loss ownership.",
   "Former Global Director of Operations and Business Development in global artisan commerce, and Group Global Head of Manufacturing and Supply Chain in multinational clean energy manufacturing.",
-  "Structured approximately USD 137M in programmes and transactions with the World Bank Group, UN agencies and development partners since 2018.",
+  "Structured approximately USD 137M in programmes and transactions with multilateral development institutions and development partners since 2018.",
   "Mentor Director of a mentors circle for women founders across Africa.",
-  "MSc Operations and Technology Management and BSc Applied Mathematics and Chemistry, University of Nairobi.",
+  "MSc studies in Operations and Technology Management and BSc Applied Mathematics and Chemistry, University of Nairobi.",
 ];
 
 // ------------------------------------------------------------------ THE GROUP PAGE
@@ -32,7 +32,7 @@ export const groupPage = {
   seo: {
     title: "The Group | Technophiles Conglomerate Africa",
     description:
-      "Technophiles Conglomerate Africa is one Nairobi based group with seven venture companies and three group arms: an operating advisory practice, a foundation in formation and a youth arm.",
+      "How Technophiles Conglomerate Africa is structured: a Kenyan holding company and venture studio, two ventures raising now, project financed businesses, a gated pipeline, an operating advisory business and independent nonprofit arms.",
   },
   hero: {
     eyebrow: "Group overview | Nairobi, Kenya | Founded 2024",
@@ -43,6 +43,51 @@ export const groupPage = {
       { label: "Meet the ventures and arms", to: "#arms" },
       { label: "Work with us", to: "#work-with-us" },
     ],
+  },
+  structure: {
+    title: "How the group is structured",
+    text: "A Kenyan holding company and venture studio. Investors put money into the company they choose, and every layer has its own job, accounts and rules.",
+    layers: [
+      { layer: "Parent", entity: "Technophiles Conglomerate Africa Ltd", role: "Holds founder shares in each venture, owns the group brand, sets strategy and allocates capital.", capital: "Studio investors, later, on published terms" },
+      { layer: "Shared services", entity: "Written agreement with each venture", role: "Finance, legal, quality systems, technology, data and a carbon desk, charged at cost plus a disclosed margin, with an annual cap.", capital: "Not an investment vehicle" },
+      { layer: "Now raising", entity: "Real Artisan Ltd and AgroEvolution Ltd", role: "Each owns its customers, contracts, code, data and licences, with its own leader, board and cap table.", capital: "Pre seed equity on a SAFE or note; working capital for orders" },
+      { layer: "Project finance", entity: "AgroEvolution Processing and Fin Clean Tech", role: "Asset heavy businesses, ring fenced so lenders can see exactly what they finance.", capital: "Grants, concessional debt, results based and asset finance" },
+      { layer: "Pipeline", entity: "EcoCircular, SheRise, HealthConnect, Prime Sustainable", role: "Held behind evidence gates until each has a full time leader and first customer evidence.", capital: "Grants and programme funding only" },
+      { layer: "Advisory", entity: "Technophiles Advisory", role: "Operating fee business since July 2024. Funds early group costs. Client data never reaches the ventures.", capital: "Not raising" },
+      { layer: "Nonprofit", entity: "Fundi Africa Foundation and YouthRise", role: "Independent boards, restricted fund accounting and no equity in any venture.", capital: "Foundations and development funders" },
+    ],
+    columns: { layer: "Layer", entity: "Entity", role: "Role", capital: "Capital" },
+    ownership: [
+      { title: "Parent stake", text: "Shown on each venture cap table as two lines: founder shares for creating the company, and investment shares for any cash the parent puts in." },
+      { title: "Venture leaders", text: "Each venture that raises is led by a full time leader holding meaningful equity on a four year vest, with an option pool for early hires." },
+      { title: "Technology and IP", text: "Each venture owns its core product, customer data and code. Common components are supplied by the parent as priced services under a licence that survives a sale." },
+      { title: "Payments", text: "Each sale settles into the bank account of the company that sells the item. The group site acts only as a storefront." },
+    ] as Card[],
+  },
+  governance: {
+    title: "Governance investors can rely on",
+    text: "Decision rights are written down before institutional capital arrives.",
+    items: [
+      { title: "Parent board", text: "The Founder as chair, an investor director and an independent director with finance or audit experience." },
+      { title: "Investment committee", text: "Applies one rule to every venture: advance, pause or separate, based on evidence." },
+      { title: "Venture boards", text: "Venture leader, parent nominee and investor nominee, adding an independent at seed." },
+      { title: "Reporting", text: "Monthly management accounts, quarterly board packs and an external audit for any company that raises outside capital." },
+    ] as Card[],
+    gates: [
+      { title: "Advance", text: "Named customer, defined transaction, compliant route to market, accountable leader and measurable unit economics. The next tranche is released." },
+      { title: "Pause", text: "Demand is interest only, the product is a concept, or regulation is unresolved. Cash is protected while evidence is gathered." },
+      { title: "Separate", text: "Charitable, asset heavy or highly regulated activity. Financed through grants, concessional, asset or project finance in a ring fenced entity." },
+    ] as Card[],
+  },
+  evidence: {
+    title: "How we report evidence",
+    text: "Every figure on this site sits on one of four rungs, and we say which.",
+    items: [
+      { title: "Context", text: "Market size, policy need or the sector problem." },
+      { title: "Track record", text: "What the Founder delivered in earlier roles, not at Technophiles." },
+      { title: "Interest", text: "Expressions of interest, orders awaiting financing and professional sign ups." },
+      { title: "Performance", text: "Activated customers, revenue, repeat use, margin and cash. Today only Advisory reports performance." },
+    ] as Card[],
   },
   gaps: {
     title: "The same three gaps, in every sector",
@@ -67,9 +112,9 @@ export const groupPage = {
       },
       {
         name: "Technophiles Ventures",
-        status: "In development, with plans and decks ready",
-        text: "Seven companies, each built to stand alone.",
-        role: `${formatFundingShort(venturePreSeedTotalUsd)} across seven venture pre seed rounds, excluding Processing.`,
+        status: "Two raising now, the rest behind evidence gates",
+        text: "Seven companies, each built to stand alone, with its own leader, board and accounts.",
+        role: `${formatFundingShort(nowRaisingTotalUsd)} now raising across Real Artisan and AgroEvolution.`,
         to: "#ventures",
         cta: "See the seven ventures",
       },
@@ -94,16 +139,16 @@ export const groupPage = {
   },
   ventures: {
     title: "Seven companies, one standard",
-    text: `Each company is legally registered in ${ventureShared.businessRegistration.country} and remains in development, with funding still to come. AgroEvolution’s pre seed figure covers its platform round only. ${processingFundingNote}`,
-    columns: { company: "Company", does: "What it does", preSeed: "Pre seed" },
+    text: `Each company is legally registered in ${ventureShared.businessRegistration.country} and remains in development, with no revenue yet. We raise for one or two companies at a time. ${pipelineGate}`,
+    columns: { company: "Company", does: "What it does", preSeed: "Capital stage" },
     items: [
-      { name: "AgroEvolution", does: "Circular farm inputs, farm data and a direct farm to buyer market across all types of farming", preSeed: getVentureRaiseShort("agroevolution"), to: "/agroevolution" },
-      { name: "Real Artisan", does: "Export ready craft through compliant materials and AI quality control", preSeed: getVentureRaiseShort("real-artisan"), to: "/real-artisan" },
-      { name: "EcoCircular", does: "Waste data, a recycling marketplace and verified diversion credits", preSeed: getVentureRaiseShort("ecocircular"), to: "/ecocircular" },
-      { name: "SheRise", does: "Income, credit, learning and cover for women run micro businesses", preSeed: getVentureRaiseShort("sherise"), to: "/sherise" },
-      { name: "HealthConnect", does: "AI triage, telemedicine and lifestyle medicine", preSeed: getVentureRaiseShort("healthconnect"), to: "/healthconnect" },
-      { name: "Fin Clean Tech", does: "The model combines LPG distribution, improved cookstoves (ICS), solar lighting and clean water, with Prime Sustainable funding support and SheRise funding access and women's enterprise opportunities through licensed partners", preSeed: getVentureRaiseShort("fin-clean-tech"), to: "/fin-clean-tech" },
-      { name: "Prime Sustainable", does: "Fair credit and micro insurance for people with no credit file", preSeed: getVentureRaiseShort("prime-sustainable"), to: "/prime-sustainable" },
+      { name: "AgroEvolution", does: "Circular farm inputs, farm data and a direct farm to buyer market across all types of farming", preSeed: getVentureRaiseLabel("agroevolution"), to: "/agroevolution" },
+      { name: "Real Artisan", does: "Export ready craft through compliant materials and AI quality control", preSeed: getVentureRaiseLabel("real-artisan"), to: "/real-artisan" },
+      { name: "EcoCircular", does: "Waste data, a recycling marketplace and verified diversion credits", preSeed: getVentureRaiseLabel("ecocircular"), to: "/ecocircular" },
+      { name: "SheRise", does: "Income, credit, learning and cover for women run micro businesses", preSeed: getVentureRaiseLabel("sherise"), to: "/sherise" },
+      { name: "HealthConnect", does: "AI triage, telemedicine and lifestyle medicine", preSeed: getVentureRaiseLabel("healthconnect"), to: "/healthconnect" },
+      { name: "Fin Clean Tech", does: "The model combines LPG distribution, improved cookstoves (ICS), solar lighting and clean water, with Prime Sustainable funding support and SheRise funding access and women's enterprise opportunities through licensed partners", preSeed: getVentureRaiseLabel("fin-clean-tech"), to: "/fin-clean-tech" },
+      { name: "Prime Sustainable", does: "Fair credit and micro insurance for people with no credit file", preSeed: getVentureRaiseLabel("prime-sustainable"), to: "/prime-sustainable" },
     ],
   },
   fit: {
@@ -141,7 +186,7 @@ export const groupPage = {
   record: {
     title: "The founder's operating record",
     items: [
-      { value: "USD 137M", text: "approximately, in programmes and transactions structured since 2018 with the World Bank Group and UN agencies" },
+      { value: "USD 137M", text: "approximately, in programmes and transactions structured since 2018 with multilateral development institutions" },
       { value: "1M+", text: "pay as you go customers served across twelve countries in clean cooking" },
       { value: "3,000", text: "artisan hubs supporting over 15,000 artisan families, in a certified ethical supply chain" },
       { value: "Under 1%", text: "defect rate, down from 8%, under ISO 9001:2015, with on time delivery above 99%" },
@@ -153,9 +198,9 @@ export const groupPage = {
     note: "Everything after today is a plan, not a result.",
     roadmap: [
       { period: "Today", items: [businessRegistrationStatement, "Advisory serving clients since July 2024", "Seven venture plans and decks ready", "Foundation blueprint complete", "YouthRise Youth Leadership Council in place"] },
-      { period: "Q4 2026", items: ["Open pre seed conversations", "Complete launch preparedness for every venture", "Begin Foundation registration"] },
-      { period: "Q1 2027", items: ["First venture pilots live, once funding is secured", "First Foundation cohort, once funded"] },
-      { period: "H2 2027", items: ["Seed readiness for the leading ventures", "Next ventures launched on evidence"] },
+      { period: "Next 30 days", items: ["Group structure and parent ownership note in writing", "Data room opened for Real Artisan and AgroEvolution", "Foundation registration started"] },
+      { period: "Next 90 days", items: ["Shareholders agreements, vesting and IP assignments signed", "Venture leads and a founding engineer recruited", "First working capital facility for artisan orders"] },
+      { period: "Next 12 months", items: ["First financed order cycles completed and repaid", "AgroEvolution platform pilot live", "Next pipeline venture opened only on a named leader and evidence"] },
     ],
   },
   team: {
@@ -171,18 +216,18 @@ export const groupPage = {
   },
   work: {
     title: "Ways to work with us",
-    amount: formatFundingShort(venturePreSeedTotalUsd),
-    amountText: `Seven venture pre seed rounds, raised one company at a time. ${processingFundingNote}`,
+    amount: formatFundingShort(nowRaisingTotalUsd),
+    amountText: "Now raising across two companies, Real Artisan and AgroEvolution, each against its own milestones. AgroEvolution Processing and Fin Clean Tech are financed with grants, concessional debt and asset finance.",
     ways: [
-      { title: "Invest in one company", text: "Pre seed tickets from USD 150K to USD 500K." },
+      { title: "Invest in one company", text: "Pre seed in Real Artisan or AgroEvolution, on a SAFE or convertible note." },
       { title: "Fund the Foundation", text: "Back the first pilot cohort and its outcome data." },
       { title: "Engage the Advisory", text: "Diagnostics, structuring, market entry and hiring." },
       { title: "Join a founding team", text: "Venture lead and technical cofounder roles." },
     ] as Card[],
     possibleTitle: "What this makes possible",
     possible: [
-      "Seven registered companies ready to pilot once funding is secured",
-      "Pilots in farming, crafts, waste, women's enterprise, health, energy and finance",
+      "Financed artisan order cycles, repaid and measured",
+      "An AgroEvolution platform pilot with farmer groups transacting",
       "A Foundation that proves skills with real data",
       "Local field and distribution jobs as pilots grow",
     ],
@@ -194,7 +239,7 @@ export const groupPage = {
     groups: [
       { title: "People", items: ["Full time venture leads", "Technical cofounders", "Independent directors for the group and the Foundation"] },
       { title: "Partners", items: ["Pilot counties and cooperatives", "Licensed lenders and insurers", "Foundations and development funders", "Climate focused pre seed investors"] },
-      { title: "Setup", items: ["Register each venture as its own company", "Group governance and conflict policies in writing", "One set of numbers used in every document"] },
+      { title: "Setup", items: ["Shareholders agreements, vesting and IP assignment in every company", "Group governance and conflict policies in writing", "One set of numbers used in every document"] },
     ],
   },
   contactTitle: "Contact",
@@ -402,7 +447,7 @@ export const advisory = {
         "Over two decades leading manufacturing, process operations, imports, supply chain and distribution across Africa.",
         "Ran factory floors and process operations, applying Lean Six Sigma hands on in production.",
         "Structured approximately USD 137M in consulting programmes with multilateral partners.",
-        "BSc Applied Mathematics and Chemistry; MSc Operations and Technology Management.",
+        "BSc Applied Mathematics and Chemistry; MSc studies in Operations and Technology Management.",
       ],
     },
     {
@@ -507,7 +552,7 @@ export const advisory = {
       "Group Global Head of Manufacturing and Supply Chain in multinational clean energy manufacturing.",
       "Global Director of Operations and Business Development in global artisan commerce.",
       "Mentor Director for women founders, and board director of a WASH organisation.",
-      "MSc Operations and Technology Management; BSc Applied Mathematics and Chemistry.",
+      "MSc studies in Operations and Technology Management; BSc Applied Mathematics and Chemistry.",
     ],
     benchTitle: "Associate bench",
     bench: [

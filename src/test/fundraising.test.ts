@@ -39,3 +39,23 @@ describe('Approved fundraising figures', () => {
     for (const ask of ['USD 200K', 'USD 200,00', 'KES 200,000', 'USD -200,000']) expect(() => parseFundingUsd(ask)).toThrow();
   });
 });
+import { getRaiseStage, getVentureRaiseLabel, nowRaising, nowRaisingTotalUsd, pipelineVentures, projectFinanceRaises, raiseStages } from '@/lib/fundraising';
+
+describe('Capital stages', () => {
+  it('assigns a stage to every venture raise', () => {
+    for (const v of ventureRaises) expect(raiseStages[v.slug]).toBeDefined();
+  });
+  it('raises now for Real Artisan first, then AgroEvolution', () => {
+    expect(nowRaising.map(v => v.slug)).toEqual(['real-artisan', 'agroevolution']);
+    expect(nowRaisingTotalUsd).toBe(400_000);
+  });
+  it('finances Fin Clean Tech as project finance and holds four ventures in the pipeline', () => {
+    expect(projectFinanceRaises.map(v => v.slug)).toEqual(['fin-clean-tech']);
+    expect(pipelineVentures).toHaveLength(4);
+    expect(getRaiseStage('healthconnect')).toBe('pipeline');
+  });
+  it('never shows an ask for a pipeline venture', () => {
+    for (const v of pipelineVentures) expect(getVentureRaiseLabel(v.slug)).not.toMatch(/USD/);
+    expect(getVentureRaiseLabel('real-artisan')).toBe('USD 200K pre seed');
+  });
+});
