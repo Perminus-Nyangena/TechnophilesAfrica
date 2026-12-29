@@ -54,3 +54,9 @@ describe("payment rules copies", () => {
     expect(site).toBe(server);
   });
 });
+
+describe("payment email validation", () => {
+  it("bounds the address length before testing its shape", () => {
+    expect(readFileSync("src/lib/payment-rules.ts", "utf8")).toContain("email.length > 255 || !EMAIL_RE.test(email)");
+  });
+});

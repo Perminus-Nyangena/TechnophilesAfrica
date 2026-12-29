@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import CustomerReviewsInbox from "@/components/CustomerReviewsInbox";
 import ProductReviewInbox from "@/components/ProductReviewInbox";
 import InvestorAlertsInbox from "@/components/InvestorAlertsInbox";
 import { supabase } from "@/integrations/supabase/client";
@@ -64,16 +65,6 @@ export default function EnquiryInbox() {
     return () => sub.subscription.unsubscribe();
   }, []);
 
-  const claim = async () => {
-    setNotice(null);
-    const { error } = await supabase.rpc("claim_owner");
-    if (error) {
-      setNotice("This account can't be given owner access. Sign in with the owner's Google account.");
-      return;
-    }
-    await refresh();
-  };
-
   const signOut = async () => {
     await supabase.auth.signOut();
     setNotice(null);
@@ -84,7 +75,7 @@ export default function EnquiryInbox() {
     <>
       <div className="px-[5vw] pt-10 pb-0">
         <p className="max-w-[640px] text-[0.85rem] text-muted-foreground bg-secondary/60 border border-border px-4 py-3 rounded-xl">
-          For the owner: sign in with your Google account below, then click <span className="font-semibold text-foreground">Enable owner access</span> once. After that, every investor enquiry appears here automatically.
+          For the owner: sign in with your Google account below and your enquiries, payments and approvals appear here automatically.
         </p>
       </div>
       <section id="enquiries" className="py-16 px-[5vw] border-t border-border">
@@ -119,15 +110,9 @@ export default function EnquiryInbox() {
         <div className="bg-card border border-border p-6 max-w-[520px]">
           <p className="text-sm text-muted-foreground mb-1">Signed in as <span className="text-foreground font-medium">{email}</span></p>
           <p className="text-sm text-muted-foreground mb-4">
-            Owner access has not been granted to this account yet.
+            This account does not have owner access. Sign out and use the owner's Google account.
           </p>
-          <Button
-            onClick={claim}
-            className="bg-primary text-primary-foreground font-semibold text-[0.75rem] tracking-[0.08em] uppercase px-6 py-3"
-          >
-            Enable owner access
-          </Button>
-          <button onClick={signOut} className="ml-4 text-sm text-muted-foreground underline">
+          <button onClick={signOut} className="text-sm text-muted-foreground underline">
             Sign out
           </button>
           {notice && <p className="mt-4 text-sm text-destructive">{notice}</p>}
@@ -192,6 +177,7 @@ export default function EnquiryInbox() {
           <PaymentsReceivedInbox />
           <PaymentItemsInbox />
           <ProductReviewInbox />
+          <CustomerReviewsInbox />
           <InvestorAlertsInbox />
         </div>
       )}

@@ -15,13 +15,14 @@ const categories = [
   { id: "physical", label: "Physical products", icon: Package, detail: "Crafts, produce & equipment" },
 ];
 
-type Result = { status: "paid" | "failed" | "pending" | "checking"; reference: string };
+type Result = { status: "paid" | "failed" | "pending" | "checking" | "signin"; reference: string };
 
 function PaymentResult({ result, onClose }: { result: Result; onClose: () => void }) {
   const map = {
     checking: { icon: Clock, title: "Checking your payment", text: "One moment while we confirm your payment with Paystack.", tone: "text-muted-foreground" },
     paid: { icon: CheckCircle2, title: "Thank you, your payment was received", text: "A receipt is on its way to your email. Please keep your reference below.", tone: "text-primary" },
     failed: { icon: XCircle, title: "Your payment did not go through", text: "No money was taken for this attempt. You are welcome to try again, or send us a payment enquiry and we will help.", tone: "text-destructive" },
+    signin: { icon: Clock, title: "Sign in to see your payment", text: "Payment details are private. Sign in below with the account you used at checkout, then open your payment link again.", tone: "text-primary" },
     pending: { icon: Clock, title: "Your payment is still being confirmed", text: "This can take a few minutes, especially with Mpesa. We will update it as soon as Paystack confirms. If you were charged, you do not need to pay again.", tone: "text-primary" },
   }[result.status];
   const Icon = map.icon;
@@ -53,7 +54,7 @@ export default function PaymentsSection() {
     setResult({ status: "checking", reference });
     setTimeout(() => document.getElementById("payments")?.scrollIntoView(), 300);
     supabase.functions.invoke("paystack-verify", { body: { reference } })
-      .then(({ data }) => setResult({ status: data?.status === "paid" || data?.status === "failed" ? data.status : "pending", reference }))
+      .then(({ data, error }) => setResult({ status: error instanceof FunctionsHttpError && error.context.status === 401 ? "signin" : data?.status === "paid" || data?.status === "failed" ? data.status : "pending", reference }))
       .catch(() => setResult({ status: "pending", reference }));
   }, []);
 

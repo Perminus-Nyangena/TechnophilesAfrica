@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import ApprovedProducts from "@/components/ApprovedProducts";
+import RealArtisanProductCatalogue from "@/components/RealArtisanProductCatalogue";
 import { Link, NavLink, Outlet, useParams, useSearchParams } from "react-router-dom";
 import { Menu, X, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -192,12 +193,13 @@ export function RAHome() {
           <Title>{homePage.title}</Title>
           <p className="text-[1.08rem] leading-relaxed text-muted-foreground mb-5">{homePage.lead}</p>
           <div className="mb-6"><StatusNote>{homePage.status}</StatusNote></div>
+          {homePage.programmeValidation && <p className="max-w-2xl text-sm font-medium leading-relaxed mb-5">{homePage.programmeValidation}</p>}
           <div className="flex flex-col sm:flex-row gap-3">
             {homePage.ctas.map((c, i) => (
               <Button key={c.to} asChild size="lg" variant={i === 0 ? "default" : "outline"} className={btn}><Link to={c.to}>{c.label}</Link></Button>
             ))}
             <Button asChild size="lg" variant="secondary" className={btn}>
-              <a href="https://technophiles-artisan-market.lovable.app" target="_blank" rel="noopener noreferrer">Open Marketplace</a>
+              <Link to="/shop">Open Marketplace</Link>
             </Button>
             <Button asChild size="lg" variant="outline" className={btn}>
               <a href="https://technophiles-artisan-market.lovable.app/dashboard/artisan" target="_blank" rel="noopener noreferrer">Open Workshop Dashboard</a>
@@ -217,8 +219,9 @@ export function RAHome() {
             </figure>
           ))}
         </div>
+        <RealArtisanProductCatalogue />
         <Button asChild size="lg" className={`${btn} mt-6 w-full sm:w-auto`}>
-          <a href="https://technophiles-artisan-market.lovable.app" target="_blank" rel="noopener noreferrer">Open Marketplace</a>
+          <Link to="/shop">Open Marketplace</Link>
         </Button>
       </section>
       <section className="py-12 border-t border-border"><H2>{raPlatform.problem.title}</H2><p className="text-muted-foreground mb-6">{raPlatform.problem.text}</p><Cards items={raPlatform.problem.items}/></section>
@@ -313,6 +316,7 @@ export function RADepartment() {
       <p className="rounded-xl border border-primary/30 bg-card px-4 py-3 text-[0.9rem] my-6">{departmentPage.availability}</p>
       <Button asChild size="lg" className={`${btn} h-auto min-h-12 py-3 whitespace-normal w-full sm:w-auto mb-8`}><Link to={`/real-artisan/enquire?type=buyer&craft=${d.slug}`}>{L.cta}</Link></Button>
       {photo && <figure className="mb-10"><img src={photo.src} alt={photo.caption} className="w-full max-w-xl aspect-[4/3] object-contain bg-card rounded-lg"/><figcaption className="text-sm text-muted-foreground mt-3">{photo.caption}</figcaption></figure>}
+      {d.slug === "jewellery" && <RealArtisanProductCatalogue />}
       <H2>{L.whatWeMake}</H2>
       <div className="grid gap-3 sm:grid-cols-2 mb-10">
         {d.subcategories.map((s) => (

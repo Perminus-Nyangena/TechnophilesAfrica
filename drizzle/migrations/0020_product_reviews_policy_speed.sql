@@ -1,0 +1,4 @@
+ALTER POLICY "Reviewers and owner read reviews" ON public.product_reviews USING (user_id = (SELECT auth.uid()) OR (SELECT public.is_owner()));
+ALTER POLICY "Signed in visitors submit reviews" ON public.product_reviews WITH CHECK (user_id = (SELECT auth.uid()) AND status = 'pending' AND COALESCE(((SELECT auth.jwt()) ->> 'is_anonymous')::boolean, false) = false);
+ALTER POLICY "Reviewers remove own reviews" ON public.product_reviews USING (user_id = (SELECT auth.uid()));
+ALTER POLICY "Owner decides on reviews" ON public.product_reviews USING ((SELECT public.is_owner())) WITH CHECK ((SELECT public.is_owner()));

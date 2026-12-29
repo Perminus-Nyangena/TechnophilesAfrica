@@ -29,8 +29,10 @@ Deno.serve(async (req) => {
   }
   if (isConnectedPaystackReference(reference)) {
     if (!connectedPaystackReady()) return new Response("Not configured", { status: 503 });
-    // Connector keys are not provider signing keys. The payload is only a hint:
-    // settlePayment finds the saved reference and reads the transaction back from its account.
+    // The connection never exposes the provider signing key, so the registered address carries a private key instead.
+    const expected = Deno.env.get("PAYSTACK_WEBHOOK_TOKEN") ?? "";
+    if (!expected) return new Response("Not configured", { status: 503 });
+    if (!safeEqual(new URL(req.url).searchParams.get("key") ?? "", expected)) return new Response("Unauthorized", { status: 401 });
   } else {
     const key = paystackKey();
     if (!key) return new Response("Not configured", { status: 503 });

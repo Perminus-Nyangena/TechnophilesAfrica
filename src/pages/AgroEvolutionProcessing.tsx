@@ -6,6 +6,8 @@ import { StatusNote } from '@/components/group/presentation';
 import { usePageMeta } from '@/components/subsite/shared';
 import * as D from '@/data/agroevolution-processing';
 import { processingFundingNote } from '@/lib/fundraising';
+import { AgroEvolutionPhotos, AgroEvolutionProductPhoto } from '@/components/subsite/AgroEvolutionPhotos';
+import { agroEvolutionPhotos } from '@/lib/agroevolution-photos';
 
 const { AGP_BASE: B, agpForm: form, AGP_ROLES: R } = D;
 
@@ -30,9 +32,12 @@ function Home() {
       <Head title={h.headline} lead={h.sub} />
       <Row><Cta to={form(R.buyer)}>Request samples</Cta><Cta outline to={form(R.investor)}>Partner with us</Cta></Row>
     </section>
+    <AgroEvolutionPhotos />
     <p className="border-l-4 border-accent bg-secondary p-5 rounded-r-lg max-w-3xl">{h.problem}</p>
     <H2>Three divisions</H2>
     <div className="grid gap-4 md:grid-cols-3">{h.divisions.map(d => <Link key={d.slug} to={`${B}/${d.slug}`} className={`rounded-lg border border-border bg-card p-6 hover:border-primary transition-colors ${d.slug === 'insect-protein' ? 'agp-insect' : ''}`}><h3 className="font-heading font-bold text-xl mb-2 text-primary">{d.title}</h3><p className="text-muted-foreground">{d.text}</p></Link>)}</div>
+    <H2>Value Addition Factory</H2>
+    <Link to={`${B}/value-addition-factory`} className="block rounded-lg border border-border bg-card p-6 hover:border-primary transition-colors max-w-3xl"><h3 className="font-heading font-bold text-xl mb-2 text-primary">{h.factory.title}</h3><p className="text-muted-foreground">{h.factory.text}</p></Link>
     <H2>Farm to buyer</H2>
     <ol className="flex flex-wrap gap-2">{h.steps.map((s, i) => <li key={s} className="rounded-full bg-primary text-primary-foreground px-4 py-2 text-sm font-semibold">{i + 1}. {s}</li>)}</ol>
     <H2>Our promise</H2><p className="max-w-3xl">{h.promise}</p>
@@ -44,7 +49,7 @@ function Home() {
 function Products() {
   const p = D.agpProducts;
   return <section className="py-12"><Head title="Export Products" lead={p.intro} />
-    {p.items.map(i => <article key={i.title} className="mb-10 max-w-3xl"><h2 className="font-heading font-bold text-2xl mb-2">{i.title}</h2><p className="text-muted-foreground mb-4">{i.text}</p>
+    {p.items.map(i => <article key={i.title} className="mb-10 max-w-3xl"><h2 className="font-heading font-bold text-2xl mb-2">{i.title}</h2>{agroEvolutionPhotos.filter(photo => photo.title === i.title).map(photo => <AgroEvolutionProductPhoto key={photo.id} photo={photo} />)}<p className="text-muted-foreground mb-4">{i.text}</p>
       {i.specs.length > 0 && <table className="w-full text-sm border border-border"><caption className="sr-only">{i.title} specification</caption><tbody>{i.specs.map(([k, v]) => <tr key={k} className="border-b border-border"><th scope="row" className="text-left p-3 bg-muted w-2/5">{k}</th><td className="p-3">{v}</td></tr>)}</tbody></table>}</article>)}
     <H2>Coming next</H2><p className="max-w-3xl">{p.next}</p>
     <StatusNote>{p.specNote}</StatusNote>
@@ -69,6 +74,17 @@ function Insect() {
     <p role="note" className="border-l-4 border-primary bg-secondary p-4 my-6 max-w-3xl"><strong>Allergy note:</strong> {x.allergy}</p>
     <H2>Grow with us</H2><p className="max-w-3xl">{x.grow}</p>
     <Row><Cta to={form(R.buyer)}>Order feed or fertiliser</Cta><Cta outline to={form(R.farmer)}>Join the cricket network</Cta></Row></section>;
+}
+
+function Factory() {
+  const f = D.agpFactory;
+  return <section className="py-12"><p className="text-accent font-semibold text-sm mb-3">Value Addition Factory</p><Head title={f.headline} lead={f.lead} />
+    <AgroEvolutionPhotos group="factory" />
+    <H2>Low to high grade processing</H2><Pairs items={f.grades} />
+    <H2>How we group the output</H2>
+    <div className="grid gap-4 sm:grid-cols-2">{f.groupings.map(g => <article key={g.title} className="rounded-lg border border-border bg-card p-6"><h3 className="font-heading font-bold text-xl mb-1 text-primary">{g.title}</h3><p className="text-accent text-sm font-semibold mb-3">{g.best}</p><p className="text-muted-foreground">{g.text}</p></article>)}</div>
+    <StatusNote label="Factory">{f.note}</StatusNote>
+    <Row><Cta to={form(R.buyer)}>Talk to our team</Cta><Cta outline to={form(R.investor)}>Partner with us</Cta></Row></section>;
 }
 
 function Values() { return <section className="py-12"><Head title="Guided by Biblical health principles." /><Pairs items={D.agpValues} /></section>; }
@@ -112,7 +128,7 @@ function Contact() {
     <div className="max-w-3xl space-y-3">{D.agpFaq.map(([q, a]) => <details key={q} className="rounded-lg border border-border bg-card p-4"><summary className="font-semibold cursor-pointer">{q}</summary><p className="mt-2 text-muted-foreground">{a}</p></details>)}</div></section>;
 }
 
-const pages: Record<string, () => JSX.Element> = { '': Home, 'export-products': Products, 'healthy-living-foods': Healthy, 'insect-protein': Insect, values: Values, buyers: Buyers, farmers: Farmers, impact: Impact, quality: Quality, invest: Invest, contact: Contact };
+const pages: Record<string, () => JSX.Element> = { '': Home, 'export-products': Products, 'healthy-living-foods': Healthy, 'insect-protein': Insect, 'value-addition-factory': Factory, values: Values, buyers: Buyers, farmers: Farmers, impact: Impact, quality: Quality, invest: Invest, contact: Contact };
 
 export default function AgroEvolutionProcessing() {
   const { page = '' } = useParams();

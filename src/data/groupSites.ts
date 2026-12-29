@@ -22,9 +22,9 @@ export const groupContact = {
 export const founderBio = [
   "Twenty years running operations across Africa, Asia and North America, with full profit and loss ownership.",
   "Former Global Director of Operations and Business Development in global artisan commerce, and Group Global Head of Manufacturing and Supply Chain in multinational clean energy manufacturing.",
-  "Structured approximately USD 137M in programmes and transactions with the World Bank Group, UN agencies and development partners since 2018.",
+  "Structured approximately USD 137M in programmes and transactions with the multilateral development institutions since 2018.",
   "Mentor Director of a mentors circle for women founders across Africa.",
-  "MSc Operations and Technology Management and BSc Applied Mathematics and Chemistry, University of Nairobi.",
+  "MSc studies in Operations and Technology Management; BSc Applied Mathematics and Chemistry, University of Nairobi.",
 ];
 
 // ------------------------------------------------------------------ THE GROUP PAGE
@@ -36,8 +36,8 @@ export const groupPage = {
   },
   hero: {
     eyebrow: "Group overview | Nairobi, Kenya | Founded 2024",
-    title: "One group building the businesses, skills and advice that help African producers and households earn more and weather shocks.",
-    lead: "Technophiles Conglomerate Africa brings together an advisory practice, seven venture companies, a foundation in formation and a youth arm. Each arm has its own job, its own accounts and its own rules.",
+    title: "One group, one purpose: help Africa’s producers and households earn more and stand firm when shocks hit.",
+    lead: "Technophiles Conglomerate Africa brings together an advisory practice, seven venture companies, a foundation in formation and a youth arm. Each has its own job, its own accounts and its own rules, and all of them answer to the same standard.",
     status: `${businessRegistrationStatement} Advisory is operating. The seven ventures are in development, with no revenue yet. The Foundation is designed but not yet registered. YouthRise is new, with its Youth Leadership Council in place, and is building its first partnerships.`,
     ctas: [
       { label: "Meet the ventures and arms", to: "#arms" },
@@ -45,8 +45,8 @@ export const groupPage = {
     ],
   },
   gaps: {
-    title: "The same three gaps, in every sector",
-    text: "Artisans, farmers, waste collectors and health workers keep running into the same walls.",
+    title: "Three walls, in every sector",
+    text: "Artisans, farmers, waste collectors and health workers hit the same three walls, again and again.",
     items: [
       { title: "No quality signal", text: "Good work goes unseen. Buyers far away cannot check quality, so they pay less or walk away." },
       { title: "No credit record", text: "With no financial history, people cannot borrow for materials, seed, equipment or stock." },
@@ -127,21 +127,21 @@ export const groupPage = {
       { title: "Fin Clean Tech", text: "Local assembly of solar and water units, supplied into East African markets." },
     ] as Card[],
     support: "The SheRise model helps women led producers become export ready. The Prime Sustainable model provides working capital for exporters through licensed lenders.",
-    note: "Duty free lanes: the US under AGOA, extended to 31 December 2028, and the EU under the EU Kenya Economic Partnership Agreement, in force since 1 July 2024.",
+    note: "Duty free lanes: the US under AGOA, extended to 31 December 2028, the EU under the EU Kenya Economic Partnership Agreement, in force since 1 July 2024, and zero tariff access to China since 1 May 2026.",
   },
   beliefs: {
-    title: "What the group believes",
+    title: "What we stand for",
     items: [
       "Advice is only as good as the operations behind it.",
-      "Every business should stand on its own numbers.",
+      "Every business stands on its own numbers.",
       "Women belong in every role, at every level.",
-      "Report what is true, including what has not happened yet.",
+      "We report what is true, including what has not happened yet.",
     ],
   },
   record: {
     title: "The founder's operating record",
     items: [
-      { value: "USD 137M", text: "approximately, in programmes and transactions structured since 2018 with the World Bank Group and UN agencies" },
+      { value: "USD 137M", text: "approximately, in programmes and transactions structured since 2018 with the multilateral development institutions" },
       { value: "1M+", text: "pay as you go customers served across twelve countries in clean cooking" },
       { value: "3,000", text: "artisan hubs supporting over 15,000 artisan families, in a certified ethical supply chain" },
       { value: "Under 1%", text: "defect rate, down from 8%, under ISO 9001:2015, with on time delivery above 99%" },
@@ -225,14 +225,14 @@ export const advisory = {
   theme: { primary: "#12263F", accent: "#D9A441", background: "#F7F5EF", ink: "#12263F", headingFont: "Libre Baskerville", bodyFont: "Public Sans" } as Theme,
   nav: { home: "Home", practices: "Practices", record: "Track record", engage: "Engage us" },
   seo: {
-    title: "Technophiles Advisory | Operator led advisory for African markets and development capital",
+    title: "Supply Chain and Operations Consulting in Kenya: Technophiles Advisory",
     description:
-      "Technophiles Advisory gives operator led advice on climate and energy access, supply chains, results based finance, export manufacturing, hiring, critical minerals value addition, and operations set up and execution, from Nairobi since July 2024.",
+      "Supply chain and operations consulting in Kenya, with independent advice on energy access, finance, export readiness, hiring and value addition. Operating since July 2024.",
   },
   hero: {
     eyebrow: "Operating since July 2024 | Nairobi, Kenya",
-    title: "Operator led advisory for African markets and development capital.",
-    lead: "Advice from someone who has run the operations it describes, for founders, funds, development partners and governments working in African markets.",
+    title: "Advice from people who have run the operation.",
+    lead: "Founders, funds, development partners and governments working in African markets come to us because our Principal has run the plants and supply chains we advise on, and structured the programmes that finance them.",
     status: "Technophiles Advisory has served clients since July 2024. Fixed fee against defined deliverables is our default.",
     ctas: [
       { label: "Start with a diagnostic", to: "/advisory/engage" },
@@ -329,7 +329,7 @@ export const advisory = {
         "Fund structuring and proposal evaluation",
       ],
       grounding: [
-        "Structured approximately USD 137M in World Bank sponsored, UN backed and health supply chain programmes and transactions since 2018.",
+        "Structured approximately USD 137M in multilateral development and health supply chain programmes and transactions since 2018.",
         "Structured approximately USD 35M in United Nations backed empowerment programmes between 2021 and 2026.",
         "Has led treasury and finance committees in clean energy manufacturing and artisan commerce.",
       ],
@@ -338,17 +338,17 @@ export const advisory = {
       slug: "export-manufacturing-market-entry",
       number: "04",
       name: "Export manufacturing and market entry",
-      summary: "Export readiness, compliance, buyer offtake, go to market and channel design, and AGOA and EU access.",
+      summary: "Export readiness, compliance, buyer offtake, go to market and channel design, and AGOA, EU and China access.",
       headline: "From a good product to a buyer who reorders.",
       intro: [
         "We help manufacturers and producers become export ready, meet buyer and chemical compliance rules, secure offtake and choose the channels that carry them to market.",
-        "We also advise on market entry and commercial growth, including duty free access to the US under AGOA and to the EU under the EU Kenya Economic Partnership Agreement.",
+        "We also advise on market entry and commercial growth, including duty free access to the US under AGOA, to the EU under the EU Kenya Economic Partnership Agreement, and zero tariff access to China.",
       ],
       services: [
         "Export readiness and compliance, including REACH and Prop 65 chemical rules",
         "Buyer offtake and supply agreements",
         "Go to market, channel design and commercial growth",
-        "AGOA and EU market access",
+        "AGOA, EU and China market access",
       ],
       grounding: [
         "Negotiated multi season supply and offtake with Fortune 500 retail partners.",
@@ -386,7 +386,7 @@ export const advisory = {
       summary: "Processing readiness, mineral supply chains, deal structuring, ESG traceability and recovery.",
       headline: "Africa's critical minerals, processed at home by plants, supply chains and deals that work.",
       intro: [
-        "Africa's critical minerals are moving from raw ore exports to processing at home. Kenya has declared 14 minerals strategic and critical, including rare earths, coltan, copper, lithium, niobium and nickel, and has directed that minerals no longer be exported in raw form. Investors from the United States and Europe are now looking for processing partners rather than raw supply.",
+        "Africa's critical minerals are moving from raw ore exports to processing at home. Kenya declared 14 strategic minerals in 2023, including rare earths, coltan, copper, lithium, niobium and nickel, and its President has directed that minerals no longer be exported in raw form. That turns investor attention towards processing partners rather than raw supply.",
         "The gap is no longer geology alone. It is bankable projects, reliable plants, resilient supply chains and traceability that buyers and financiers trust. We work alongside licensed operators and rights holders and hold no mining or exploration rights ourselves, which keeps our advice independent.",
         "We work with processing and beneficiation investors, project developers, development finance institutions and funds, national and county government agencies, and artisanal mining groups and the buyers who want to source from them responsibly. Engagements run as fixed scope diagnostics, transaction support mandates, embedded operations leadership through plant start up, or delivery of donor funded programmes.",
       ],
@@ -402,7 +402,7 @@ export const advisory = {
         "Over two decades leading manufacturing, process operations, imports, supply chain and distribution across Africa.",
         "Ran factory floors and process operations, applying Lean Six Sigma hands on in production.",
         "Structured approximately USD 137M in consulting programmes with multilateral partners.",
-        "BSc Applied Mathematics and Chemistry; MSc Operations and Technology Management.",
+        "BSc Applied Mathematics and Chemistry; MSc studies in Operations and Technology Management.",
       ],
     },
     {
@@ -460,7 +460,7 @@ export const advisory = {
     title: "Results delivered by the Principal",
     text: "Approximate programme totals. Named references supplied confidentially on request.",
     items: [
-      { value: "USD 137M", text: "Capital structured since 2018 in World Bank sponsored, UN backed and health supply chain transactions." },
+      { value: "USD 137M", text: "Capital structured since 2018 in multilateral development and health supply chain transactions." },
       { value: "1M+", text: "Pay as you go customers across twelve countries, behind about USD 22M in revenue." },
       { value: "3,000 hubs", text: "Certified sourcing from 3,000 artisan hubs supporting over 15,000 artisan families." },
       { value: "Under 1%", text: "Defect rate, down from 8% under ISO 9001:2015, with on time delivery above 99%." },
@@ -507,7 +507,7 @@ export const advisory = {
       "Group Global Head of Manufacturing and Supply Chain in multinational clean energy manufacturing.",
       "Global Director of Operations and Business Development in global artisan commerce.",
       "Mentor Director for women founders, and board director of a WASH organisation.",
-      "MSc Operations and Technology Management; BSc Applied Mathematics and Chemistry.",
+      "MSc studies in Operations and Technology Management; BSc Applied Mathematics and Chemistry.",
     ],
     benchTitle: "Associate bench",
     bench: [
@@ -809,22 +809,12 @@ export const youthrise = {
     note: "The model supports children without placing them in leadership roles. Leadership stays with adults under 34.",
   },
   focusIntro: {
-    title: "Twelve focus areas, one promise",
-    text: "If it touches a young person's life, it belongs here. Enterprise is one route among several.",
+    title: "Two focused programme pillars",
+    text: "Youth craft and creative enterprise, plus green and digital skills. The Foundation is the intended training provider; YouthRise connects young people and partners.",
   },
   focusAreas: [
-    { title: "Climate action", text: "Green enterprise and community climate solutions led by young people." },
-    { title: "Jobs and skills", text: "Routes into work that pays, and the skills that keep it." },
-    { title: "Agribusiness", text: "Young people earning from the land, from production to market." },
-    { title: "Digital and creative work", text: "Skills for the digital economy and the creative industries, from design and animation to content and code." },
-    { title: "Health", text: "The physical and mental health of young people." },
-    { title: "Education", text: "Staying in school, and learning what counts for life and work." },
-    { title: "Voice and leadership", text: "Young people in the rooms where decisions are made." },
-    { title: "Money and inclusion", text: "Savings, credit and financial skills for people the banks overlook." },
-    { title: "Sport, arts and culture", text: "Talent in sport, music, visual art and performance as a route to income, confidence and community." },
-    { title: "Life skills, family and community", text: "The foundations of a steady life, built early." },
-    { title: "Boy child, girl child and vulnerable populations", text: "Mentoring, school retention, protection, life skills and safe spaces." },
-    { title: "Gender vulnerability", text: "Reducing the risks that come with being a girl or a boy, a woman or a man." },
+    { title: "Youth craft and creative enterprise", text: "Connect young makers to design, craft, creative business and market opportunities, with safeguarding and partner delivered training." },
+    { title: "Green and digital skills", text: "Connect young people to practical digital and green enterprise pathways, working through qualified programme partners." },
   ] as Card[],
   artisticInnovation: {
     title: "Creative talent, new opportunities",

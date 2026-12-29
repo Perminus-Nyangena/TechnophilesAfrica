@@ -1,0 +1,2 @@
+# AgroEvolution imagery
+- Keep representative AgroEvolution imagery in the shared photo catalogue, presented without generated-origin labels at the owner's request (15 Dec 2026); the catalogue stays the single source so photos cannot diverge between pages.

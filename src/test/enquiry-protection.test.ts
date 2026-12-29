@@ -4,8 +4,8 @@ import { consumeEnquiryLimit, enquirySubmissionId, hashIdentity } from "../../su
 afterEach(() => vi.unstubAllGlobals());
 
 describe("shared enquiry protection", () => {
-  const request = new Request("https://example.invalid", { headers: { "x-forwarded-for": "192.0.2.1, 192.0.2.2" } });
-  const signedIn = new Request("https://example.invalid", { headers: { "x-forwarded-for": "192.0.2.1", authorization: "Bearer user-token" } });
+  const request = new Request("https://example.invalid", { headers: { "cf-connecting-ip": "192.0.2.1", "x-forwarded-for": "198.51.100.7, 192.0.2.2" } });
+  const signedIn = new Request("https://example.invalid", { headers: { "cf-connecting-ip": "192.0.2.1", authorization: "Bearer user-token" } });
   function setup(value: unknown, ok = true, user: unknown = null) {
     vi.stubGlobal("Deno", { env: { get: (name: string) => name === "SUPABASE_URL" ? "https://example.invalid" : "test-key" } });
     const fetch = vi.fn(async (url: string, _init: { body?: string; headers?: Record<string, string> }) =>
@@ -25,6 +25,11 @@ describe("shared enquiry protection", () => {
     expect(await consumeEnquiryLimit(request)).toBe("allowed");
     expect(limitKeys(fetch)).toEqual([await hashIdentity("ip:192.0.2.1")]);
     expect(limitKeys(fetch)).not.toContain(await hashIdentity("email:ann@example.com"));
+  });
+  it("ignores a forged forwarded address, so nobody can use up another visitor's limit", async () => {
+    const fetch = setup(true);
+    await consumeEnquiryLimit(request);
+    expect(limitKeys(fetch)).not.toContain(await hashIdentity("ip:198.51.100.7"));
   });
   it("counts a signed-in visitor only by their verified account", async () => {
     const fetch = setup(true, true, { id: "user-1" });

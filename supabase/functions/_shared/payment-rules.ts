@@ -57,7 +57,7 @@ export function validatePayment(input: PaymentInput):
 
   if (!(PAYMENT_CATEGORIES as readonly string[]).includes(category)) errors.category = "Please choose a payment category.";
   if (!name || name.length > 120) errors.name = "Please enter your full name.";
-  if (!EMAIL_RE.test(email) || email.length > 255) errors.email = "Please enter a valid email address.";
+  if (email.length > 255 || !EMAIL_RE.test(email)) errors.email = "Please enter a valid email address.";
   if (phone && !PHONE_RE.test(phone)) errors.phone = "Please enter a valid phone number, or leave it empty.";
   if (typeof amount !== "number" || !Number.isInteger(amount) || amount < MIN_AMOUNT_KES || amount > MAX_AMOUNT_KES)
     errors.amount = "Please enter a whole amount between KES 100 and KES 1,000,000.";
@@ -80,7 +80,7 @@ export function validateCheckout(input: CheckoutInput):
 
   if (!CHECKOUT_CODE_RE.test(code)) errors.code = "Please enter the payment code we gave you, for example INV-4KQ2M7XP.";
   if (!name || name.length > 120) errors.name = "Please enter your full name.";
-  if (!EMAIL_RE.test(email) || email.length > 255) errors.email = "Please enter a valid email address.";
+  if (email.length > 255 || !EMAIL_RE.test(email)) errors.email = "Please enter a valid email address.";
   if (phone && !PHONE_RE.test(phone)) errors.phone = "Please enter a valid phone number, or leave it empty.";
 
   if (Object.keys(errors).length) return { ok: false, errors };

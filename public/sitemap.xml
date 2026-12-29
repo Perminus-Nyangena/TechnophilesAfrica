@@ -96,6 +96,9 @@
   <url><loc>https://technophilesafrica.com/healthconnect/solutions/health-worker-tools</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://technophilesafrica.com/healthconnect/solutions/telemedicine-and-cover</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://technophilesafrica.com/healthconnect/solutions/health-living</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://technophilesafrica.com/ecocircular/solutions/electronic-waste-take-back</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://technophilesafrica.com/ecocircular/solutions/repair-refurbishment</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://technophilesafrica.com/ecocircular/solutions/materials-battery-recovery</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://technophilesafrica.com/ecocircular/solutions/waste-classification</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://technophilesafrica.com/ecocircular/solutions/recycling-marketplace</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://technophilesafrica.com/ecocircular/solutions/compliance-reporting</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -103,14 +106,36 @@
   <url><loc>https://technophilesafrica.com/sherise/solutions/marketplace</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://technophilesafrica.com/sherise/solutions/inclusion-finance</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://technophilesafrica.com/sherise/solutions/skills-and-mentorship</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://technophilesafrica.com/sherise/solutions/health-and-care-cover</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://technophilesafrica.com/fin-clean-tech/solutions/solar-and-cooking</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://technophilesafrica.com/fin-clean-tech/solutions/lpg-distribution</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://technophilesafrica.com/fin-clean-tech/solutions/clean-water</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://technophilesafrica.com/fin-clean-tech/solutions/smart-meters</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://technophilesafrica.com/fin-clean-tech/solutions/carbon-finance</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://technophilesafrica.com/prime-sustainable/solutions/credit-engine</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://technophilesafrica.com/prime-sustainable/solutions/digital-wallet</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://technophilesafrica.com/prime-sustainable/solutions/micro-loans</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://technophilesafrica.com/prime-sustainable/solutions/micro-insurance</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://technophilesafrica.com/advisory/practices/value-addition</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://technophilesafrica.com/agroevolution/processing</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://technophilesafrica.com/agroevolution/processing/export-products</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://technophilesafrica.com/agroevolution/processing/healthy-living-foods</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://technophilesafrica.com/agroevolution/processing/insect-protein</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://technophilesafrica.com/agroevolution/processing/value-addition-factory</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://technophilesafrica.com/agroevolution/processing/values</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://technophilesafrica.com/agroevolution/processing/buyers</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://technophilesafrica.com/agroevolution/processing/farmers</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://technophilesafrica.com/agroevolution/processing/impact</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://technophilesafrica.com/agroevolution/processing/quality</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://technophilesafrica.com/agroevolution/processing/invest</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://technophilesafrica.com/agroevolution/processing/contact</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://technophilesafrica.com/agroevolution/market</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://technophilesafrica.com/sell</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://technophilesafrica.com/privacy</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://technophilesafrica.com/about</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://technophilesafrica.com/group-structure</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://technophilesafrica.com/portfolio</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://technophilesafrica.com/technology</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://technophilesafrica.com/governance</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://technophilesafrica.com/impact</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://technophilesafrica.com/investors</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://technophilesafrica.com/careers</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

@@ -57,14 +57,14 @@ export function ArmHome() {
     <Section title={a.independence.title} text={a.independence.text}><Columns groups={a.independence.groups}/></Section>
   </>}</>;
 }
-export function AdvisoryPractices() { usePageMeta(`${a.nav.practices} | ${a.name}`, a.practicesIntro.text); return <div className="pb-12"><Practices/></div>; }
+export function AdvisoryPractices() { usePageMeta(`Consulting Practices in Kenya: ${a.name}`, a.seo.description); return <div className="pb-12"><Practices/></div>; }
 export function AdvisoryPractice() {
   const { slug } = useParams();
   const requested = advisoryPracticeSlugAliases[slug ?? ""] ?? slug;
   const idx = a.practices.findIndex(p => p.slug === requested);
   const p = a.practices[idx];
   const supplyChain = requested === 'supply-chain-market-systems';
-  usePageMeta(supplyChain ? supplySearch.title : `${p?.name ?? a.nav.practices} | ${a.name}`, supplyChain ? supplySearch.description : p?.summary ?? a.practicesIntro.text);
+  usePageMeta(supplyChain ? supplySearch.title : `${p?.name ?? a.nav.practices} in Kenya: ${a.name}`, supplyChain ? supplySearch.description : p ? `${p.summary} Independent, operator led consulting from Nairobi for organisations working across Africa.` : a.seo.description);
   if (!p) return <div className="py-16"><PageHeading title={a.nav.practices}/><p className="mb-6">Practice not found.</p><CTA to="/advisory/practices">{a.practiceLabels.all}</CTA></div>;
   const previous = a.practices[idx-1], next = a.practices[idx+1];
   const enquiry = `/advisory/engage?practice=${p.slug}${supplyChain ? '#advisory-enquiry' : ''}`;

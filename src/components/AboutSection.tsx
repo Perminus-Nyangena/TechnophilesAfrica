@@ -1,6 +1,6 @@
 import MessageDialog from "@/components/MessageDialog";
 import { ventureCount } from '@/lib/ecosystem-facts';
-import founderPortrait from "@/assets/perminus-founder.jpg";
+import founderPortrait from "@/assets/perminus-founder-portrait.jpg.asset.json";
 
 const roles = [
   { abbr: "CTO", name: "Chief Technology Officer", dept: "Technology & Product", skills: "Full-stack architecture · AI/ML · Cloud infrastructure · Platform scaling · 10+ years" },
@@ -26,7 +26,7 @@ export default function AboutSection() {
                 <div className="relative shrink-0">
                   <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-primary to-gold-light opacity-80" />
                   <img
-                    src={founderPortrait}
+                    src={founderPortrait.url}
                     alt="Perminus Nyangena, Founder of Technophiles Conglomerate"
                     className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover object-top border-2 border-background"
                   />

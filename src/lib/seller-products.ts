@@ -38,8 +38,11 @@ export type SellerProduct = {
   seller_name: string; seller_phone: string; created_at: string;
 };
 
+/** Private photos are downloaded under the viewer's own access and shown in this tab only, so no reusable link exists. */
 export async function withPhotoUrls<T extends { image_path: string }>(rows: T[]): Promise<(T & { url: string })[]> {
-  if (!rows.length) return [];
-  const { data } = await supabase.storage.from("seller-products").createSignedUrls(rows.map((r) => r.image_path), 3600);
-  return rows.map((r, i) => ({ ...r, url: data?.[i]?.signedUrl ?? "" }));
+  return Promise.all(rows.map(async (row) => {
+    const { data } = await supabase.storage.from("seller-products").download(row.image_path);
+    return { ...row, url: data ? URL.createObjectURL(data) : "" };
+  }));
 }
+export const releasePhotoUrls = (rows: { url: string }[]) => rows.forEach((row) => row.url && URL.revokeObjectURL(row.url));

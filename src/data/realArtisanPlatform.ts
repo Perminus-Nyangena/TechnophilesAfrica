@@ -21,7 +21,7 @@ export const raPlatform = {
     text: "Compliant inputs, verified quality, finance and direct sales in one chain.",
     items: [
       { title: "Compliant materials supply", text: "Bulk import of REACH and Prop 65 compliant glazes, dyes and brass, sold at fair margins." },
-      { title: "AI quality control", text: "Computer vision checks for defects and chemical risk before goods leave the workshop." },
+      { title: "Quality control", text: "Workshop checks, documented quality and lab testing before export. Automated inspection remains a planned tool, not a deployed certification system." },
       { title: "Verified direct marketplace", text: "Artisan stories, QR provenance certificates and direct checkout with buyers." },
       { title: "Embedded materials finance", text: "Two to four month materials credit through a licensed lender, underwritten by order history and quality pass rates." },
     ],
@@ -34,7 +34,7 @@ export const raPlatform = {
       { title: "Production hubs", text: "Shared workshops with compliant materials, tooling and quality control for bulk orders." },
       { title: "Compliance built in", text: "REACH and Prop 65 compliant inputs, lab testing and documented quality before shipping." },
       { title: "Order to shipment", text: "Costing, sampling, bulk production, packing and export documents run as one flow." },
-      { title: "Duty free lanes", text: "US access under AGOA, extended to 31 December 2028, and duty free EU access under the EU Kenya Economic Partnership Agreement." },
+      { title: "Duty free lanes", text: "US access under AGOA, extended to 31 December 2028, duty free EU access under the EU Kenya Economic Partnership Agreement, and zero tariff access to China since 1 May 2026." },
     ],
     note: "Founder record: 3,000 artisan hubs supporting over 15,000 artisan families, integrated into a certified export supply chain.",
   },
@@ -74,7 +74,7 @@ export const raPlatform = {
     unlocksTitle: "What this round unlocks",
     unlocks: [
       "First compliant materials import landed",
-      "AI quality control live in partner workshops",
+      "Quality control pilot validated in partner workshops",
       "First retail buyer contract",
       "500 artisans onboarded",
     ],

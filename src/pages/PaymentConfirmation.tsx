@@ -3,15 +3,17 @@ import { Link } from "react-router-dom";
 import { CheckCircle2, XCircle, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
+import SubmissionSignIn from "@/components/SubmissionSignIn";
 import { ScrollToTop, usePageMeta } from "@/components/subsite/shared";
 
-type Status = "checking" | "paid" | "failed" | "pending" | "missing";
+type Status = "checking" | "paid" | "failed" | "pending" | "missing" | "signin";
 
 const copy = {
   checking: { icon: Clock, title: "Confirming your payment", text: "One moment while we confirm your payment with the payment provider.", tone: "text-muted-foreground" },
   paid: { icon: CheckCircle2, title: "Payment received, thank you", text: "Your invoice is now marked as paid. Please keep the reference below for your records.", tone: "text-primary" },
   failed: { icon: XCircle, title: "Payment could not be confirmed", text: "Please contact us before attempting another payment, especially if you were charged.", tone: "text-destructive" },
   pending: { icon: Clock, title: "Your payment is still being confirmed", text: "This can take a few minutes, especially with M-Pesa. If you were charged, you do not need to pay again. Refresh this page shortly.", tone: "text-primary" },
+  signin: { icon: Clock, title: "Sign in to see your payment", text: "Payment details are private. Sign in with the account you used at checkout to see this payment.", tone: "text-primary" },
   missing: { icon: XCircle, title: "No payment to confirm", text: "We could not find a payment reference. If you have just paid, please use the payment provider's return link or contact us.", tone: "text-destructive" },
 } as const;
 
@@ -22,6 +24,7 @@ export default function PaymentConfirmation() {
     const r = p.get("reference") || p.get("trxref") || "";
     return /^TCA-[A-Z0-9-]{6,40}$/.test(r) ? r : "";
   });
+  const [attempt, setAttempt] = useState(0);
   const [status, setStatus] = useState<Status>(reference ? "checking" : "missing");
 
   useEffect(() => {
@@ -32,14 +35,16 @@ export default function PaymentConfirmation() {
       tries += 1;
       const { data, error } = await supabase.functions.invoke(reference.startsWith('TCA-PS-') ? 'pesapal-verify' : 'paystack-verify', { body: { reference } }).catch(() => ({ data: null, error: null }));
       if (cancelled) return;
-      if ((error as { context?: Response } | null)?.context?.status === 404) { setStatus("missing"); return; }
+      const code = (error as { context?: Response } | null)?.context?.status;
+      if (code === 404) { setStatus("missing"); return; }
+      if (code === 401) { setStatus("signin"); return; }
       const s: Status = data?.status === "paid" || data?.status === "failed" ? data.status : "pending";
       setStatus(s);
       if (s === "pending" && tries < 6) setTimeout(check, 5000);
     };
     void check();
     return () => { cancelled = true; };
-  }, [reference]);
+  }, [reference, attempt]);
 
   const c = copy[status];
   const Icon = c.icon;
@@ -53,6 +58,13 @@ export default function PaymentConfirmation() {
           <p className="text-muted-foreground mt-3">{c.text}</p>
           {reference && (
             <p className="font-mono text-sm mt-5 rounded-lg bg-muted px-3 py-2 break-all">Reference: {reference}</p>
+          )}
+          {status === "signin" && (
+            <div className="mt-5 text-left">
+              <SubmissionSignIn action="see this payment">
+                <Button size="lg" className="w-full" onClick={() => { setStatus("checking"); setAttempt((n) => n + 1); }}>Show my payment</Button>
+              </SubmissionSignIn>
+            </div>
           )}
           <div className="mt-7 flex flex-col gap-3">
             {status === "failed" && (

@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 import ApprovedProducts from "@/components/ApprovedProducts";
+import ProductReviews from "@/components/ProductReviews";
+import { shopReviewKey } from "@/lib/product-reviews";
+import RealArtisanProductCatalogue from "@/components/RealArtisanProductCatalogue";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Loader2, ShoppingBag } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -66,7 +69,7 @@ function ShopHeader() {
           <span className="hidden sm:block font-mono text-[0.6rem] uppercase tracking-[0.15em] text-muted-foreground">
             Shop
           </span>
-          <CartDrawer />
+          <Link to="/shop" className="text-sm text-primary">Buyer preview</Link>
         </div>
       </div>
     </header>
@@ -113,17 +116,12 @@ function ProductCard({ product }: { product: ShopifyProduct }) {
           <h3 className="font-heading text-base font-semibold leading-snug hover:text-primary">{product.node.title}</h3>
         </Link>
         {summary && <p className="text-[0.8rem] leading-relaxed text-muted-foreground">{summary}</p>}
+        <ProductReviews productKey={shopReviewKey(product.node.handle)} productName={product.node.title} />
         <div className="mt-auto flex items-center justify-between gap-2 pt-2">
           <span className="font-mono text-[0.85rem] font-semibold text-primary">
             {formatPrice(product.node.priceRange.minVariantPrice)}
           </span>
-          <Button
-            size="sm"
-            onClick={handleAddToCart}
-            disabled={isLoading || !selectedVariant || !selectedVariant.availableForSale}
-          >
-            {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Add to Cart"}
-          </Button>
+          <Link to="/#contact" className="text-sm text-primary underline">Enquire</Link>
         </div>
       </div>
     </article>
@@ -142,13 +140,13 @@ export function ShopHome() {
           <div className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-primary mb-4">
             Technophiles Shop
           </div>
-          <h1 className="h-hero mb-4">Goods from the Technophiles ecosystem</h1>
+          <h1 className="h-hero mb-4">Buyer preview</h1>
           <p className="mx-auto max-w-[620px] text-[0.95rem] leading-relaxed text-muted-foreground">
-            We are preparing collections of handcrafted goods, recycled glass pieces and woven products.
+            Explore planned collections and approved seller listings. This website catalogue is a buyer preview, not a live checkout. Selling entity and settlement arrangements must be confirmed before purchasing.
           </p>
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="https://technophiles-artisan-market.lovable.app" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
-              Open Marketplace
+            <a href="#real-artisan-products" className="inline-flex min-h-12 items-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
+              Browse Real Artisan Products
             </a>
             <a href="https://technophiles-artisan-market.lovable.app/dashboard/artisan" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center rounded-full border border-primary px-6 text-sm font-semibold text-primary hover:bg-secondary">
               Open Workshop Dashboard
@@ -156,7 +154,10 @@ export function ShopHome() {
           </div>
         </section>
 
-        <div className="mx-auto max-w-[1100px]"><ApprovedProducts title="From our sellers" /></div>
+        <div className="mx-auto max-w-[1100px]">
+          <RealArtisanProductCatalogue />
+          <ApprovedProducts title="From our sellers" buyerPreview />
+        </div>
         <section className="mx-auto max-w-[1100px]">
           {loading ? (
             <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
@@ -170,26 +171,7 @@ export function ShopHome() {
                 </div>
               ))}
             </div>
-          ) : products.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-border bg-card/50 px-6 py-16 text-center">
-              <ShoppingBag className="mx-auto mb-4 h-10 w-10 text-muted-foreground" />
-              <h2 className="h-sub mb-2">Products coming soon</h2>
-              <p className="mx-auto max-w-[440px] text-[0.9rem] leading-relaxed text-muted-foreground">
-                We are preparing goods from our ventures for this shop. Meanwhile, browse Real Artisan crafts and enquire about sourcing.
-              </p>
-              <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <Link to="/real-artisan" className="inline-flex min-h-12 items-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
-                  Explore Real Artisan crafts
-                </Link>
-                <a href="https://technophiles-artisan-market.lovable.app" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center rounded-full border border-primary px-6 text-sm font-semibold text-primary hover:bg-secondary">
-                  Open Marketplace
-                </a>
-              </div>
-              <p className="mt-4 text-[0.8rem] text-muted-foreground">
-                Order questions: <a href="mailto:contact@technophilesafrica.com" className="text-primary underline">contact@technophilesafrica.com</a>
-              </p>
-            </div>
-          ) : (
+          ) : products.length === 0 ? null : (
             <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
               {products.map((product) => (
                 <ProductCard key={product.node.id} product={product} />
@@ -304,20 +286,14 @@ export function ShopProduct() {
               </div>
               <div>
                 <h1 className="h-section mb-3">{product.title}</h1>
-                <div className="font-mono text-lg font-semibold text-primary mb-5">
+                <ProductReviews productKey={shopReviewKey(product.handle)} productName={product.title} />
+                <div className="font-mono text-lg font-semibold text-primary mb-5 mt-3">
                   {formatPrice(product.priceRange.minVariantPrice)}
                 </div>
                 <p className="text-[0.92rem] leading-relaxed text-muted-foreground mb-6">
                   {stripHtml(product.description)}
                 </p>
-                <Button size="lg" className="w-full sm:w-auto" onClick={handleAddToCart} disabled={isLoading || !selectedVariant?.availableForSale}>
-                  {isLoading ? (
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  ) : (
-                    <ShoppingBag className="mr-2 h-4 w-4" />
-                  )}
-                  Add to Cart
-                </Button>
+                <Button asChild size="lg"><Link to="/#contact">Enquire about this product</Link></Button>
                 {!selectedVariant?.availableForSale && (
                   <p className="mt-3 text-[0.85rem] text-muted-foreground">This item is currently unavailable.</p>
                 )}

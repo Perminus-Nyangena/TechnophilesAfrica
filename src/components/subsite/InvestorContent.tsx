@@ -7,6 +7,13 @@ export default function InvestorContent({data,labels,to,status}:{data:Investors;
   return <article className="investor-page pb-12"><PageHeading title={labels.title} text={labels.lead}/>{status && <Notice>{status}</Notice>}
     <Section title={labels.ask}><p className="arm-heading text-3xl sm:text-4xl font-bold text-primary mb-4">{data.ask}</p><p>{data.askText}</p></Section>
     <Section title={labels.useOfFunds}><div className="space-y-6">{data.useOfFunds.map(row=><div key={row.title} className="grid gap-4 sm:grid-cols-[8rem_1fr]"><div><p className="text-xl font-bold text-primary mb-2">{row.share}</p><progress max={100} value={parseFloat(row.share)} aria-label={row.title} className="fund-share w-full h-2"/></div><div><h3 className="arm-heading text-xl font-bold mb-2">{row.title}</h3><p className="text-muted-foreground">{row.text}</p></div></div>)}</div></Section>
+    {data.programme && <Section title={data.programme.title}>
+      <p className="arm-heading text-3xl font-bold text-primary mb-4">USD {data.programme.totalUsd.toLocaleString('en-US')}</p>
+      <p className="mb-4">USD {data.programme.equityUsd.toLocaleString('en-US')} equity plus USD {data.programme.catalyticUsd.toLocaleString('en-US')} grants and catalytic capital.</p>
+      <Notice>{data.programme.note}</Notice>
+      <h3 className="arm-heading text-xl font-bold mt-8 mb-5">Programme use of funds</h3>
+      <Cards items={data.programme.useOfFunds.map(row => ({title: row.title, text: `USD ${row.amountUsd.toLocaleString('en-US')}`}))} columns={4}/>
+    </Section>}
     <Section title={labels.unlocks}><List items={data.unlocks}/></Section>
     <Section title={labels.revenue}><Cards items={data.revenue} columns={4}/><p className="text-sm text-muted-foreground mt-6">{labels.revenueNote}</p></Section>
     {data.gtm && <Section title={data.gtm.title} text={data.gtm.lead}><Cards items={data.gtm.items} columns={3}/></Section>}

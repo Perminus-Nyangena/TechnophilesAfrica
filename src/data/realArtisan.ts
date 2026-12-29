@@ -2,6 +2,7 @@
 // House style: UK English, no dashes in visible text.
 
 import { realArtisanDemandSummary } from './venture-demand';
+import { founderFundedProgrammeValidation } from './programme-validation';
 
 export type Department = {
   slug: string;
@@ -51,6 +52,7 @@ export const homePage = {
   lead:
     `We are building Real Artisan to connect artisan hubs across Africa with buyers around the world, from a single piece for your home to wholesale, custom and project orders. Our model puts traceability, quality checks and preparation for each destination market at the heart of every piece. ${realArtisanDemandSummary}`,
   status: "We are preparing our first artisan hubs. Trade buyers and artisans can register interest today. Marketplace sales and online ordering are not open; 586 active artisan customers have confirmed input orders awaiting financing.",
+  programmeValidation: founderFundedProgrammeValidation,
   ctas: [
     { label: "Explore the crafts", to: "/real-artisan/crafts" },
     { label: "Trade enquiries", to: "/real-artisan/buyers" },
@@ -155,7 +157,7 @@ export const departments: Department[] = [
     tagline: "Necklaces, earrings, bracelets, rings, hair pieces, men's and bridal jewellery",
     headline: "Pieces made to be worn, made by hand.",
     intro: [
-      "From everyday brass hoops to bridal collars, our jewellery department brings together metalsmiths, bead workers and carvers who make every piece by hand.",
+      "From everyday brass hoops to bridal collars, our jewellery department will bring together metalsmiths, bead workers and carvers who make every piece by hand.",
       "Choose finished designs, build a wholesale range, or work with a hub on a collection under your own brand.",
     ],
     subcategories: [
@@ -189,7 +191,7 @@ export const departments: Department[] = [
     tagline: "Worn beadwork, beaded accessories, beaded décor and custom pieces",
     headline: "Colour, pattern and meaning, one bead at a time.",
     intro: [
-      "Beadwork is one of Africa's great living crafts. Our bead workers make collars, belts, accessories, décor and custom pieces in patterns that carry history.",
+      "Beadwork is one of Africa's great living crafts. Bead workers make collars, belts, accessories, décor and custom pieces in patterns that carry history.",
       "A colour story, logo or name can shape custom beadwork at the volume your brief requires.",
     ],
     subcategories: [
@@ -281,7 +283,7 @@ export const departments: Department[] = [
     headline: "Woven from sisal, grass, palm and banana fibre.",
     intro: [
       "Storage, market and wall baskets, bread baskets, placemats, planters and lampshades, coiled and woven by hand from plant fibres.",
-      "Our basket makers can match colours and sizes across sets, so ranges look right on a shop floor and in a hotel room.",
+      "Skilled basket makers can match colours and sizes across sets, so ranges look right on a shop floor and in a hotel room.",
     ],
     subcategories: [
       { name: "Storage baskets", examples: "Nesting sets, laundry hampers, toy and blanket baskets, lidded baskets" },
@@ -578,7 +580,7 @@ export const departments: Department[] = [
     headline: "Furniture and interiors made to last.",
     intro: [
       "Stools, benches, tables, chests, carved doors, screens and outdoor pieces, made from legal timber, iron and natural fibres.",
-      "Our hubs take commissions from interior designers, architects, hotels and lodges, working from your drawings and site measurements.",
+      "Our hubs will take commissions from interior designers, architects, hotels and lodges, working from your drawings and site measurements.",
     ],
     subcategories: [
       { name: "Seating", examples: "Stools, benches, chairs, ottomans and poufs" },
@@ -636,7 +638,7 @@ export const departments: Department[] = [
     headline: "Original work by African artists.",
     intro: [
       "Paintings, prints, sculpture, fibre art and mixed media, including the Tingatinga, Imigongo and stone sculpture traditions.",
-      "We work with artists on commissions for homes, hotels and offices, and every original comes with a signed certificate.",
+      "We will work with artists on commissions for homes, hotels and offices, and every original will come with a signed certificate.",
     ],
     subcategories: [
       { name: "Paintings", examples: "Tingatinga, contemporary painting, portraits, landscapes" },

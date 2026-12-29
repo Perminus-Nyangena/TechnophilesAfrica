@@ -25,6 +25,13 @@ export async function paystackVerify(reference: string) {
   return body.data as { id?: number; status?: string; amount?: number; currency?: string; channel?: string; paid_at?: string };
 }
 
+/** Payment status is private: only the signed in account that opened the checkout may read it. */
+export async function ownsPayment(client: ReturnType<typeof db>, reference: string, userId: string): Promise<boolean> {
+  const { data, error } = await client.from("payments").select("reference").eq("reference", reference).eq("checkout_user_id", userId).maybeSingle();
+  if (error) throw new Error("Payment lookup failed");
+  return Boolean(data);
+}
+
 export type PaymentStatus = "pending" | "paid" | "failed";
 
 /** Re-verifies with Paystack and settles the stored row. Safe to call many times for one reference. */

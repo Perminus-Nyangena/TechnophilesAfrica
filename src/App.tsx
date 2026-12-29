@@ -5,6 +5,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
+import PageMetaProvider from "./components/PageMetaProvider";
+import InstitutionalPage from "./pages/InstitutionalPage";
+import OwnerAccess from "./pages/OwnerAccess";
 import GroupPage from "./pages/GroupPage";
 import VentureInvestors from "./pages/VentureInvestors";
 import { YouthRiseLayout, YouthRiseHome, YouthRiseFocus, YouthRiseLeadership, YouthRiseWork } from "./pages/YouthRiseSite";
@@ -46,11 +49,14 @@ const App = () => (
       <CartSyncBridge />
       <AdsTagLoader />
       <BrowserRouter>
+        <PageMetaProvider>
         <ConsentBanner />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/payment/confirmation" element={<PaymentConfirmation />} />
           <Route path="/group" element={<GroupPage />} />
+          {["about", "group-structure", "portfolio", "technology", "governance", "impact", "investors", "careers"].map(page => <Route key={page} path={`/${page}`} element={<InstitutionalPage pageKey={page} />} />)}
+          <Route path="/owner-access" element={<OwnerAccess />} />
           <Route path="/advisory" element={<ArmLayout />}>
             <Route index element={<ArmHome />} />
             <Route path="practices" element={<AdvisoryPractices />} />
@@ -99,6 +105,7 @@ const App = () => (
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </PageMetaProvider>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

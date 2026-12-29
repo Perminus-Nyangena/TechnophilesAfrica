@@ -1,31 +1,29 @@
 import { useEffect, type ReactNode } from "react";
+import { getPortfolio } from '@/data/institutional';
+import { useMetaSetter } from "@/components/PageMetaProvider";
 import { Link, useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import officialLogoSrc from "@/assets/technophiles_official_logo.png";
 const officialLogo = { url: officialLogoSrc };
 import { ventureShared } from "@/data/ventures";
 
-const PARENT_TITLE = document.title;
-const metaEl = () => document.querySelector('meta[name="description"]');
-const PARENT_DESC = metaEl()?.getAttribute("content") ?? "";
-
 export function usePageMeta(title: string, description: string) {
-  useEffect(() => {
-    document.title = title.replace(/\s*[—–|]\s*/g, ": ");
-    metaEl()?.setAttribute("content", description);
-    const canon = document.querySelector('link[rel="canonical"]');
-    canon?.setAttribute("href", `https://technophilesafrica.com${window.location.pathname.replace(/\/$/, "")}`);
-    return () => {
-      document.title = PARENT_TITLE;
-      metaEl()?.setAttribute("content", PARENT_DESC);
-      document.querySelector('link[rel="canonical"]')?.setAttribute("href", "https://technophilesafrica.com/");
-    };
-  }, [title, description]);
+  const setMeta = useMetaSetter();
+  useEffect(() => { setMeta({title: title.replace(/\s*[—–|]\s*/g, ": "), description}); }, [title, description, setMeta]);
 }
 
 export function ScrollToTop() {
-  const { pathname, search } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname, search]);
+  const { pathname, search, hash, key } = useLocation();
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      let id = hash.slice(1);
+      try { id = decodeURIComponent(id); } catch { /* Treat malformed fragments as literal IDs. */ }
+      const target = id ? document.getElementById(id) : null;
+      if (target) target.scrollIntoView({ block: "start", behavior: "instant" });
+      else window.scrollTo(0, 0);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, search, hash, key]);
   return null;
 }
 
@@ -121,15 +119,15 @@ export function EcosystemLinks({ current, kind = 'venture' }: { current: string;
   return (
     <section aria-label="The Technophiles ecosystem" className="border-t border-border bg-secondary/40">
       <div className="mx-auto max-w-6xl px-4 py-10">
-        <h2 className="font-heading font-extrabold text-[1.15rem] mb-2">One ecosystem, one starting point</h2>
+        <h2 className="font-heading font-extrabold text-[1.15rem] mb-2">Focused companies, clear responsibilities</h2>
         <p className="text-muted-foreground text-[0.9rem] max-w-2xl mb-5">
-          This {kind} is part of the Technophiles Conglomerate ecosystem. Each service is built to open the door to the others, so one customer can reach every service from a single starting point.
+          Each company has its own role, its own lead and its own next gate. The impact arms are funded and governed separately.
         </p>
         <ul className="flex flex-wrap gap-2">
           {others.map((l) => (
             <li key={l.slug}>
               <Link to={l.to} className="inline-block rounded-full border border-border bg-card px-4 py-2 text-[0.85rem] font-semibold hover:border-primary hover:text-primary transition-colors">
-                {l.name}
+                {l.name}{getPortfolio(l.slug) && <span className="block text-xs font-normal text-muted-foreground mt-1">{getPortfolio(l.slug)!.role}</span>}
               </Link>
             </li>
           ))}

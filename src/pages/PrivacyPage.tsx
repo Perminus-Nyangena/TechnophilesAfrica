@@ -23,6 +23,11 @@ export default function PrivacyPage() {
             (such as your name, contact details, organisation and message) so the founder can respond. Payment records
             are stored only to confirm and reconcile payments you make.
           </p>
+          <p>
+            When you review a product, we store your account reference, the name you choose, your rating and your comment.
+            Only the name, rating, comment and date appear publicly, and only after our team approves the review. You can
+            remove your review at any time from the same product.
+          </p>
 
           <h2 className="font-heading font-bold text-xl text-foreground pt-4">Advertising measurement</h2>
           <p>
@@ -31,8 +36,7 @@ export default function PrivacyPage() {
             used for measurement and ad optimisation only.
           </p>
           <p>
-            Visitors in regions that require consent (including Europe, the United Kingdom, Switzerland and Quebec) are
-            asked to accept or reject this measurement first, and advertising cookies stay off until you choose. You can
+            Every visitor is asked to choose analytics and advertising separately. Advertising tags and enquiry conversion events stay off until advertising is accepted. You can
             change your choice at any time using the "Cookie settings" link in the footer. Rejecting measurement never
             limits what you can do on this site.
           </p>
@@ -52,7 +56,7 @@ export default function PrivacyPage() {
           <h2 className="font-heading font-bold text-xl text-foreground pt-4">Your choices</h2>
           <p>
             You can ask us to view, correct or delete the details you have sent us, and you can withdraw advertising
-            consent at any time through Cookie settings. Withdrawing consent stops future measurement; it does not undo
+            consent at any time through Cookie settings. Withdrawing consent stops future advertising events from this site; it does not undo
             measurement that already happened while consent was given.
           </p>
 

@@ -12,17 +12,18 @@ import {
   type AgroEvolutionMarketFilter,
 } from '@/lib/agroevolution-market';
 
-export function AgroEvolutionMarket({ base }: { base: string }) {
+export function AgroEvolutionMarket({ base, standalone = false }: { base: string; standalone?: boolean }) {
   const id = useId();
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<AgroEvolutionMarketFilter>('All');
   const listings = searchAgroEvolutionMarket(query, filter);
   const reset = () => { setQuery(''); setFilter('All'); };
+  const Heading = standalone ? 'h1' : 'h2';
 
   return (
     <section className="py-12 border-t border-border">
       <p className="text-primary font-semibold text-sm mb-3">{agroEvolutionMarket.eyebrow}</p>
-      <h2 className="font-heading font-extrabold text-[1.6rem] sm:text-[2rem] leading-tight mb-3">{agroEvolutionMarket.title}</h2>
+      <Heading className="font-heading font-extrabold text-[1.6rem] sm:text-[2rem] leading-tight mb-3">{agroEvolutionMarket.title}</Heading>
       <p className="text-muted-foreground max-w-2xl mb-5">{agroEvolutionMarket.lead}</p>
       <div className="max-w-2xl mb-6"><StatusNote>{agroEvolutionMarket.status}</StatusNote></div>
 

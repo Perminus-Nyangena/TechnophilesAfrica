@@ -46,7 +46,7 @@ export function YouthRiseHome() {
   return <>
     <Hero hero={y.hero}/>
     <Section title={y.standWith.title} text={y.standWith.text}><List items={y.standWith.items}/><Notice>{y.standWith.note}</Notice></Section>
-    <Section title={y.focusIntro.title} text={y.focusIntro.text}><Cards items={y.focusAreas.slice(0, 6)} columns={3}/><div className="mt-7"><CTA secondary to={`${base}/focus-areas`}>See all twelve focus areas</CTA></div></Section>
+    <Section title={y.focusIntro.title} text={y.focusIntro.text}><Cards items={y.focusAreas} columns={3}/><div className="mt-7"><CTA secondary to={`${base}/focus-areas`}>Explore both programme pillars</CTA></div></Section>
     <Section title={y.artisticInnovation.title} text={y.artisticInnovation.text}><Cards items={y.artisticInnovation.items} columns={2}/></Section>
     <Section title={y.takePart.title} text={y.takePart.text}><Cards items={y.takePart.items} numbered columns={3}/></Section>
     <Section title={y.leadership.title}><div className="grid gap-4 md:grid-cols-2"><Person name={y.leadership.executiveName} title={y.leadership.executiveTitle} text={y.leadership.executiveBio}/></div><div className="mt-7"><CTA to={`${base}/leadership`}>{y.nav.leadership}</CTA></div></Section>

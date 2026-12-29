@@ -2,6 +2,7 @@
 // Copy is final and should be rendered verbatim. House style: UK English, no dashes in visible text.
 
 import { agroEvolutionDemandSummary, finCleanTechDemandItems, finCleanTechDemandSummary } from './venture-demand';
+import { founderFundedProgrammeValidation } from './programme-validation';
 
 export type Card = { title: string; text: string };
 export type Stat = { value: string; text: string };
@@ -26,6 +27,10 @@ export type Investors = {
   labels?: Partial<InvestorLabels>;
   ask: string;
   askText: string;
+  programme?: {
+    title: string; totalUsd: number; equityUsd: number; catalyticUsd: number;
+    note: string; useOfFunds: { title: string; amountUsd: number }[];
+  };
   useOfFunds: { share: string; title: string; text: string }[];
   unlocks: string[];
   revenue: Card[];
@@ -50,6 +55,7 @@ export type Venture = {
     title: string;
     lead: string;
     status: string;
+    programmeValidation?: string;
     safetyNotice?: string;
     focus?: { title: string; groups: { title: string; items: string[] }[]; note: string };
     ctas: { label: string; to: string }[];
@@ -177,14 +183,15 @@ export const ventures: Venture[] = [
     category: "Agriculture",
     theme: { primary: "#2F6B3A", accent: "#C9A227", background: "#F6F4EC", ink: "#1F2A1F", headingFont: "DM Serif Display", bodyFont: "DM Sans" },
     seo: {
-      title: "AgroEvolution: Inputs on time and a buyer at harvest in Kenya",
-      description: "AgroEvolution covers all types of farming. We are building a phone first platform for smallholder farmers across the Western, Rift Valley and Nyanza regions: seasonal group input orders, buyers before harvest and records for finance through licensed partners.",
+      title: "Farming Inputs and Market Access in Kenya: AgroEvolution",
+      description: "In development: farming inputs and buyer links across Western, Rift Valley and Nyanza, with a Processing arm preparing Kenyan coffee and bulk macadamia nuts.",
     },
     home: {
       eyebrow: "A Technophiles Conglomerate Africa venture",
       title: "Inputs on time and a buyer at harvest.",
-      lead: `We are building one platform from soil to sale for smallholder farmers facing erratic rains across the Western, Rift Valley and Nyanza regions. Seasonal group orders, buyers lined up before harvest and simple phone access bring the essentials together around a steadier farm income. AgroEvolution covers all types of farming. ${agroEvolutionDemandSummary}`,
+      lead: `Your seed, fertiliser and feed before the rains, and a buyer ready when you harvest. We are building one platform from soil to sale for smallholder farmers across the Western, Rift Valley and Nyanza regions, with seasonal group orders, buyers lined up in advance and simple phone access, all working towards a steadier farm income. AgroEvolution covers all types of farming. ${agroEvolutionDemandSummary}`,
       status: "The platform has no users or revenue yet. Farmers, buyers and partners can register interest now.",
+      programmeValidation: founderFundedProgrammeValidation,
       ctas: [
         { label: "See what we are building", to: "/agroevolution/solutions" },
         { label: "Register interest", to: "/agroevolution/get-involved" },
@@ -201,12 +208,12 @@ export const ventures: Venture[] = [
       problemText: "Farmers need inputs before the rains and a buyer before the glut. When harvests arrive together, produce can spoil or sell for less than it cost to grow.",
       problems: [
         { title: "30 to 40% lost or wasted", text: "Estimated losses of fruits and vegetables in Kenya’s smallholder dominated food system. Source: Frontiers in Horticulture (2024), doi: 10.3389/fhort.2024.1489192." },
-        { title: "A smaller potato harvest", text: "Kenya harvested 1.7 million tonnes in 2022, down from 2.1 million in 2021. Experts cite climate change among the challenges. Source: Nation, quoting the National Potato Council of Kenya." },
+        { title: "A harvest that swings with the weather", text: "Kenya harvested 2.1 million tonnes of potatoes in 2021, 1.7 million in 2022 and about 2.1 million in 2024. Experts cite climate change among the challenges. Sources: Nation, quoting the National Potato Council of Kenya; FAOSTAT." },
         { title: "Market problems come first", text: "85% of farmers in a Kiambu study cited market problems as a cause of post harvest loss. This is a study finding, not an AgroEvolution result. Source: Kilelu, Musyoka and Kalele (2024), Frontiers in Horticulture 3:1474056." },
         { title: "Rainy season gluts", text: "Tomato losses peak in rainy seasons when harvests reach markets together. Finding a buyer before harvest is central to the model. Source: TechnoServe, Tomato Value Chain Analysis, Kenya (2024)." },
       ],
       offeringsTitle: "One platform from soil to sale",
-      offeringsText: "We are bringing seasonal input orders, buyer matching, phone access and farmer records into one service, with AI supporting demand and market decisions.",
+      offeringsText: "We are bringing seasonal input orders, buyer matching, phone access and farmer records into one service. Forecasting and automated matching remain planned tools, not deployed services.",
       offeringsNote: "Every platform feature is planned for this round and deployment once funding is secured. Today’s trade is the founder’s offline activity, not platform sales.",
       stepsTitle: "From the season plan to the buyer",
       steps: [
@@ -268,7 +275,7 @@ export const ventures: Venture[] = [
       },
       {
         slug: "ai-guidance",
-        name: "AI Demand and Buyer Matching",
+        name: "Demand and Buyer Matching",
         tagline: "Seasonal input forecasts, likely glut warnings and produce matched to buyers",
         headline: "Better timing, from planting to harvest.",
         intro: [
@@ -339,7 +346,7 @@ export const ventures: Venture[] = [
         milestonesNote: "All periods run from funding being secured, not from today. Platform deployment starts no earlier than Q1 2027, once funding is secured. The founder’s existing offline trade is separate from platform activity.",
       },
       ask: `USD ${agroEvolutionPitch.raiseUsd.toLocaleString('en-US')}`,
-      askText: `Pre seed at a USD ${agroEvolutionPitch.valuationUsd / 1_000_000}M valuation. Catalyst Fund’s package of USD ${agroEvolutionPitch.catalystCashUsd.toLocaleString('en-US')} in cash and USD ${agroEvolutionPitch.catalystVentureBuildingUsd.toLocaleString('en-US')} in venture building matches the round; we are seeking this support, not announcing an award or confirmed partnership. Venture building support covers technology, data and product work. AgroEvolution is a registered Kenyan company within Technophiles Conglomerate Africa, with its own cap table. This round moves the founder’s trade and customer records into AgroEvolution Ltd.`,
+      askText: `Proposed pre seed SAFE with a valuation cap, with final terms subject to agreement. A technical cofounder, field lead and documented offline trade transfer are conditions before the platform pilot. The round is sized for pre seed investors who pair cash with venture building support in technology, data and product work. No investor commitment has been secured. AgroEvolution is a registered Kenyan company within Technophiles Conglomerate Africa, with its own cap table. This round moves the founder’s trade and customer records into AgroEvolution Ltd.`,
       useOfFunds: agroEvolutionPitch.allocations.map(a => ({ share: `${a.share}%`, title: a.title, text: `USD ${a.amountUsd.toLocaleString('en-US')}` })),
       unlocks: [
         "The founder’s trade and customer records moved into AgroEvolution Ltd",
@@ -376,7 +383,7 @@ export const ventures: Venture[] = [
         "Oversaw 3,000 artisan hubs supporting over 15,000 artisan families.",
         "Led treasury and finance committees and line managed senior country leads.",
         "Structured about USD 137M in programmes with multilateral development institutions.",
-        "MSc Operations and Technology Management, University of Nairobi; builds daily with AI tools.",
+        "MSc studies in Operations and Technology Management, University of Nairobi; builds daily with AI tools.",
         "On the ground today: casual field workers work directly with the founder in his offline trade.",
       ],
       hiring: [
@@ -409,16 +416,17 @@ export const ventures: Venture[] = [
     category: "Digital health",
     theme: { primary: "#0E6F7E", accent: "#5BB8A8", background: "#F4F9FA", ink: "#12303A", headingFont: "Inter", bodyFont: "Inter" },
     seo: {
-      title: "HealthConnect | AI triage, telemedicine and lifestyle medicine",
+      title: "HealthConnect | Clinical triage, telemedicine and lifestyle medicine",
       description:
         "HealthConnect is building multilingual triage, community health worker tools, telemedicine with licensed clinicians and Health Living lifestyle medicine. In development and not yet taking patients. A Technophiles Conglomerate Africa venture.",
     },
     home: {
       eyebrow: "A Technophiles Conglomerate Africa venture",
-      title: "AI triage, telemedicine and lifestyle medicine that help families stay healthy and out of costly care.",
+      title: "The right care, sooner, and closer to home.",
       lead:
-        "HealthConnect is building multilingual symptom guidance, tools for community health workers, video consultations with licensed clinicians, and Health Living lifestyle medicine, so families get the right advice early and a clinician when they need one.",
+        "HealthConnect is building multilingual symptom guidance, better tools for community health workers, video consultations with licensed clinicians and Health Living lifestyle medicine, so families get the right advice early and a clinician when they need one.",
       status: PRE_LAUNCH + " HealthConnect is not yet taking patients. Licensed clinicians and partners can register interest now.",
+      programmeValidation: founderFundedProgrammeValidation,
       safetyNotice:
         "HealthConnect does not provide emergency care. If you or someone near you is seriously ill or injured, call 999 or 112 in Kenya, or go to the nearest health facility.",
       ctas: [
@@ -468,18 +476,18 @@ export const ventures: Venture[] = [
         { value: "USD 60M", text: "approximately, in public private partnerships for government health supply chains" },
         { value: "50,000+", text: "community members reached by WASH programmes overseen as a board director" },
         { value: "10,000+", text: "households reached with launched solutions, and 200+ direct last mile jobs created" },
-        { value: "USD 137M", text: "approximately, in programmes and transactions structured since 2018 with the World Bank Group and UN agencies" },
+        { value: "USD 137M", text: "approximately, in programmes and transactions structured since 2018 with the multilateral development institutions" },
       ],
     },
     offerings: [
       {
         slug: "multilingual-triage",
-        name: "Multilingual AI Triage",
+        name: "Multilingual Triage",
         tagline: "Symptom guidance starting in Swahili and English, adding more African languages",
         headline: "The right level of care, sooner, in your own language.",
         intro: [
           "A guided symptom check, starting in Swahili and English, helps people understand how urgently they need care and where to get it. The design allows for more African languages.",
-          "AI supports the process, but clinicians design and review the pathways. The tool never gives a diagnosis on its own, and every pathway ends with a licensed clinician.",
+          "Automated decision support is planned, not deployed; clinicians must design and review the pathways. The tool never gives a diagnosis on its own, and every pathway ends with a licensed clinician.",
         ],
         features: [
           { title: "Guided symptom check", text: "Questions in plain language, designed with clinicians." },
@@ -557,11 +565,11 @@ export const ventures: Venture[] = [
       },
       {
         slug: "women-health-femtech",
-        name: "SheRise Health: Women's Health and Femtech",
-        tagline: "A joint HealthConnect and SheRise venture for the health, wellbeing and reproductive health of women and girls",
+        name: "Women's Health and Femtech",
+        tagline: "HealthConnect’s planned clinical pathway, reached through SheRise and other referral channels",
         headline: "Women's health, reached through the groups women already trust.",
         intro: [
-          "SheRise Health is being developed as a joint venture of HealthConnect and SheRise. The model brings together HealthConnect’s clinical pathways, community health worker tools and licensed clinicians with SheRise’s connections to women through their groups, chamas and SACCOs.",
+          "HealthConnect owns the planned women’s health clinical pathway. SheRise is a distribution and referral channel, not a separate clinical venture. Clinical leadership, licensed providers and required approvals come before launch.",
           "The model connects screening, referral and follow up at the point of care. It supports mothers from pregnancy through a child's first 1,000 days and offers private reproductive health guidance and maternal mental wellbeing support in Swahili and English.",
           "Structured, anonymised insight, shared only with consent, helps counties and partners plan maternal and child health services and supplies.",
         ],
@@ -675,42 +683,55 @@ export const ventures: Venture[] = [
     category: "Circular economy",
     theme: { primary: "#1D6B57", accent: "#7FB069", background: "#F3F7F2", ink: "#14261F", headingFont: "Fraunces", bodyFont: "Inter" },
     seo: {
-      title: "EcoCircular | Waste intelligence, a recycling marketplace and verified diversion credits",
+      title: "EcoCircular: Waste Recovery, Electronic Waste and Circular Value in Kenya",
       description:
-        "EcoCircular is building AI waste classification, a digital recycling marketplace, producer responsibility reporting and verified diversion credits for African cities. A Technophiles Conglomerate Africa venture.",
+        "EcoCircular is developing electronic waste recovery, refurbishment and traceable recycling alongside agricultural, household and commercial waste in Kenya.",
     },
     home: {
       eyebrow: "A Technophiles Conglomerate Africa venture",
-      title: "Waste intelligence, a digital recycling marketplace and verified diversion credits for African cities.",
+      title: "Recover waste. Restore value. Build a circular economy.",
       lead:
-        "EcoCircular is building the data and markets that help cities, producers and waste collectors classify waste, trade recovered materials, report what was recovered and turn diversion into verified value.",
+        "Your old laptops, phones and waste still have value. We are building a collection, reuse and recovery business for electronic, agricultural, household and commercial waste. Starting with institutional electronic waste in Nairobi, we will connect secure take back, repair and graded materials with the data buyers and producers need.",
       status: PRE_LAUNCH + " Collectors, recyclers, producers, counties and partners can register interest now.",
+      programmeValidation: founderFundedProgrammeValidation,
+      focus: {
+        title: "More waste streams. More routes to value.",
+        groups: [
+          { title: "Electronic waste", items: ["Computers, phones and appliances", "Solar equipment and batteries", "Secure asset recovery, repair and material grading"] },
+          { title: "Agricultural waste", items: ["Crop residues and farm organics", "Compost and suitable insect feed inputs", "Traceable recovery into productive farm inputs"] },
+          { title: "Household waste", items: ["Separated food and garden organics", "Plastics, paper, metals and glass", "Collection and sorting for reuse and recycling"] },
+          { title: "Commercial waste", items: ["Retail and hospitality packaging", "Office equipment and food organics", "Scheduled collection and recovery reporting"] },
+          { title: "Industrial waste", items: ["Manufacturing offcuts and packaging", "Recoverable plastics and metals", "Graded inputs matched to licensed recovery partners"] },
+        ],
+        note: "These are planned recovery pathways, not operating services. Streams stay separate; hazardous materials and batteries require specialist handling and licensed partners.",
+      },
       ctas: [
         { label: "See what we are building", to: "/ecocircular/solutions" },
         { label: "Register interest", to: "/ecocircular/get-involved" },
       ],
       problemTitle: "City waste is value thrown away",
-      problemText: "Cities are growing faster than the systems that handle their waste.",
+      problemText: "Recoverable materials lose value when collection, sorting and reliable buyers are missing.",
       problems: [
         { title: "Dumpsites, not recovery", text: "Most municipal waste is dumped, with health, carbon and economic costs, while recyclable value is lost." },
         { title: "Collectors without support", text: "Informal waste pickers and aggregators recover value with no data, finance or fair prices." },
         { title: "Producers without data", text: "New producer responsibility rules need traceable recovery data that barely exists today." },
       ],
-      offeringsTitle: "Data and markets for recovered waste",
-      offeringsText: "Classify it, trade it, report it, and turn diversion into verified value.",
-      offeringsNote: "A climate smart essential service: cleaner cities, safer work and less methane.",
+      offeringsTitle: "Collection that creates commercial value",
+      offeringsText: "Secure take back. Repair first. Recover materials. Prove every handover.",
+      offeringsNote: "One traceability layer supports every stream. Electronic waste adds corporate contracts and refurbishment to the wider recycling marketplace.",
       stepsTitle: "How it works",
       steps: [
         { title: "Collection", text: "Collectors record what they gather, by material, weight and place." },
         { title: "Sort", text: "The model classifies, sorts and grades materials at aggregation points." },
         { title: "Trace", text: "The model records every handover from collector to recycler." },
-        { title: "Credit", text: "The model provides verified recovery records, with credits only after independent checks." },
+        { title: "Recover value", text: "Prioritise repair, match graded materials to buyers and produce auditable recovery records." },
       ],
       audiencesTitle: "Who EcoCircular is for",
       audiences: [
         { title: "Waste collectors and aggregators", text: "Sell sorted materials at fair, transparent prices to regular buyers." },
         { title: "Recyclers and manufacturers", text: "Source steady, graded supplies of recovered materials made to specification." },
-        { title: "Producers and brands", text: "Get traceable recovery reports for your producer responsibility obligations." },
+        { title: "Producers and brands", text: "Build traceable recovery evidence for producer responsibility reporting." },
+        { title: "Institutions and device buyers", text: "Explore secure equipment take back and access to graded, repaired devices once services launch." },
         { title: "Counties, cities and investors", text: "Plan services with real data, and back a model built on proof." },
       ],
       principlesTitle: "What we stand for",
@@ -723,12 +744,13 @@ export const ventures: Venture[] = [
     },
     exportManufacturing: {
       title: "Recycled materials, made to specification",
-      text: "Turning collected waste into inputs manufacturers and exporters pay for.",
+      text: "We are developing separate pathways for reusable devices, graded recyclables and organic farm inputs.",
       items: [
         { title: "Sorted, baled and flaked", text: "Clean, graded recyclables processed to the specifications buyers set." },
         { title: "Recycled content supply", text: "Traceable recycled inputs for manufacturers meeting producer responsibility and buyer targets." },
-        { title: "Organic waste to farm inputs", text: "Organic streams turned into compost and insect feed inputs." },
-        { title: "Regional trade", text: "Recycled material sold into East African markets as volumes grow." },
+        { title: "Organic waste to farm inputs", text: "Agricultural and household organics collected and sorted for suitable processing partners; specialist organic processing and insect protein sit with AgroEvolution Processing." },
+        { title: "Electronic material recovery", text: "Dismantled equipment graded into metals, plastics and circuit boards for licensed downstream operators. No smelting or refining is planned in the first phase." },
+        { title: "Regional trade", text: "Develop buyer relationships across Africa as collection quality and volumes are proven." },
       ],
       note: "Kenya's Extended Producer Responsibility Regulations took effect on 4 November 2024, requiring producers to register with NEMA and fund take back and recycling.",
       source: "Sustainable Waste Management (Extended Producer Responsibility) Regulations, 2024",
@@ -744,17 +766,59 @@ export const ventures: Venture[] = [
         { value: "Millions", text: "of dollars a year in carbon linked revenue, designed with bilateral donors and climate funds" },
         { value: "65%", text: "gross margins on core lines after turning crop residue into a paying output for farm suppliers" },
         { value: "1M+", text: "pay as you go customers served across twelve countries in clean cooking" },
-        { value: "USD 137M", text: "approximately, in programmes and transactions structured since 2018 with the World Bank Group and UN agencies" },
+        { value: "USD 137M", text: "approximately, in programmes and transactions structured since 2018 with the multilateral development institutions" },
       ],
     },
     offerings: [
       {
+        slug: "electronic-waste-take-back",
+        name: "Electronic Waste Take Back",
+        tagline: "Planned secure equipment collection and IT asset disposition for institutions in Kenya",
+        headline: "Retired equipment. Recoverable value.",
+        intro: [
+          "We are developing scheduled take back for banks, telcos, universities, hospitals, public institutions, solar distributors and electric mobility businesses.",
+          "One planned service brings together collection, asset records, secure data sanitisation and recovery evidence. Institutional contracts anchor the electronic waste network alongside our wider waste streams.",
+        ],
+        features: [
+          { title: "Scheduled collection", text: "Contracted pickups with an inventory and recorded chain of custody." },
+          { title: "Secure data handling", text: "Data sanitisation and destruction records through qualified personnel and validated processes before service launch." },
+          { title: "Recovery reporting", text: "Weight, equipment category and final destination recorded for corporate and producer responsibility reporting." },
+        ],
+        standards: ["Sector licences and a secure site are required before operations.", "No certification or signed customer contract is claimed today.", "Hazardous fractions go only to licensed treatment partners."],
+      },
+      {
+        slug: "repair-refurbishment",
+        name: "Repair First Refurbishment",
+        tagline: "Planned device grading, repair and resale for households, schools and businesses",
+        headline: "A second life before recycling.",
+        intro: ["We are building a repair first pathway for laptops, phones, inverters and appliances that can safely return to use.", "Grading, repair and clear warranty terms are designed to earn buyer trust while preserving more value than selling every device as scrap."],
+        features: [
+          { title: "Assess and grade", text: "Test condition and repair potential before choosing reuse or material recovery." },
+          { title: "Repair and test", text: "Qualified technicians, replacement parts and documented quality checks." },
+          { title: "Resale channels", text: "Develop retail and bulk buyer relationships with households, schools and smaller businesses." },
+        ],
+        standards: ["No devices are offered as available stock today.", "Data sanitisation precedes resale of data bearing equipment.", "Warranty and grading standards must be validated before sales begin."],
+      },
+      {
+        slug: "materials-battery-recovery",
+        name: "Materials and Battery Recovery",
+        tagline: "Planned material grading and specialist second life battery pilots",
+        headline: "Recover the material. Respect the risk.",
+        intro: ["Equipment unsuitable for reuse is planned for safe dismantling into graded copper, aluminium, steel, plastics and circuit boards for licensed buyers.", "A separate second life battery pilot requires a specialist technology partner, cell testing and safety validation. We are building collection and preparation capacity first, not a smelter or refinery."],
+        features: [
+          { title: "Graded fractions", text: "Separate and document recoverable materials to downstream buyer specifications." },
+          { title: "Licensed treatment", text: "Route hazardous and uneconomic fractions to suitable licensed operators." },
+          { title: "Battery pilot", text: "Assess healthy cells for storage applications only after specialist testing and safety approval." },
+        ],
+        standards: ["Batteries require segregated storage and fire safety procedures.", "No battery product, treatment licence or offtake agreement is claimed as secured.", "Any hazardous export requires applicable approvals and compliant downstream handling."],
+      },
+      {
         slug: "waste-classification",
-        name: "AI Waste Classification",
+        name: "Waste Classification",
         tagline: "Computer vision and sensors that grade waste streams and recommend sorting",
         headline: "You cannot manage what you cannot measure.",
         intro: [
-          "Computer vision and low cost sensors grade waste streams by material and quality, and recommend how to sort them for the best value.",
+          "We are developing computer vision and low cost sensor tools to grade waste streams and recommend sorting. These are planned capabilities, not deployed services.",
           "Collectors, aggregators and cities get a clear picture of what is in the waste, and what it is worth.",
         ],
         features: [
@@ -774,11 +838,11 @@ export const ventures: Venture[] = [
         tagline: "Generators, aggregators and recyclers trading on one verified platform",
         headline: "A fair market for recovered materials.",
         intro: [
-          "Waste generators, collectors, aggregators and recyclers trade recovered materials on one verified platform, at transparent prices.",
-          "Buyers get steady, graded supply. Sellers get fair prices, prompt payment and a record of their work.",
+          "Waste generators, collectors, aggregators and recyclers will trade recovered materials on one verified platform, at transparent prices.",
+          "Buyers will get steady, graded supply. Sellers will get fair prices, prompt payment and a record of their work.",
         ],
         features: [
-          { title: "Material listings", text: "Plastics, paper, metals, glass and organics listed by grade and volume." },
+          { title: "Material listings", text: "Plastics, paper, metals, glass, agricultural and household organics, and recovered electronic materials listed by grade and volume." },
           { title: "Transparent prices", text: "Prices and grading rules visible before a sale." },
           { title: "Logistics coordination", text: "Collection and delivery arranged between sellers and buyers." },
           { title: "Mobile payment", text: "Prompt, traceable payment on delivery, paid directly to collectors." },
@@ -812,11 +876,11 @@ export const ventures: Venture[] = [
       {
         slug: "diversion-credits",
         name: "Verified Diversion Credits",
-        tagline: "Tonnes diverted from landfill, measured and sold as verified carbon credits",
+        tagline: "Measured diversion with credit potential subject to recognised methods and independent verification",
         headline: "Recovery you can prove.",
         intro: [
           "Tonnes of waste diverted from landfill form the basis for measurement and, after independent validation and verification, sale as carbon credits.",
-          "In this model, credit revenue helps pay for collection, sorting and fair prices for collectors.",
+          "Electronic waste carbon and pollution credits are not included in the proposed base case. Any future credit revenue depends on a suitable recognised methodology and independent verification.",
         ],
         features: [
           { title: "Measurement", text: "Diversion measured from the same records used for reporting." },
@@ -832,20 +896,45 @@ export const ventures: Venture[] = [
     ],
     impact: {
       title: "Impact and measurement",
-      lead: "EcoCircular exists to make recovery measurable, fair and provable.",
+      lead: "Every tonne recovered, device reused and collector paid is a commercial outcome we plan to measure.",
       measuresTitle: "What we measure and publish",
       measures: [
         "Tonnes collected and recovered, by material",
+        "Devices repaired and returned to use",
         "Income paid to collectors",
         "Share of recovered material recycled into new products",
-        "Verified diversion credits issued",
+        "Electronic equipment tracked to its final destination",
+        "Verified diversion credits issued, only where independently approved",
       ],
       pledgeTitle: "Our reporting pledge",
       pledge: "We publish only verified figures and say exactly what each one counts. No tonne is counted twice, and no credit is claimed without independent verification.",
     },
     investors: {
+      labels: {
+        lead: "A collection led circular business: institutional contracts, refurbished devices and recovered materials, supported by traceable data.",
+        revenueNote: "These are planned revenue lines, not current earnings. The electronic waste proposal excludes carbon and pollution credits from its base case. Pricing, margins and demand require pilot validation.",
+        milestones: "Prove the model before scaling",
+        milestonesNote: "All milestones are targets measured from funding and required approvals, not achieved results. EcoCircular is in development with no revenue yet.",
+      },
       ask: "USD 500,000",
       askText: "Pre seed equity for EcoCircular as a standalone company.",
+      programme: {
+        title: "Separate electronic waste programme",
+        totalUsd: 450_000,
+        equityUsd: 250_000,
+        catalyticUsd: 200_000,
+        note: "An 18 month programme proposed for electronic waste collection, refurbishment and recovery in Nairobi. This is separately scoped from the USD 500,000 venture equity ask, not a replacement or a combined funding total. Grants and catalytic capital are sought, not secured. Programme terms remain subject to investor discussion.",
+        useOfFunds: [
+          { title: "Yard fit out, scales and safety", amountUsd: 90_000 },
+          { title: "Refurbishment and data sanitisation", amountUsd: 30_000 },
+          { title: "Battery testing and specialist pilot", amountUsd: 25_000 },
+          { title: "Traceability platform and collector app", amountUsd: 45_000 },
+          { title: "Licences, environmental assessment and certifications", amountUsd: 25_000 },
+          { title: "Working capital", amountUsd: 60_000 },
+          { title: "Operating runway", amountUsd: 155_000 },
+          { title: "Contingency", amountUsd: 20_000 },
+        ],
+      },
       useOfFunds: [
         { share: "40%", title: "AI platform", text: "Classification engine and marketplace" },
         { share: "25%", title: "Field operations", text: "Aggregator onboarding and logistics" },
@@ -853,53 +942,63 @@ export const ventures: Venture[] = [
         { share: "15%", title: "Team and legal", text: "Key hires and compliance" },
       ],
       unlocks: [
-        "Classification MVP deployed in three cities",
-        "500+ tonnes a month diverted, as a target",
-        "Carbon project filed for certification",
-        "Municipal data partnership signed",
+        "A licensed Nairobi collection and preparation site, subject to approvals",
+        "Institutional electronic waste pilots and contracted collector pathways",
+        "Device grading, refurbishment and traceable material recovery trials",
+        "Buyer validation for agricultural, household, commercial and industrial recovery streams",
       ],
       revenue: [
-        { title: "Marketplace", text: "Commission on waste to recycler transactions." },
-        { title: "Data and dashboards", text: "Waste intelligence subscriptions for municipalities and corporates." },
-        { title: "Carbon credits", text: "Verified credits from landfill diversion sold to buyers. Carbon prices vary and must be tested." },
-        { title: "Compliance services", text: "Traceable recovery reporting for producers under producer responsibility rules." },
+        { title: "Corporate take back", text: "Planned recurring contracts for collection, secure IT asset disposition and recovery reporting." },
+        { title: "Producer responsibility", text: "Contracted collection and auditable recovery reporting for producers and their responsibility organisations." },
+        { title: "Refurbished devices", text: "Revenue from tested, graded and repaired equipment sold through retail and bulk channels." },
+        { title: "Recovered materials", text: "Sales of graded electronic fractions and recyclables; organic recovery pathways developed separately." },
+        { title: "Second life batteries", text: "Potential storage pack revenue only after a specialist pilot and safety validation." },
+        { title: "Traceability licences", text: "A later licensing opportunity for producers and responsibility organisations once the platform is proven." },
+        { title: "Recycling marketplace", text: "Planned transaction commissions connecting waste generators, collectors and material buyers across streams." },
       ],
       gtm: {
         title: "Go to market",
+        lead: "Build the feedstock engine first. Start with institutional electronic waste in Nairobi and prove collection, reuse and paying buyers before expanding.",
         items: [
-          { title: "Market penetration", text: "EcoCircular’s model relies on established distributor networks to reach households, businesses and waste partners through channels that already serve these communities." },
+          { title: "Market penetration", text: "Use established distributor networks to reach households, businesses and waste partners, alongside direct institutional outreach and repair shop collection points." },
+          { title: "Anchor customers", text: "Approach banks, telcos, universities, hospitals, public institutions, solar and electric mobility businesses for scheduled take back pilots." },
+          { title: "Collector network", text: "Contract informal collectors and repair shop collection points with published prices, clear payment terms, protective equipment and training." },
+          { title: "Downstream buyers", text: "Validate refurbishment buyers and licensed material offtakers. No customer or offtake agreement is presented as signed." },
+          { title: "Wider waste streams", text: "Develop agricultural, household, commercial and industrial recovery routes around separated materials and confirmed buyer specifications." },
+          { title: "Execution safeguards", text: "Secure licensing, data sanitisation procedures, battery fire controls and qualified operations and compliance staff before handling equipment." },
+          { title: "Disciplined expansion", text: "Consider additional collection hubs and partnerships across Africa only after quality, feedstock volumes and unit economics are demonstrated." },
         ],
       },
       milestones: [
-        { period: "Q4 2026", items: ["Classification MVP built", "100 waste aggregators registered interest", "First city pilot designed with partners"] },
-        { period: "Q1 2027", items: ["First city pilot launched, once funding is secured", "Marketplace live", "Carbon project filing"] },
-        { period: "Q2 2027", items: ["Three city coverage", "Municipal data MOU", "500 tonnes a month target"] },
-        { period: "Q3 2027", items: ["Dashboards for producers and cities", "Seed round readiness"] },
+        { period: "Months 1 to 3", items: ["Seek site and sector approvals", "Validate institutional pilot demand", "Agree collector and downstream partner requirements"] },
+        { period: "Months 4 to 6", items: ["Launch collection only after funding and approvals", "Trial traceability and secure device grading", "Establish repair shop collection points"] },
+        { period: "Months 7 to 12", items: ["Validate refurbishment demand and material prices", "Measure collector payments and recovery outcomes", "Test producer reporting and wider waste pathways"] },
+        { period: "Months 13 to 18", items: ["Review unit economics and expansion readiness", "Evaluate the specialist battery pilot", "Prepare the next capital phase from verified results"] },
       ],
       founder: [
         "Designed and monetised carbon linked revenue with bilateral donors and climate funds.",
         "Built agricultural residue feedstock chains that paid farm level suppliers.",
         "Scaled manufacturing and last mile distribution across twelve countries.",
-        "Structured approximately USD 137M in programmes with the World Bank Group and UN agencies.",
+        "Structured approximately USD 137M in programmes with the multilateral development institutions.",
         "Advises on circular economy and extended producer responsibility.",
       ],
       hiring: [
         { role: "CTO", when: "Hiring", text: "AI and IoT platform. Ideally a technical cofounder." },
         { role: "COO", when: "Hiring", text: "Field operations and aggregator network." },
-        { role: "CFO", when: "Hiring", text: "Carbon finance and development finance relations." },
+        { role: "CFO", when: "Hiring", text: "Working capital, financial controls and development finance relations." },
       ],
-      needsText: "Waste is regulated and local. These partners open the door.",
+      needsText: "Collection density, buyer trust and safe handling determine the economics. We are seeking these capabilities before launch.",
       needs: [
-        { title: "People", items: ["A technical cofounder for vision and IoT", "A field operations lead", "A carbon methodology specialist"] },
-        { title: "Partners", items: ["A county government for the pilot", "Waste picker and aggregator associations", "Recyclers and offtakers", "Producer responsibility organisations"] },
-        { title: "Licences and assets", items: ["NEMA licensing where we handle waste", "A validation and verification body", "Sorting sensors and a small depot"] },
+        { title: "People", items: ["A technical cofounder for traceability and AI", "An experienced operations lead", "A compliance and safety officer", "A refurbishment lead", "A business development manager"] },
+        { title: "Partners", items: ["Institutional take back customers", "Waste picker and aggregator associations", "Repair shops and refurbishment buyers", "Licensed recyclers and material offtakers", "Producer responsibility organisations", "A specialist battery technology partner"] },
+        { title: "Licences and assets", items: ["Required waste licences, environmental approvals and county permits", "A secure collection and preparation yard", "Scales, data sanitisation and refurbishment equipment", "Segregated battery storage and fire safety systems"] },
       ],
     },
     involve: {
       title: "Get involved with EcoCircular",
       lead: "Tell us who you are and how you would like to work with us. We read every message and will reply by email or phone.",
       types: ["Waste collector or aggregator", "Recycler or manufacturer", "Producer or brand", "County or city", "Investor or partner"],
-      interestLabel: "Materials of interest",
+      interestLabel: "Waste streams or services of interest",
       consent: "I agree that EcoCircular may store these details to respond to my enquiry.",
       success: "Thank you. Your details have been received and saved. We will be in touch soon.",
       failure: "Sorry, your details could not be saved. Please try again, or email contact@technophilesafrica.com.",
@@ -916,13 +1015,12 @@ export const ventures: Venture[] = [
     seo: {
       title: "SheRise | Income, credit, learning and cover for women who run micro businesses",
       description:
-        "SheRise is building a women's enterprise marketplace, inclusion finance through a licensed lender, skills and mentorship, and health and care cover through licensed partners. A Technophiles Conglomerate Africa venture.",
+        "SheRise is developing customer and distribution programmes that link women entrepreneurs to markets, licensed financial partners and producer training. A Technophiles Conglomerate Africa venture.",
     },
     home: {
       eyebrow: "A Technophiles Conglomerate Africa venture",
-      title: "Income, credit, learning and cover built for women who run micro businesses.",
-      lead:
-        "SheRise is bringing a marketplace, fair credit through a licensed lender, practical learning and mentorship, and health and care cover into one place. It is designed with women for how they already trade and save. With Fin Clean Tech, SheRise is preparing funding access through licensed lenders and enterprise opportunities for women in LPG distribution, improved cookstoves (ICS) and solar lighting.",
+      title: "Markets, finance and training, within reach of every woman in business.",
+      lead: "SheRise is developing customer and distribution programmes for women entrepreneurs alongside our lead ventures, linking them to markets, licensed financial partners and producer training. HealthConnect runs clinical services and the Foundation is the intended training provider, so SheRise does what it does best: it reaches women and refers them to the right partner, rather than building its own lending or health products.",
       status: PRE_LAUNCH + " SheRise does not lend or sell cover itself. Women entrepreneurs, groups and partners can register interest now.",
       ctas: [
         { label: "See what we are building", to: "/sherise/solutions" },
@@ -935,7 +1033,7 @@ export const ventures: Venture[] = [
         { title: "Credit at punishing rates", text: "With no formal history, women borrow from informal lenders at high cost." },
         { title: "Care burden, little cover", text: "Women carry most of the unpaid care and health load, with the least access to cover and advice." },
       ],
-      offeringsTitle: "One platform, five kinds of support",
+      offeringsTitle: "One channel, clear partner responsibilities",
       offeringsText: "Designed with women, for how they already trade and save.",
       offeringsNote: "We measure every feature on one outcome: more income, kept safely.",
       stepsTitle: "How it works",
@@ -969,7 +1067,7 @@ export const ventures: Venture[] = [
         { title: "Order backed finance", text: "Stock finance against confirmed orders, through licensed partners." },
         { title: "Standards and documents", text: "Support with standards marks and export documentation." },
       ],
-      note: "Duty free access to the EU under the EU Kenya Economic Partnership Agreement, and to the US under AGOA, extended to 31 December 2028.",
+      note: "Duty free access to the EU under the EU Kenya Economic Partnership Agreement, to the US under AGOA, extended to 31 December 2028, and zero tariff access to China since 1 May 2026.",
     },
     artisticInnovation: {
       title: "Creative skills, stronger businesses",
@@ -1003,7 +1101,7 @@ export const ventures: Venture[] = [
         tagline: "Women led businesses list and sell directly, keeping the margin",
         headline: "More customers, steadier income.",
         intro: [
-          "Women led businesses list and sell directly to buyers, keeping more of the margin instead of losing it to middlemen.",
+          "Women led businesses will be able to list and sell directly to buyers, keeping more of the margin instead of losing it to middlemen.",
           "Group selling lets small producers pool products to meet larger orders.",
           "Women can register interest in enterprise opportunities being developed with Fin Clean Tech in LPG distribution, improved cookstoves (ICS) and solar lighting.",
         ],
@@ -1042,10 +1140,10 @@ export const ventures: Venture[] = [
       {
         slug: "skills-and-mentorship",
         name: "Skills and Mentorship",
-        tagline: "AI guided micro learning, business coaching and a mentor network",
+        tagline: "Partner delivered learning, business coaching and a mentor network",
         headline: "Learning that fits a busy day.",
         intro: [
-          "Short lessons by phone and in groups on bookkeeping, pricing, marketing, product design and branding, digital payments and managing money, guided by AI so each woman gets what she needs next.",
+          "Short lessons by phone and in groups on bookkeeping, pricing, marketing, product design and branding, digital payments and managing money, through qualified training partners. The Foundation is the intended provider; automated personalisation is not a deployed service.",
           "Business coaching and a network of mentors who have built businesses themselves.",
         ],
         features: [
@@ -1057,51 +1155,6 @@ export const ventures: Venture[] = [
           "Content tested with women entrepreneurs before launch.",
           "Lessons in local languages where possible.",
           "Progress recognised through practical results, not attendance alone.",
-        ],
-      },
-      {
-        slug: "health-and-care-cover",
-        name: "Health and Care Cover",
-        tagline: "Low cost cover and telemedicine access through licensed partners",
-        headline: "Protection that keeps a business going.",
-        intro: [
-          "Affordable health and income cover, and access to telemedicine, offered through licensed insurers and partners and explained in plain language.",
-        ],
-        features: [
-          { title: "Health cover", text: "Protection for the entrepreneur and her family." },
-          { title: "Income cover", text: "Protection when illness or a shock stops the business." },
-          { title: "Telemedicine access", text: "Access to licensed clinicians by phone or video." },
-        ],
-        standards: [
-          "Cover only through licensed insurers.",
-          "The claims process explained before purchase.",
-          "No pressure selling.",
-        ],
-      },
-      {
-        slug: "women-health-femtech",
-        name: "SheRise Health: Women's Health and Femtech",
-        tagline: "A joint SheRise and HealthConnect venture for the health, wellbeing and reproductive health of women and girls",
-        headline: "Care for women, designed with women, from the first visit to the first 1,000 days.",
-        intro: [
-          "SheRise and HealthConnect are developing SheRise Health as a joint venture. SheRise brings the trust of women's groups, chamas and SACCOs. HealthConnect brings clinical pathways, community health worker tools and licensed clinicians to the model.",
-          "The model brings together private, low bandwidth reproductive health guidance in Swahili and English, maternal care support from pregnancy through a child's first 1,000 days, point of care screening through community health workers, and maternal mental wellbeing support.",
-          "Health support helps women stay well enough to keep trading. SheRise cover through licensed insurers helps protect a business from a health shock.",
-        ],
-        features: [
-          { title: "Private reproductive health guidance", text: "Plain language information and counselling by phone, SMS and WhatsApp, built for low literacy and low bandwidth, with handover to a licensed clinician." },
-          { title: "Maternal care continuum", text: "Reminders, check ins and remote follow up from antenatal care through the first 1,000 days of a child's life." },
-          { title: "Screening at the point of care", text: "The model equips community health workers for affordable screening, such as anaemia, with clear referral and follow up." },
-          { title: "Maternal mental wellbeing", text: "Culturally appropriate screening and psychosocial support, with referral to specialists when needed." },
-          { title: "Safety and protection", text: "Safe, confidential routes to information and referral to support services for women facing violence or abuse." },
-          { title: "Women control their data", text: "Consent first design, so each woman decides how her health information is collected, used and shared." },
-        ],
-        standards: [
-          "Every clinical pathway designed and reviewed by licensed clinicians, never a diagnosis by AI alone.",
-          "Safety by design, with data privacy, consent and user risk built in from the start.",
-          "Emergencies always directed to emergency services.",
-          "Cover only through licensed insurers and credit only through licensed lenders.",
-          "Services launch only after required approvals and partnerships are in place.",
         ],
       },
     ],
@@ -1197,10 +1250,11 @@ export const ventures: Venture[] = [
     },
     home: {
       eyebrow: "A Technophiles Conglomerate Africa venture",
-      title: "LPG distribution, improved cookstoves, solar lighting and clean water for underserved households.",
+      title: "Clean cooking, light and safe water that families can afford.",
       lead:
-        "Fin Clean Tech is developing LPG distribution alongside improved cookstoves (ICS), solar lighting and safe drinking water. Prime Sustainable is preparing funding access through licensed partners. SheRise is preparing funding access through licensed lenders and enterprise opportunities for women. These services launch once funding and required approvals are secured.",
+        "Cook with clean gas, light your home with solar and drink safe water, paying in small amounts as you use them. Fin Clean Tech is developing LPG distribution alongside improved cookstoves (ICS), solar lighting and safe drinking water, with funding access being prepared through Prime Sustainable, SheRise and their licensed partners. These services launch once funding and required approvals are secured.",
       status: PRE_LAUNCH + " Households, businesses, institutions and partners can register interest now.",
+      programmeValidation: founderFundedProgrammeValidation,
       focus: {
         title: "Customer demand awaiting financing",
         groups: [
@@ -1472,13 +1526,12 @@ export const ventures: Venture[] = [
     seo: {
       title: "Prime Sustainable | Fair credit and micro insurance for people without a credit file",
       description:
-        "Prime Sustainable is building behavioural credit scoring, a digital wallet, micro loans and micro insurance, delivered only under licence or through licensed partners. A Technophiles Conglomerate Africa venture.",
+        "Prime Sustainable is developing consent based credit records and referrals to licensed lenders and insurers, so producers with a real trading history can reach fair finance. A Technophiles Conglomerate Africa venture.",
     },
     home: {
       eyebrow: "A Technophiles Conglomerate Africa venture",
-      title: "Fair credit and micro insurance that help households and small producers absorb shocks.",
-      lead:
-        "Prime Sustainable is building credit and cover from real behaviour: scoring on how people already transact, a digital wallet, small loans that grow with good repayment, and simple insurance delivered where people already are. It is preparing funding support through licensed partners for Fin Clean Tech's LPG distribution, improved cookstoves (ICS) and solar lighting, alongside SheRise's funding access and women's enterprise opportunities.",
+      title: "Turning a record of honest trade into a fair chance at credit.",
+      lead: "Prime Sustainable is developing a consent based credit data and referral layer for Real Artisan and AgroEvolution, working with licensed lenders. In its first phase it is not a lender or a wallet. Lending decisions stay with the licensed partner, and no partnership or funded loan book is claimed as secured.",
       status:
         PRE_LAUNCH + " Prime Sustainable does not yet lend or sell insurance. Licensing comes before lending: credit is available in the model only under a licence or through a licensed lending partner, and cover only through licensed insurers. Individuals, businesses and partners can register interest now.",
       ctas: [
@@ -1539,7 +1592,7 @@ export const ventures: Venture[] = [
       record: [
         { value: "1M+", text: "pay as you go customers served across twelve countries in clean cooking" },
         { value: "USD 22M", text: "approximately, in revenue behind the twelve country clean cooking supply chain" },
-        { value: "USD 137M", text: "approximately, in programmes and transactions structured since 2018 with the World Bank Group and UN agencies" },
+        { value: "USD 137M", text: "approximately, in programmes and transactions structured since 2018 with the multilateral development institutions" },
         { value: "10,000+", text: "households reached with launched solutions, and 200+ direct last mile jobs created" },
       ],
     },
@@ -1551,7 +1604,7 @@ export const ventures: Venture[] = [
         headline: "Credit decisions based on real lives.",
         intro: [
           "With a person's consent, mobile money, marketplace and farm records are used to understand what they can comfortably repay. No bank account is required.",
-          "The engine also supplies credit decisions to partner platforms. It is designed for fair access and fair pricing, not more debt.",
+          "The proposed layer supplies permissioned records and referrals to licensed lenders, who make the credit decisions. It is designed for fair access, not an in house loan book.",
         ],
         features: [
           { title: "Consent first", text: "Data used only with the person's clear agreement." },
@@ -1562,26 +1615,6 @@ export const ventures: Venture[] = [
           "Compliance with data protection law, with registration at the ODPC.",
           "Regular checks for bias in scoring.",
           "No sale of personal data.",
-        ],
-      },
-      {
-        slug: "digital-wallet",
-        name: "Digital Wallet",
-        tagline: "One account for repayments, savings and payments to partner services",
-        headline: "One simple account for money in and out.",
-        intro: [
-          "One account for loan repayments, savings and payments to partner services, linked to mobile money.",
-          "The wallet runs only through an authorised payment partner, or under the authorisation the law requires.",
-        ],
-        features: [
-          { title: "Repayments", text: "Repay loans in small amounts as cash comes in." },
-          { title: "Savings", text: "Set money aside for school fees, stock or emergencies." },
-          { title: "Partner payments", text: "Pay partner services from one place." },
-        ],
-        standards: [
-          "Authorised payment partners only.",
-          "Fees shown clearly before any transaction.",
-          "Customer funds and data protected as the law requires.",
         ],
       },
       {
@@ -1676,7 +1709,7 @@ export const ventures: Venture[] = [
         "Embedded pay as you go finance into distribution for over one million customers in twelve countries.",
         "Supply chain behind approximately USD 22M in revenue in clean energy manufacturing.",
         "Designs blended, concessional and results based finance structures.",
-        "Structured approximately USD 137M in programmes with the World Bank Group and UN agencies.",
+        "Structured approximately USD 137M in programmes with the multilateral development institutions.",
         "Has led treasury and finance committees in clean energy manufacturing and artisan commerce.",
       ],
       hiring: [

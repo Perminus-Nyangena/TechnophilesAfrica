@@ -134,6 +134,41 @@
       "when": 1794391731471,
       "tag": "0018_scope_owner_role_checks_to_caller",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1798524651174,
+      "tag": "0019_product_reviews_and_privacy_fixes",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1798524661429,
+      "tag": "0020_product_reviews_policy_speed",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1798525490835,
+      "tag": "0021_bind_investor_interest_email_to_account",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1798526232026,
+      "tag": "0022_investor_alert_hourly_cap",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1798555222557,
+      "tag": "0023_scheduled_social_posts",
+      "breakpoints": true
     }
   ]
 }

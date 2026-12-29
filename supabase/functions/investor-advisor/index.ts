@@ -116,7 +116,8 @@ Deno.serve(async (req) => {
     const { interests, investor, submissionId } = await req.json();
     const name = typeof investor?.name === "string" ? investor.name.trim() : "";
     const email = typeof investor?.email === "string" ? investor.email.trim() : "";
-    if (!name || name.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || investor?.consent !== true || !/^[a-f0-9-]{36}$/.test(submissionId ?? "")) {
+    const emailValid = email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!name || name.length > 120 || !emailValid || investor?.consent !== true || !/^[a-f0-9-]{36}$/.test(submissionId ?? "")) {
       return json({ error: "Enter your name and email and consent to sending your enquiry." }, 400);
     }
     if (investor?.website) return json({ error: "Invalid submission." }, 400);

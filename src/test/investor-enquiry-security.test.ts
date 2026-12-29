@@ -28,3 +28,10 @@ describe("investor enquiry write isolation", () => {
     expect(await createSave(fetch)({})).toBe(false);
   });
 });
+describe("investor enquiry email validation", () => {
+  it("bounds the address length before testing its shape", () => {
+    const check = source.slice(source.indexOf("const emailValid"));
+    expect(check.indexOf("email.length <= 254")).toBeGreaterThanOrEqual(0);
+    expect(check.indexOf("email.length <= 254")).toBeLessThan(check.indexOf(".test(email)"));
+  });
+});

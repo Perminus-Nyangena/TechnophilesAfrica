@@ -45,9 +45,15 @@ Deno.serve(async req => {
     if (!approvedPreview(input.preview_token, opportunity.preview_token, opportunity.preview_expires_at)) return reply({ error: 'Preview this alert again before approving' }, 409);
     const gatewayKey = Deno.env.get('LOVABLE_API_KEY'); const gmailKey = Deno.env.get('GOOGLE_MAIL_API_KEY');
     if (!gatewayKey || !gmailKey) throw new Error('Gmail connection unavailable');
-    const { data: claimed, error: claimError } = await db.from('investor_opportunities').update({ preview_token: null, preview_expires_at: null, approved_at: new Date().toISOString() }).eq('id', input.id).eq('preview_token', input.preview_token).select('id').maybeSingle();
+    const { data: claim, error: claimError } = await db.rpc('claim_investor_alert_campaign', { p_owner_id: user.id, p_opportunity_id: input.id, p_preview_token: input.preview_token });
     if (claimError) throw claimError;
-    if (!claimed) return reply({ error: 'Approval already used; preview again' }, 409);
+    if (claim?.status === 'limited') {
+      const seconds = claim.retry_after_seconds;
+      return new Response(JSON.stringify({ error: `One investor alert campaign per rolling hour is allowed across all owner accounts. Try again in ${Math.ceil(seconds / 60)} minutes; preview the alert again before sending.`, retry_after_seconds: seconds }), { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Retry-After': String(seconds) } });
+    }
+    if (claim?.status === 'forbidden') return reply({ error: 'Owner access required' }, 403);
+    if (claim?.status === 'invalid_preview') return reply({ error: 'Approval already used or expired; preview again' }, 409);
+    if (claim?.status !== 'claimed') throw new Error('Alert sending safeguard unavailable');
     const { data: interests, error: interestsError } = await db.from('investor_interests').select('id,sectors,alerts_consent').eq('alerts_consent', true).overlaps('sectors', opportunity.sectors);
     if (interestsError) throw interestsError;
     let sent = 0; let skipped = 0; let failed = 0;

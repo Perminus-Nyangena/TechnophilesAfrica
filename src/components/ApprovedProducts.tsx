@@ -1,16 +1,19 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import ProductReviews from "@/components/ProductReviews";
+import { sellerReviewKey } from "@/lib/product-reviews";
 import { ventureName, type SellerProduct } from "@/lib/seller-products";
 
-/** Only rows the Technophiles team approved are readable by visitors (database rule). */
-export default function ApprovedProducts({ venture, title = "Approved products" }: { venture?: string; title?: string }) {
-  const [items, setItems] = useState<(SellerProduct & { url: string })[] | null>(null);
+type Listing = Pick<SellerProduct, "id" | "venture" | "name" | "description" | "price" | "payment_code">;
+
+/** Only rows the Technophiles team approved are readable by visitors, without seller contact details (database rule). */
+export default function ApprovedProducts({ venture, title = "Approved products", buyerPreview = false }: { venture?: string; title?: string; buyerPreview?: boolean }) {
+  const [items, setItems] = useState<(Listing & { url: string })[] | null>(null);
   useEffect(() => {
-    let q = supabase.from("seller_products").select("id,venture,name,description,price,image_path,payment_code,status").eq("status", "approved").order("reviewed_at", { ascending: false }).limit(48);
-    if (venture) q = q.eq("venture", venture);
+    const q = supabase.rpc("approved_seller_listings", venture ? { p_venture: venture } : {});
     void q.then(async ({ data }) => {
-      const rows = (data ?? []) as SellerProduct[];
+      const rows = (data ?? []) as Listing[];
       const res = rows.length ? await supabase.functions.invoke("approved-product-photos", { body: { ids: rows.map((r) => r.id) } }) : null;
       const urls: Record<string, string> = res?.data?.urls ?? {};
       setItems(rows.map((r) => ({ ...r, url: urls[r.id] ?? "" })));
@@ -22,7 +25,7 @@ export default function ApprovedProducts({ venture, title = "Approved products" 
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
         <div>
           <h2 id={`approved-${venture ?? "all"}`} className="font-heading text-2xl sm:text-3xl font-bold">{title}</h2>
-          <p className="text-sm text-muted-foreground mt-1">Every listing is automatically quality-checked and approved by the Technophiles team before it appears here.</p>
+          <p className="text-sm text-muted-foreground mt-1">Every listing is automatically quality checked and approved by the Technophiles team before it appears here.</p>
         </div>
         <Link to="/sell" className="inline-flex min-h-11 items-center justify-center rounded-full border border-primary px-5 text-sm font-semibold text-primary hover:bg-primary/10">Sell a product</Link>
       </div>
@@ -37,7 +40,9 @@ export default function ApprovedProducts({ venture, title = "Approved products" 
                 <h3 className="font-semibold leading-snug">{p.name}</h3>
                 <p className="text-xs text-muted-foreground line-clamp-3">{p.description}</p>
                 <p className="font-bold mt-auto">KES {p.price.toLocaleString()}</p>
-                {p.payment_code && <Link to={`/?pay=${encodeURIComponent(p.payment_code)}#payments`} className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary/90">Request to buy</Link>}
+                <ProductReviews productKey={sellerReviewKey(p.id)} productName={p.name} />
+                {buyerPreview && <Link to={`/${p.venture}/get-involved`} className="text-sm text-primary underline">Enquire about this product</Link>}
+                {p.payment_code && !buyerPreview && <Link to={`/?pay=${encodeURIComponent(p.payment_code)}#payments`} className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary/90">Request to buy</Link>}
               </div>
             </article>
           ))}

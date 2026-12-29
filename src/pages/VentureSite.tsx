@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { getPortfolio, asAt } from '@/data/institutional';
 import ApprovedProducts from "@/components/ApprovedProducts";
 import { isSellerVenture } from "@/lib/seller-products";
 import { Link, NavLink, Outlet, useParams, useOutletContext, useSearchParams, Navigate } from "react-router-dom";
@@ -15,6 +16,7 @@ import { ExportManufacturing, WhyUs } from '@/components/subsite/VentureSections
 import { Columns, Notice, StatusNote } from '@/components/group/presentation';
 import { FarmingCategoryBrowser } from '@/components/subsite/FarmingCategoryBrowser';
 import { AgroEvolutionMarket } from '@/components/subsite/AgroEvolutionMarket';
+import { AgroEvolutionPhotos } from '@/components/subsite/AgroEvolutionPhotos';
 type Item = string | Card;
 
 type Ctx = { v: Venture; base: string };
@@ -150,11 +152,13 @@ export function VentureHome() {
       <h1 className="font-heading font-extrabold text-3xl sm:text-5xl leading-tight max-w-3xl mb-5">{h.title}</h1>
       <p className="text-muted-foreground text-lg max-w-3xl leading-relaxed mb-6">{h.lead}</p>
       <div className="max-w-3xl"><StatusNote>{h.status}</StatusNote></div>
+      {h.programmeValidation && <p className="max-w-3xl text-sm sm:text-[0.95rem] font-medium leading-relaxed mt-4">{h.programmeValidation}</p>}
       {h.safetyNotice && <p role="note" className="rounded-lg border border-destructive/40 bg-destructive/5 px-4 py-3 text-sm max-w-3xl mb-3">{h.safetyNotice}</p>}
       <div className="flex flex-col sm:flex-row gap-3 mt-6">{h.ctas.map((c,i)=><Button key={c.to} asChild size="lg" variant={i?'outline':'default'} className="rounded-full h-auto min-h-12 py-3 whitespace-normal"><Link to={c.to}>{c.label}</Link></Button>)}</div>
     </section>
+    {getPortfolio(v.slug) && <Section title="Where this venture stands"><StatusNote label={getPortfolio(v.slug)!.role}>In development, as at {asAt}. Next gate: {getPortfolio(v.slug)!.gate} Capital that fits: {getPortfolio(v.slug)!.capital}</StatusNote></Section>}
     {h.focus && <Section title={h.focus.title}>{v.slug === 'agroevolution' ? <><Columns groups={h.focus.groups.slice(0, 1)} /><div className="mt-8"><FarmingCategoryBrowser /></div></> : <Columns groups={h.focus.groups}/>}<p className="text-sm text-muted-foreground mt-6">{h.focus.note}</p></Section>}
-    {v.slug === 'agroevolution' && <><AgroEvolutionMarket base={base} /><div className="pb-10"><Button asChild size="lg"><Link to={`${base}/market`}>Open AgroEvolution Market</Link></Button> <Button asChild size="lg" variant="outline" className="mt-3 sm:mt-0 sm:ml-3"><Link to="/agroevolution/processing">Visit AgroEvolution Processing</Link></Button></div></>}
+    {v.slug === 'agroevolution' && <><AgroEvolutionPhotos /><AgroEvolutionMarket base={base} /><div className="pb-10"><Button asChild size="lg"><Link to={`${base}/market`}>Open AgroEvolution Market</Link></Button> <Button asChild size="lg" variant="outline" className="mt-3 sm:mt-0 sm:ml-3"><Link to="/agroevolution/processing">Visit AgroEvolution Processing</Link></Button></div></>}
     <Section title={h.problemTitle} text={h.problemText}><Cards items={h.problems}/></Section>
     <Section title={h.offeringsTitle} text={h.offeringsText}><OfferingCards v={v} base={base}/><p className="text-sm text-muted-foreground mt-6">{h.offeringsNote}</p></Section>
     <Section title={h.stepsTitle}><Cards items={h.steps} numbered/></Section>
@@ -183,6 +187,8 @@ export function VentureService() {
   const idx = v.offerings.findIndex((s) => s.slug === service);
   const s = v.offerings[idx];
   usePageMeta(s ? `${s.name} | ${v.name}` : v.name, s ? s.tagline : v.home.lead);
+  if (v.slug === "sherise" && ["women-health-femtech", "health-and-care-cover"].includes(service)) return <Navigate replace to="/healthconnect/solutions/women-health-femtech" />;
+  if (v.slug === "prime-sustainable" && service === "digital-wallet") return <Navigate replace to="/prime-sustainable/solutions/credit-engine" />;
   if (!s) return <Navigate replace to={`${base}/solutions`} />;
   const prev = v.offerings[idx - 1], next = v.offerings[idx + 1];
   return (
@@ -283,5 +289,5 @@ export function VentureMarket() {
   const { v, base } = useV();
   usePageMeta(`Market | ${v.name}`, 'Browse the AgroEvolution market of farm inputs, machinery, tools, equipment and services.');
   if (v.slug !== 'agroevolution') return <Navigate replace to={base} />;
-  return <AgroEvolutionMarket base={base} />;
+  return <AgroEvolutionMarket base={base} standalone />;
 }

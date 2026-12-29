@@ -1,72 +1,13 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { isConsentRequiredRegion, updateConsent, STORAGE_KEY } from "@/lib/ad-consent";
-
-/**
- * Advertising-consent banner, shown only to visitors in regions that require
- * consent (Europe, UK, Switzerland, Quebec) who have not chosen yet. Accept
- * and Reject are equally easy; the choice persists and can be changed later
- * via the "Cookie settings" link in the footer.
- */
-export default function ConsentBanner() {
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    if (localStorage.getItem(STORAGE_KEY) === null) {
-      void isConsentRequiredRegion().then((required) => {
-        if (!cancelled && required && localStorage.getItem(STORAGE_KEY) === null) setOpen(true);
-      });
-    }
-    const reopen = () => setOpen(true);
-    window.addEventListener("open-cookie-settings", reopen);
-    return () => {
-      cancelled = true;
-      window.removeEventListener("open-cookie-settings", reopen);
-    };
-  }, []);
-
-  const choose = (decision: "granted" | "denied") => {
-    localStorage.setItem(STORAGE_KEY, decision);
-    updateConsent(decision);
-    setOpen(false);
-  };
-
-  if (!open) return null;
-
-  return (
-    <div
-      role="dialog"
-      aria-modal="false"
-      aria-label="Cookie and advertising consent"
-      className="fixed inset-x-0 bottom-0 z-50 p-3 sm:p-5"
-    >
-      <div className="mx-auto max-w-2xl rounded-xl border border-border bg-card p-5 shadow-xl">
-        <p className="text-[0.9rem] text-foreground leading-relaxed">
-          We use cookies and similar technology to measure how our advertising performs. You can accept or reject this;
-          the site works the same either way. See our{" "}
-          <Link to="/privacy" className="font-semibold text-primary underline underline-offset-4">
-            privacy notice
-          </Link>
-          .
-        </p>
-        <div className="mt-4 flex flex-col sm:flex-row gap-2.5">
-          <button
-            type="button"
-            onClick={() => choose("granted")}
-            className="flex-1 rounded-lg bg-primary px-5 py-3 text-[0.9rem] font-semibold text-primary-foreground hover:opacity-90 transition-opacity"
-          >
-            Accept
-          </button>
-          <button
-            type="button"
-            onClick={() => choose("denied")}
-            className="flex-1 rounded-lg border border-border bg-secondary px-5 py-3 text-[0.9rem] font-semibold text-foreground hover:border-primary transition-colors"
-          >
-            Reject
-          </button>
-        </div>
-      </div>
-    </div>
-  );
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { needsAnswer, readChoice, saveChoices, onConsentChange, type Choice } from '@/lib/consent';
+import { loadGoogleAds } from '@/lib/ad-consent';
+export default function ConsentBanner(){
+ const [open,setOpen]=useState(false);const [settings,setSettings]=useState(false);
+ const [analytics,setAnalytics]=useState(false);const [advertising,setAdvertising]=useState(false);
+ const gpc=(navigator as Navigator&{globalPrivacyControl?:boolean}).globalPrivacyControl===true;
+ useEffect(()=>{let active=true;void needsAnswer(['analytics','advertising']).then(v=>{if(active)setOpen(v);});const reopen=()=>{setAnalytics(readChoice('analytics')==='granted');setAdvertising(readChoice('advertising')==='granted');setSettings(true);setOpen(true);};window.addEventListener('open-cookie-settings',reopen);const unsubscribe=onConsentChange(()=>{void loadGoogleAds();});return()=>{active=false;unsubscribe();window.removeEventListener('open-cookie-settings',reopen);};},[]);
+ const choose=(a:Choice,b:Choice)=>{saveChoices({analytics:a,advertising:b});setOpen(false);setSettings(false);};
+ if(!open)return null;
+ return <div role="dialog" aria-modal="false" aria-label="Cookie settings" className="fixed inset-x-0 bottom-0 z-50 p-3 sm:p-5"><div className="mx-auto max-w-2xl rounded-xl border border-border bg-card p-5 shadow-xl"><h2 className="font-heading text-lg font-semibold mb-3">Your privacy choices</h2><p className="text-sm text-muted-foreground leading-relaxed">We count visits without identifying you. If you accept analytics, we also measure clicks. Advertising cookies help measure our advertising. This helps us improve the site and measure our advertising. See our <Link to="/privacy" className="text-primary underline">privacy notice</Link>.</p>{settings?<><div className="mt-4 space-y-4 text-sm"><p>Necessary: always on</p><label className="flex justify-between gap-4">Analytics, provided by Lovable<input type="checkbox" checked={!gpc&&analytics} disabled={gpc} onChange={e=>setAnalytics(e.target.checked)}/></label><label className="flex justify-between gap-4">Advertising, provided by Google<input type="checkbox" checked={!gpc&&advertising} disabled={gpc} onChange={e=>setAdvertising(e.target.checked)}/></label>{gpc&&<p>Your browser’s privacy signal applies.</p>}</div><button onClick={()=>choose(analytics?'granted':'denied',advertising?'granted':'denied')} className="mt-5 rounded-lg bg-primary text-primary-foreground font-semibold px-5 py-3 text-sm">Save choices</button></>:<div className="mt-4 flex flex-wrap gap-3"><button onClick={()=>choose('denied','denied')} className="flex-1 rounded-lg bg-secondary text-foreground font-semibold px-5 py-3 text-sm">Reject all</button><button onClick={()=>choose('granted','granted')} className="flex-1 rounded-lg bg-secondary text-foreground font-semibold px-5 py-3 text-sm">Accept all</button><button onClick={()=>setSettings(true)} className="w-full text-sm text-primary underline">Cookie settings</button></div>}</div></div>;
 }

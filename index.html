@@ -3,24 +3,82 @@
   <head>
     <meta charset="UTF-8" />
     <script>
-      window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-      gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});
-      gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH','CA-QC']});
+(function () {
+  var target = "cookie_consent_advertising";
+  var answers = { granted: ["granted", "accepted", "true"], denied: ["denied", "declined", "rejected", "false"] };
+  if (!target) return;
+  try {
+    var legacy = (localStorage.getItem("cookie_consent") || "").toLowerCase();
+    var choice =
+      answers.granted.indexOf(legacy) >= 0 ? "granted" : answers.denied.indexOf(legacy) >= 0 ? "denied" : null;
+    if (!choice) return;
+    if (localStorage.getItem(target) === null) {
+      localStorage.setItem(target, JSON.stringify({ choice: choice, at: Date.now() }));
+    }
+  } catch (e) {}
+})();
+window.consentAskEverywhere = true;
+window.dataLayer = window.dataLayer || [];
+function gtag() {
+  dataLayer.push(arguments);
+}
+var outsideConsentRegions = window.consentAskEverywhere === true ? "denied" : "granted";
+gtag("consent", "default", {
+  analytics_storage: outsideConsentRegions,
+  ad_storage: outsideConsentRegions,
+  ad_user_data: outsideConsentRegions,
+  ad_personalization: outsideConsentRegions,
+});
+gtag("consent", "default", {
+  analytics_storage: "denied",
+  ad_storage: "denied",
+  ad_user_data: "denied",
+  ad_personalization: "denied",
+  wait_for_update: 500,
+  region:
+    "AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE,IS,LI,NO,GB,CH,RE,GP,MQ,GF,YT,MF,AX,CA-QC".split(
+      ",",
+    ),
+});
+(function () {
+  var signals = {
+    analytics: ["analytics_storage"],
+    advertising: ["ad_storage", "ad_user_data", "ad_personalization"],
+  };
+  for (var purpose in signals) {
+    var choice = null;
+    try {
+      var saved = JSON.parse(localStorage.getItem("cookie_consent_" + purpose) || "null");
+      if (
+        saved &&
+        (saved.choice === "denied" || (saved.choice === "granted" && Date.now() - saved.at < 365 * 86400000))
+      ) {
+        choice = saved.choice;
+      }
+    } catch (e) {}
+    if (navigator.globalPrivacyControl === true) choice = "denied";
+    if (!choice) continue;
+    var update = {};
+    signals[purpose].forEach(function (signal) {
+      update[signal] = choice;
+    });
+    gtag("consent", "update", update);
+  }
+})();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/favicon.png" type="image/png" />
-    <title>Technophiles Conglomerate: Africa's Integrated Digital Ecosystem</title>
-    <meta name="description" content="Technophiles Conglomerate Africa is building seven ventures across agriculture, artisan commerce, circular economy, women's enterprise, health, clean infrastructure and inclusive finance, with three group arms: Technophiles Advisory, Fundi Africa Foundation and YouthRise.">
-    <link rel="canonical" href="https://technophilesafrica.com/" />
+    <title>Technophiles: Building the Businesses That Get Africa’s Producers Paid</title>
+    <meta name="description" content="Technophiles Conglomerate Africa builds and backs transaction led businesses for Africa’s producers. We start with verified customer workflows, prove the economics, then scale what works.">
     <meta property="og:url" content="https://technophilesafrica.com/" />
     <meta name="author" content="Technophiles Conglomerate" />
     <meta name="google-site-verification" content="llxTY-TygzFui4UqumByvUypA9IqvMQmRq895yhNHLw" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta property="og:title" content="Technophiles Conglomerate: Africa's Integrated Digital Ecosystem">
-    <meta name="twitter:title" content="Technophiles Conglomerate: Africa's Integrated Digital Ecosystem">
-    <meta property="og:description" content="Technophiles Conglomerate Africa is building seven ventures across agriculture, artisan commerce, circular economy, women's enterprise, health, clean infrastructure and inclusive finance, with three group arms: Technophiles Advisory, Fundi Africa Foundation and YouthRise.">
-    <meta name="twitter:description" content="Technophiles Conglomerate Africa is building seven ventures across agriculture, artisan commerce, circular economy, women's enterprise, health, clean infrastructure and inclusive finance, with three group arms: Technophiles Advisory, Fundi Africa Foundation and YouthRise.">
+    <meta property="og:title" content="Technophiles: Building the Businesses That Get Africa’s Producers Paid">
+    <meta name="twitter:title" content="Technophiles: Building the Businesses That Get Africa’s Producers Paid">
+    <meta property="og:description" content="Technophiles Conglomerate Africa builds and backs transaction led businesses for Africa’s producers. We start with verified customer workflows, prove the economics, then scale what works.">
+    <meta name="twitter:description" content="Technophiles Conglomerate Africa builds and backs transaction led businesses for Africa’s producers. We start with verified customer workflows, prove the economics, then scale what works.">
   </head>
 
   <body>

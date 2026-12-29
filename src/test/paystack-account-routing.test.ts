@@ -45,18 +45,23 @@ describe('account-aware payment notifications', () => {
     let handler: ((req: Request) => Promise<Response>) | undefined;
     const settle = fails ? vi.fn().mockRejectedValue(new Error('save failed')) : vi.fn().mockResolvedValue({ status: 'pending', found: true });
     new Function('Deno', 'cors', 'paystackKey', 'connectedPaystackReady', 'isConnectedPaystackReference', 'settlePayment', 'crypto', webhookSource)(
-      { serve: (fn: (req: Request) => Promise<Response>) => { handler = fn; } }, {}, () => 'legacy-test', () => true, (ref: string) => ref.startsWith('TCA-PC-'), settle, crypto,
+      { env: { get: () => 'webhook-key' }, serve: (fn: (req: Request) => Promise<Response>) => { handler = fn; } }, {}, () => 'legacy-test', () => true, (ref: string) => ref.startsWith('TCA-PC-'), settle, crypto,
     );
-    return { settle, invoke: (body: string) => {
+    return { settle, invoke: (body: string, key = 'webhook-key') => {
       if (!handler) throw new Error('Missing webhook handler');
-      return handler(new Request('https://example.invalid', { method: 'POST', body }));
+      return handler(new Request(`https://example.invalid?key=${key}`, { method: 'POST', body }));
     } };
   }
   const event = (reference: string) => JSON.stringify({ event: 'charge.success', data: { reference, amount: 1, status: 'success' } });
-  it('treats new-account notifications as hints and invokes server verification', async () => {
+  it('verifies new-account notifications that arrive on the private address', async () => {
     const h = webhook();
     expect((await h.invoke(event('TCA-PC-NEW-1234'))).status).toBe(200);
     expect(h.settle).toHaveBeenCalledWith('TCA-PC-NEW-1234');
+  });
+  it.each(['', 'wrong-key-00'])('refuses new-account notifications without the private key: %j', async key => {
+    const h = webhook();
+    expect((await h.invoke(event('TCA-PC-NEW-1234'), key)).status).toBe(401);
+    expect(h.settle).not.toHaveBeenCalled();
   });
   it('still requires the original signature for old-account references', async () => {
     const h = webhook();

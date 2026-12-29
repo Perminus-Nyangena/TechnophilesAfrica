@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { MAX_PHOTO_BYTES, PHOTO_TYPES, SELLER_VENTURES, validateProduct, ventureName, withPhotoUrls, type SellerProduct } from "@/lib/seller-products";
+import { MAX_PHOTO_BYTES, PHOTO_TYPES, SELLER_VENTURES, validateProduct, releasePhotoUrls, ventureName, withPhotoUrls, type SellerProduct } from "@/lib/seller-products";
 
 const STATUS: Record<string, string> = { pending: "Waiting for Technophiles review", approved: "Approved: visible to customers", rejected: "Not approved" };
 
@@ -22,7 +22,8 @@ function SellForm() {
     const { data: u } = await supabase.auth.getUser();
     if (!u.user) return;
     const { data } = await supabase.from("seller_products").select("*").eq("seller_id", u.user.id).order("created_at", { ascending: false });
-    setMine(await withPhotoUrls((data ?? []) as unknown as SellerProduct[]));
+    const next = await withPhotoUrls((data ?? []) as unknown as SellerProduct[]);
+    setMine((previous) => { releasePhotoUrls(previous); return next; });
   };
   useEffect(() => { void load(); }, []);
 

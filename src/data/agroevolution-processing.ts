@@ -8,6 +8,7 @@ export const agpNav = [
   { slug: 'export-products', label: 'Export Products' },
   { slug: 'healthy-living-foods', label: 'Healthy Living Foods' },
   { slug: 'insect-protein', label: 'Insect Protein' },
+  { slug: 'value-addition-factory', label: 'Value Addition Factory' },
   { slug: 'values', label: 'Our Values' },
   { slug: 'buyers', label: 'For Buyers' },
   { slug: 'farmers', label: 'Our Farmers' },
@@ -18,30 +19,35 @@ export const agpNav = [
 ] as const;
 
 export const agpMeta: Record<string, [string, string]> = {
-  '': ['Natural Dried Mango and Vegetable Ingredients from Kenya | AgroEvolution', 'Natural dried mango, dried banana and onion and tomato powders made in Kenya from fairly sourced harvests. Request samples today.'],
-  'export-products': ['Dried Mango, Dried Banana and Vegetable Powders | AgroEvolution', 'No added sugar dried mango, dried banana, and onion and tomato flakes and powders. Traceable, natural, made in Kenya.'],
-  buyers: ['Wholesale Dried Fruit Supplier in Kenya | AgroEvolution', 'Bulk and private label dried fruit and vegetable ingredients from Kenya, with duty free access to the EU and China.'],
-  farmers: ['Sell Your Mango, Banana, Onion and Tomato | AgroEvolution', 'Fair prices agreed before harvest, collection near your farm and mobile money payment within 7 days.'],
-  'healthy-living-foods': ['Plant Based, Caffeine Free Foods Made in Kenya | AgroEvolution', 'Whole grain porridge, plant proteins, nut butters and caffeine free drinks for families, schools and hospitals.'],
-  'insect-protein': ['Black Soldier Fly Feed and Frass Fertiliser in Kenya | AgroEvolution', 'Local insect protein for poultry, pig and fish feed, organic frass fertiliser and cricket protein.'],
-  invest: ['Invest in Kenyan Agro Processing | AgroEvolution', 'Partner with a Kenyan export processor turning surplus harvests into value added exports.'],
-  values: ['Our Values | AgroEvolution Processing', 'Guided by Biblical health principles.'],
-  impact: ['Impact | AgroEvolution Processing', 'More value stays in Kenya.'],
-  quality: ['Quality and Food Safety | AgroEvolution Processing', 'Safe, consistent, traceable.'],
-  contact: ['Contact | AgroEvolution Processing', 'Whether you buy dried fruit, grow it or want to invest in it, we would like to hear from you.'],
+  '': ['Food Processing and Kenyan Coffee: AgroEvolution Processing', 'In development: dried fruit, vegetable ingredients and a value addition factory for Kenyan coffee, bulk macadamia nuts and cashews in Kenya.'],
+  'export-products': ['Dried Mango and Vegetable Ingredients: AgroEvolution Processing', 'In development: no added sugar dried mango and banana, onion and tomato flakes and powders, with traceable sourcing for export from Kenya.'],
+  buyers: ['Bulk Food Ingredients in Kenya: AgroEvolution Processing', 'In development: bulk and private label dried fruit and vegetable ingredients from Kenya. Buyers and cashew suppliers can enquire about the planned processing arm.'],
+  farmers: ['Farmer Sourcing in Kenya: AgroEvolution Processing', 'In development: fair sourcing of mango, banana, onion and tomato across Nyanza, Rift Valley and Western Kenya. Register farmer or farmer group interest.'],
+  'healthy-living-foods': ['Plant Based Foods in Kenya: AgroEvolution Processing', 'In development: whole grain porridge, plant proteins, nut butters and caffeine free drinks for families, schools and hospitals.'],
+  'insect-protein': ['Insect Protein and Frass Fertiliser: AgroEvolution Processing', 'In development: black soldier fly protein for poultry, pig and fish feed, organic frass fertiliser and cricket protein in Kenya.'],
+  'value-addition-factory': ['Macadamia Processing and Coffee Roastery in Kenya: AgroEvolution', 'In development: a value addition factory for Kenyan coffee, bulk macadamia nuts, cashews and groundnuts, from roasting to packed foods.'],
+  invest: ['Invest in Food Processing in Kenya: AgroEvolution Processing', 'In development: partner with AgroEvolution Processing on dried fruit, plant based foods, insect protein and value addition for Kenyan harvests.'],
+  values: ['Our Values: AgroEvolution Processing', 'In development: Kenyan food processing guided by Biblical health principles and fair sourcing.'],
+  impact: ['Local Food Processing Impact: AgroEvolution Processing', 'In development: preparing to retain more harvest value in Kenya through food processing and farmer sourcing.'],
+  quality: ['Food Safety and Quality in Kenya: AgroEvolution Processing', 'In development: preparing safe, consistent and traceable food processing in Kenya. Explore the planned quality approach.'],
+  contact: ['Food Processing Enquiries: AgroEvolution Processing', 'In development: contact AgroEvolution Processing about dried fruit, Kenyan coffee, nuts, farmer sourcing and investment partnerships.'],
 };
 
 export const agpHome = {
   headline: 'Kenya grows it. We add the value.',
-  sub: 'AgroEvolution Processing turns Kenyan harvests into natural dried fruit for the world, wholesome plant based foods for Kenyan families and institutions, and insect protein that turns waste into feed and fertiliser. Fair to farmers, honest in every claim, and guided by Biblical health principles.',
+  sub: 'AgroEvolution Processing is being built to turn Kenyan harvests into natural dried fruit for the world, wholesome plant based foods for Kenyan families and institutions, and insect protein that turns waste into feed and fertiliser. Fair to farmers, honest in every claim, and guided by Biblical health principles.',
   problem: 'Kenya grows some of the finest fruit in Africa, yet up to 45 percent of its mangoes can be lost before they reach a buyer. We are changing that, one harvest at a time.',
   divisions: [
-    { slug: 'export-products', title: 'Export Value Addition', text: 'Natural dried mango and banana with no added sugar, and onion and tomato powders, made in a solar powered food grade plant and exported to Europe, the Gulf and China.' },
+    { slug: 'export-products', title: 'Export Value Addition', text: 'Natural dried mango and banana with no added sugar, and onion and tomato powders, to be made in a solar powered, food grade plant for buyers in Europe, the Gulf and China.' },
     { slug: 'healthy-living-foods', title: 'Healthy Living Foods', text: 'Whole grain porridge and cereals, plant proteins, nut butters and caffeine free drinks for families, schools, hospitals and wellness centres.' },
     { slug: 'insect-protein', title: 'Insect Protein', text: 'Black soldier fly larvae feed and frass fertiliser grown on fruit and vegetable waste, and cricket protein for food makers.' },
   ],
+  factory: {
+    title: 'Value Addition Factory',
+    text: 'Low to high grade processing of packed foods: roasting, shelling, grinding and packaging nuts, seeds and coffee, and pastes, oils, extracts and flavour bases for food makers.',
+  },
   promise: 'We buy directly from smallholder farmers and groups at fair, forward agreed prices and pay by mobile money. We make whole, wholesome food. We never make or sell alcohol, tobacco or caffeinated drinks, and we rest on the Sabbath.',
-  numbers: ['650,000 tonnes of mango grown in Kenya every year', 'Duty free access to the European Union, China and the United States', 'No added sugar. Nothing artificial.'],
+  numbers: ['About 650,000 tonnes of mango grown in Kenya every year', 'Duty free access to the European Union, China and the United States', 'No added sugar. Nothing artificial.'],
   closing: 'Now taking sample requests and forward orders for the 2027 season.',
   steps: ['Contract', 'Collect', 'Dry', 'Pack', 'Ship'],
 };
@@ -77,10 +83,27 @@ export const agpInsect = {
   headline: 'Turning waste into protein and fertile soil.',
   intro: 'Black soldier fly larvae turn fruit and vegetable waste into high protein feed in about two weeks. What they leave behind becomes a rich organic fertiliser. Nothing is wasted.',
   livestock: [['Dried larvae and larvae meal', 'a local protein for poultry, pigs and fish that can replace part of the fishmeal and soya in feed.'], ['Frass fertiliser', 'an organic soil improver for vegetables, fruit trees and field crops, available through AgroEvolution agents.']],
-  food: [['Cricket and grasshopper powder', 'a protein rich ingredient for flour, porridge and baking, produced by trained women and youth groups and processed to Kenyan edible insect standards.']],
+  food: [['Cricket and grasshopper powder', 'a protein rich ingredient for flour, porridge and baking for food makers in Kenya and the region, produced by trained women and youth groups and processed to Kenyan edible insect standards.']],
   clean: 'Crickets, locusts and grasshoppers are among the insects that Leviticus 11:22 lists as clean to eat. Our larvae are produced for animal feed only.',
   allergy: 'People allergic to shellfish may also react to insect products.',
   grow: 'Women and youth groups can join our cricket outgrower network with a starter kit, training and a guaranteed buyer.',
+};
+
+export const agpFactory = {
+  headline: 'A value addition factory for packed foods',
+  lead: 'AgroEvolution Processing is building a value addition factory for low to high grade processing of packed foods. The same plant can clean and dry whole harvests, roast and grind nuts, seeds and coffee, and turn them into pastes, oils, extracts and flavour bases for food makers.',
+  grades: [
+    ['Low grade processing', 'cleaning, sorting, grading, drying and packing whole produce for wholesale, export and institutional buyers.'],
+    ['Medium grade processing', 'roasting, shelling, grinding and milling into flours, grits, mixes and retail packs.'],
+    ['High grade processing', 'pastes, oils, extracts and flavour bases for food and beverage manufacturers, and private label retail packs.'],
+  ] as [string, string][],
+  groupings: [
+    { title: 'Roastery', best: 'Best for a processing facility or brand', text: 'A roastery is a facility dedicated to thermal roasting, shelling, grinding and packaging of nuts, seeds and coffee beans. Consumers associate the word with coffee, but industrial roasteries routinely process peanuts, cashews, macadamia and coffee on shared roasting, cooling and packaging lines.' },
+    { title: 'Agri Commodities', best: 'Best for trade, business to business supply chains, and corporate naming', text: 'In international trade, agribusiness and industrial processing, macadamia, cashews, groundnuts and coffee are grouped together as agri commodities, or softs on commodity exchanges. They are high value, non perishable, dry agricultural raw materials processed for export and retail.' },
+    { title: 'Botanicals', best: 'Best for food ingredient and flavour extraction manufacturing', text: 'When nuts and coffee are processed into pastes, oils, flours, extracts or flavour bases for food and beverage manufacturers, ingredient suppliers categorise them under botanicals.' },
+    { title: 'Dry Goods', best: 'Best for warehousing, logistics, and facility zoning', text: 'In supply chain operations and food safety certification such as HACCP, all nuts and coffee beans fall into the single handling category of dry goods. They are shelf stable, low moisture crops processed without cold chain infrastructure.' },
+  ],
+  note: 'The factory is in development. Line capacities, grades and the products that will run on each line are confirmed with buyers and partners as the plant is equipped. Coffee roasting and nut processing each need their own licence in Kenya, under the Coffee Act 2026 and the nuts and oil crops regulations, and those lines start only once the licences are in place.',
 };
 
 export const agpValues = [
@@ -94,7 +117,7 @@ export const agpValues = [
 export const agpBuyers = {
   headline: 'A reliable Kenyan source for natural dried fruit and vegetable ingredients.',
   lead: 'We work with dried fruit packers, private label brands, importers, retailers and food manufacturers. Tell us what you need and we will match the cut, moisture, packing and schedule to your specification.',
-  why: [['Traceable to the farm', 'every carton carries a batch code linked to farmer, location and harvest date.'], ['Natural', 'no added sugar, sulphites or preservatives in our core range.'], ['Trade ready', 'duty free access to the European Union and China, and to the United States under AGOA.'], ['Run by operators', 'our leadership has run manufacturing plants and export supply chains across Africa for more than twenty years.']],
+  why: [['Traceable to the farm', 'every carton carries a batch code linked to farmer, location and harvest date.'], ['Natural', 'no added sugar, sulphites or preservatives in our core range.'], ['Trade ready', 'duty free access to the European Union, zero tariff access to China since 1 May 2026, and duty free access to the United States under AGOA, extended to 31 December 2028. Shipments to China also need the plant registered with Chinese customs, which we will complete before the first consignment.'], ['Run by operators', 'our leadership has run manufacturing plants and export supply chains across Africa for more than twenty years.']],
   steps: ['Request samples and specification sheets.', 'Agree specification, price, Incoterms and schedule.', 'Place a trial order from 500 kg, then move to container loads.', 'Receive pre shipment quality documents with every consignment.'],
 };
 
@@ -119,8 +142,8 @@ export const agpFunding = { amountUsd: 850_000, overlap: 'unconfirmed' } as cons
 
 export const agpInvest = {
   headline: "Build Kenya's value addition story with us.",
-  lead: `AgroEvolution Processing is the export manufacturing arm of AgroEvolution, a venture of Technophiles Conglomerate Africa. We are raising USD ${agpFunding.amountUsd.toLocaleString('en-US')}, combining equity with concessional debt and grant funding, to equip our plants and launch all three divisions.`,
-  why: ['Supply secured through an existing farmer network that has traded with us since 2024.', 'Tangible assets, export revenue in hard currency, and a clear plan to profit from year 2.', 'Measurable impact on farm incomes, jobs for women and youth, and food loss.', 'Three revenue streams: export income in hard currency, a loyal home market for healthy foods, and a circular insect business.', 'Room to grow into avocado oil.'],
+  lead: `AgroEvolution Processing is the export manufacturing arm of AgroEvolution, a venture of Technophiles Conglomerate Africa. We are raising USD ${agpFunding.amountUsd.toLocaleString('en-US')}, as a phased project, prioritising grants, concessional debt and equipment finance. The first module must be fundable on its own; equity terms follow validated costs and offtake.`,
+  why: ['The Founder’s existing offline farmer relationships provide a starting point for sourcing; processing supply contracts still need validation.', 'A tangible asset model with planned export revenue. Profitability remains a projection, not an achieved result.', 'Measurable impact on farm incomes, jobs for women and youth, and food loss.', 'Three revenue streams: export income in hard currency, a loyal home market for healthy foods, and a circular insect business.', 'Room to grow into avocado oil.'],
   also: 'We also welcome development partners, challenge funds, equipment suppliers and county governments who share our goals.',
 };
 
@@ -130,7 +153,7 @@ export const agpFaq: [string, string][] = [
   ['Do you add sugar to your dried mango?', 'No. Our core range has no added sugar, sulphites or preservatives. If you need a sweetened or infused product for your brand, talk to us.'],
   ['Can I get samples?', 'Yes. Request samples through the buyers page and we will send them with specification sheets.'],
   ['What is your minimum order?', 'Trial orders start from 500 kg. Regular orders are shipped in container loads.'],
-  ['Which markets can you ship to?', 'We serve buyers in Kenya and across Africa, and we export to Europe, the Gulf and China. Kenya has duty free access to the European Union and China, and to the United States under AGOA.'],
+  ['Which markets can you ship to?', 'We are preparing to supply buyers in Kenya and across Africa, Europe, the Gulf and China. Kenya has duty free access to the European Union, zero tariff access to China since 1 May 2026, and duty free access to the United States under AGOA, extended to 31 December 2028. For China, dried fruit plants must also be registered with Chinese customs, and we will complete this before shipping there.'],
   ['Can you make private label products?', 'Yes. We can pack in your branding for retail, subject to agreed minimum volumes.'],
   ['How do farmers join?', 'Farmers and groups can register through the farmers page, by phone or WhatsApp, or through any AgroEvolution agent.'],
   ['Are your Healthy Living Foods vegetarian?', 'Yes. Every Healthy Living product is plant based, caffeine free and made without insect ingredients, in a room used only for that range.'],

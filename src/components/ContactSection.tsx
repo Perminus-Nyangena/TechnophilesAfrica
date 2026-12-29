@@ -51,17 +51,17 @@ export default function ContactSection() {
               <span className="w-5 h-px bg-primary" /> Get In Touch
             </div>
             <h2 className="font-heading h-section mb-6">
-              Ready to Build Africa's Digital Future Together?
+              Tell us what you are trying to get done.
             </h2>
             <p className="text-foreground/55 max-w-[580px] leading-relaxed text-[0.95rem] mb-8">
-              Whether you're an investor, seller, buyer, or partner, Technophiles is being built to connect you with Africa's next economic chapter.
+              Whether you are an investor, a buyer, a producer or a client, choose the route that fits and tell us a little about what you need.
             </p>
             <div className="grid grid-cols-2 gap-px bg-border border border-border mb-10">
               {[
-                { label: "Investors", action: "Invest Now", topic: "Investor enquiry" as const },
-                { label: "Sellers", action: "Become a Seller", topic: "Seller enquiry" as const },
-                { label: "Partners", action: "Start a partnership", topic: "Partnership enquiry" as const },
-                { label: "Clients", action: "Engage Advisory", topic: "Advisory enquiry" as const },
+                { label: "Investors", action: "Request the investor pack", topic: "Investor enquiry" as const },
+                { label: "Producers and sellers", action: "Join the pilot", topic: "Seller enquiry" as const },
+                { label: "Buyers and partners", action: "Become an anchor buyer", topic: "Partnership enquiry" as const },
+                { label: "Advisory clients", action: "Brief our Advisory team", topic: "Advisory enquiry" as const },
               ].map((p, i) => (
                 <MessageDialog key={i} topic={p.topic}><button type="button" className="text-left bg-card p-5 hover:bg-primary/[0.05] transition-colors group">
                   <div className="font-mono text-[0.56rem] tracking-[0.12em] uppercase text-muted-foreground mb-1">{p.label}</div>

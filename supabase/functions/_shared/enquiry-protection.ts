@@ -20,6 +20,11 @@ async function verifiedAccountId(req: Request, url: string, key: string): Promis
   }
 }
 
+/** The network edge sets cf-connecting-ip itself and refuses requests that supply one; forwarded lists are caller influenced. */
+function connectionAddress(req: Request): string | undefined {
+  return req.headers.get("cf-connecting-ip")?.trim() || undefined;
+}
+
 /**
  * One atomic database operation across workers, shared by every enquiry endpoint.
  * Signed-in callers are counted against their own verified account; signed-out callers
@@ -32,7 +37,7 @@ export async function consumeEnquiryLimit(req: Request): Promise<LimitResult> {
   if (!url || !key) return "unavailable";
   try {
     const accountId = await verifiedAccountId(req, url, key);
-    const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+    const ip = connectionAddress(req);
     const identity = accountId ? `account:${accountId}` : `ip:${ip || "unknown"}`;
     const keys = [await hashIdentity(identity)];
     const res = await fetch(`${url}/rest/v1/rpc/consume_enquiry_limits`, {

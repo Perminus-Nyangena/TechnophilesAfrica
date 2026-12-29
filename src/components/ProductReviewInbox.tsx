@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ventureName, withPhotoUrls, type SellerProduct } from "@/lib/seller-products";
+import { releasePhotoUrls, ventureName, withPhotoUrls, type SellerProduct } from "@/lib/seller-products";
 
 const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const suffix = () => Array.from(crypto.getRandomValues(new Uint8Array(4)), (n) => CODE_CHARS[n % CODE_CHARS.length]).join("");
@@ -17,7 +17,8 @@ export default function ProductReviewInbox() {
 
   const load = async () => {
     const { data } = await supabase.from("seller_products").select("*").order("created_at", { ascending: false }).limit(100);
-    setItems(await withPhotoUrls((data ?? []) as unknown as SellerProduct[]));
+    const next = await withPhotoUrls((data ?? []) as unknown as SellerProduct[]);
+    setItems((previous) => { releasePhotoUrls(previous); return next; });
   };
   useEffect(() => { void load(); }, []);
 

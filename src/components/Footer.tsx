@@ -1,6 +1,6 @@
 import officialLogoSrc from "@/assets/technophiles_official_logo.png";
 const officialLogo = { url: officialLogoSrc };
-import { goToDemo } from "@/components/EcosystemSection";
+import { institutionalLinks } from "@/data/institutional";
 import { MapPin, Phone, Globe, Github } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { founderGitHub, publicContacts } from "@/lib/contacts";
@@ -17,42 +17,13 @@ export default function Footer() {
               <img src={officialLogo.url} alt="Technophiles Conglomerate Africa" width={1089} height={300} className="w-full max-w-[260px] h-auto" />
             </span>
             <p className="text-[0.8rem] text-foreground/40 leading-relaxed max-w-[320px]">
-              We are building direct routes between Africa's producers and the people who buy from them, through seven ventures in agriculture, artisan commerce, circular economy, women's enterprise, health, clean infrastructure and inclusive finance. Three group arms work alongside them: Technophiles Advisory, Fundi Africa Foundation and YouthRise.
+              We build the businesses that get Africa’s producers paid. Advisory serves clients today. Our ventures earn their next stage through evidence. Fundi Africa Foundation and YouthRise are separate impact arms.
             </p>
           </div>
           <div>
             <div className="font-mono text-[0.58rem] tracking-[0.15em] uppercase text-primary mb-5">Navigate</div>
             <div className="flex flex-col gap-3">
-              {[
-                { label: "The Problem", href: "#problem" },
-                { label: "Ecosystem", href: "#ecosystem" },
-                { label: "Services", href: "#demo-advisory" },
-                { label: "Payments", href: "#payments" },
-                { label: "Marketplace", href: "#marketplace" },
-                { label: "Opportunity", href: "#market" },
-                { label: "Invest", href: "#investor" },
-                { label: "Team", href: "#leadership" },
-                { label: "Careers", href: "#careers" },
-                { label: "Contact", href: "#contact" },
-              ].map((l, i) => (
-                <a
-                  key={i}
-                  href={l.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    if (pathname !== "/") { navigate(`/${l.href}`); return; }
-                    if (l.href.startsWith("#demo-")) {
-                      goToDemo(l.href.slice(1));
-                      return;
-                    }
-                    const el = document.getElementById(l.href.replace("#", ""));
-                    if (el) window.scrollTo({ top: el.offsetTop - 70, behavior: "smooth" });
-                  }}
-                  className="text-[0.8rem] text-foreground/45 hover:text-primary transition-colors"
-                >
-                  {l.label}
-                </a>
-              ))}
+              {[...institutionalLinks, {label: "Advisory", to: "/advisory"}, {label: "Buyer preview", to: "/shop"}, {label: "Contact", to: "/#contact"}].map(l => <Link key={l.to} to={l.to} className="text-sm text-muted-foreground hover:text-primary">{l.label}</Link>)}
             </div>
           </div>
           <div>

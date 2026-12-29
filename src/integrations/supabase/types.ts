@@ -20,6 +20,7 @@ export type Database = {
           key: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           key: string
@@ -42,6 +43,7 @@ export type Database = {
           opportunity_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error?: string | null
@@ -77,6 +79,22 @@ export type Database = {
           },
         ]
       }
+      investor_alert_send_gate: {
+        Row: {
+          last_started_at: string | null
+          singleton: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          last_started_at?: string | null
+          singleton?: boolean
+        }
+        Update: {
+          last_started_at?: string | null
+          singleton?: boolean
+        }
+        Relationships: []
+      }
       investor_enquiries: {
         Row: {
           created_at: string
@@ -94,6 +112,7 @@ export type Database = {
           summary: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           delivery_error?: string | null
@@ -140,6 +159,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           alerts_consent?: boolean
           created_at?: string
@@ -177,6 +197,7 @@ export type Database = {
           summary: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           created_at?: string
@@ -222,6 +243,7 @@ export type Database = {
           paid_reference: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category: string
@@ -282,6 +304,7 @@ export type Database = {
           reference: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category: string
@@ -326,6 +349,43 @@ export type Database = {
         }
         Relationships: []
       }
+      product_reviews: {
+        Row: {
+          comment: string
+          created_at: string
+          display_name: string
+          id: string
+          product_key: string
+          rating: number
+          reviewed_at: string | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          comment: string
+          created_at?: string
+          display_name: string
+          id?: string
+          product_key: string
+          rating: number
+          reviewed_at?: string | null
+          status?: string
+          user_id?: string
+        }
+        Update: {
+          comment?: string
+          created_at?: string
+          display_name?: string
+          id?: string
+          product_key?: string
+          rating?: number
+          reviewed_at?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       real_artisan_enquiries: {
         Row: {
           artisan_count: number | null
@@ -349,6 +409,7 @@ export type Database = {
           submission_id: string | null
           target_price: string
         }
+        ComputedFields: never
         Insert: {
           artisan_count?: number | null
           buyer_type?: string
@@ -401,6 +462,7 @@ export type Database = {
           key: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           key: string
@@ -410,6 +472,46 @@ export type Database = {
           attempts?: number
           key?: string
           window_start?: string
+        }
+        Relationships: []
+      }
+      scheduled_social_posts: {
+        Row: {
+          author_id: string
+          content: string
+          created_at: string
+          external_id: string | null
+          last_error: string | null
+          publish_after: string
+          publish_before: string
+          slug: string
+          started_at: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id: string
+          content: string
+          created_at?: string
+          external_id?: string | null
+          last_error?: string | null
+          publish_after: string
+          publish_before: string
+          slug: string
+          started_at?: string | null
+          status?: string
+        }
+        Update: {
+          author_id?: string
+          content?: string
+          created_at?: string
+          external_id?: string | null
+          last_error?: string | null
+          publish_after?: string
+          publish_before?: string
+          slug?: string
+          started_at?: string | null
+          status?: string
         }
         Relationships: []
       }
@@ -436,6 +538,7 @@ export type Database = {
           status: string
           venture: string
         }
+        ComputedFields: never
         Insert: {
           ai_checked_at?: string | null
           ai_flags?: Json | null
@@ -488,6 +591,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -518,6 +622,7 @@ export type Database = {
           submission_id: string | null
           venture: string
         }
+        ComputedFields: never
         Insert: {
           consent: boolean
           country: string
@@ -559,7 +664,56 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      claim_owner: { Args: never; Returns: string }
+      approved_product_reviews: {
+        Args: { p_product_key: string }
+        Returns: {
+          comment: string
+          created_at: string
+          display_name: string
+          id: string
+          rating: number
+        }[]
+      }
+      approved_seller_listings: {
+        Args: { p_venture?: string }
+        Returns: {
+          description: string
+          id: string
+          name: string
+          payment_code: string
+          price: number
+          venture: string
+        }[]
+      }
+      claim_investor_alert_campaign: {
+        Args: {
+          p_opportunity_id: string
+          p_owner_id: string
+          p_preview_token: string
+        }
+        Returns: Json
+      }
+      claim_scheduled_social_post: {
+        Args: { p_slug: string }
+        Returns: {
+          author_id: string
+          content: string
+          created_at: string
+          external_id: string | null
+          last_error: string | null
+          publish_after: string
+          publish_before: string
+          slug: string
+          started_at: string | null
+          status: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "scheduled_social_posts"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       consume_enquiry_limits: { Args: { p_keys: string[] }; Returns: boolean }
       consume_real_artisan_limit: { Args: { p_key: string }; Returns: boolean }
       has_role: {
@@ -569,7 +723,15 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_owner: { Args: never; Returns: boolean }
+      is_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
+      product_rating_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          average: number
+          product_key: string
+          review_count: number
+        }[]
+      }
     }
     Enums: {
       app_role: "owner"
